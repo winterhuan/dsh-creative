@@ -1,0 +1,7 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/skill-viewer" },
+    { "path": "./packages/creative/tsconfig.host.json" }
+  ]
+}

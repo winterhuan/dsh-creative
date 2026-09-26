@@ -1,0 +1,8 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/ui-skill-viewer" },
+    { "path": "./packages/ui-settings-creative-produce" },
+    { "path": "./packages/creative/tsconfig.client.json" }
+  ]
+}
