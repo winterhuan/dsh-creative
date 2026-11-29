@@ -4,6 +4,10 @@
 
 2026 年 9–10 月记录见[历史日志](archive/docs/HANDOFF-changelog-2026-09-10.md)，11 月 6—7 日记录见[月初日志](archive/docs/HANDOFF-changelog-2026-11-06-07.md)。
 
+<a id="student-knowledge-library"></a>
+
+2026-11-29：[Student v0.2.13](https://github.com/winterhuan/dsh-student/releases/tag/v0.2.13) 已合并主线、发布并更新市场与日常3082。知识库浏览通过，学习文件保留；适配变化的局域网IP并更新证书，手机须重新配对。完整验收与回退记录：`~/.dsh/backups/student-release-0.2.13-20261129-eWoMo0/`。
+
 <a id="student-textbook-import"></a>
 
 2026-11-28：Student [v0.2.12](https://github.com/winterhuan/dsh-student/releases/tag/v0.2.12) 已发布并更新市场。macOS 日常 `student:3082` 从固定远程提交安装，启用局域网课本录入；配置与144个学习文件保留，隔离安装及浏览器验收通过。实体手机与真实教材识别准确性未验证。备份、检查记录及回退说明：`~/.dsh/backups/student-release-0.2.12-20261128-mNIs31/`。
