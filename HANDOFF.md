@@ -1,6 +1,6 @@
 # dsh-creative 开发交接
 
-最后更新：2026-11-28。
+最后更新：2026-11-29。
 
 本仓库统一管理 9 个独立 DSH 插件仓库、开发检查和交接文档，均已有发布包；Superagent 保留研究原型定位。插件源码仅在 `plugins/` 下的 Git 子模块中维护，父仓库记录各子模块的固定提交；本机 DSH 继续安装 GitHub 远程发布包。
 
@@ -44,6 +44,7 @@
 ```text
 dsh-creative/
 ├── plugins/              9 个独立 DSH 插件仓库的 Git 子模块
+├── phone/                Student Android 应用与课本审核脚本的 Git 子模块
 ├── sites/personal-blog/  从 Wiki 明确选稿的独立静态博客
 ├── scripts/              批量命令、文档与代码检查
 ├── tests/                父仓库工具测试
@@ -57,6 +58,8 @@ dsh-creative/
 每个插件子模块有自己的 `package.json`、锁文件和构建配置；其余原有 4 个仓库带只读 `upstream/`，Antfarm 使用父仓库的上游参考。父仓库的 pnpm workspace 不把子模块的包合并安装。Superagent fork 来自 `winterhuan/dsh-superagent-prototype`，保留原型的完整文档、提示词、Host／Client 源码与测试，便于对照其他插件的组合和开发方式；它仍是研究原型，通过市场发布并安装到独立 `superagent` profile。`.worktrees/market-site` 是本机保留的独立 Git 检出，属于 `winterhuan/dsh-creative` 的 `gh-pages` 分支，仅维护 `index.json` 和 `plugins.txt`，不是插件子模块；新克隆不会自动创建它。
 
 [个人博客](sites/personal-blog/README.zh.md)独立于 DSH 插件，使用自己的依赖和锁文件；根目录的 `blog:dev`、`blog:build` 与 `blog:check` 调用其工具链。文章从明确指定的 Wiki 只读导出，网站构建使用已选稿快照。
+
+[手机课本录入](phone/README.zh.md)在 `phone/` 子模块维护，对应 `winterhuan/dsh-student-phone`，使用独立 Gradle 工具链，不参与根目录的插件批量命令。课本资料 `phone/textbooks/`、验收材料 `phone/evidence/` 和本机 SDK 配置 `phone/local.properties` 保留在本地并由该子模块忽略，迁往其他机器时须另行备份。
 
 ### 开发与发布规则
 
