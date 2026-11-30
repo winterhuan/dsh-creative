@@ -1,0 +1,61 @@
+# Bilingual-pair consistency record for 2026-11-29-media-desk-file-completion-and-wiki.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-11-29-media-desk-file-completion-and-wiki.md
+/agent-note-media-desk-creative-workflow-and-wiki-integration:
+  en: 6acbf2cdebad01c7
+  zh: 459a199aecf5e8ae
+/agent-note-media-desk-creative-workflow-and-wiki-integration/problem:
+  en: 762bc3ffc7840565
+  zh: c0edc21d3738bb7b
+/agent-note-media-desk-creative-workflow-and-wiki-integration/decision:
+  en: 6b522990ff97f738
+  zh: 34c783902f734e77
+/agent-note-media-desk-creative-workflow-and-wiki-integration/decision/confirmed-workflow:
+  en: 73f18c79e90dd889
+  zh: ae66f8fd485b4396
+/agent-note-media-desk-creative-workflow-and-wiki-integration/decision/production-mechanism:
+  en: 8a73005b47a2b0ee
+  zh: 5c1f217af92dd084
+/agent-note-media-desk-creative-workflow-and-wiki-integration/decision/ownership:
+  en: f5462318726ddabe
+  zh: d2f1ee50bef5db14
+/agent-note-media-desk-creative-workflow-and-wiki-integration/decision/skill-design-and-on-demand-loading:
+  en: b19cff61a66778af
+  zh: 0ff5b3cfbc038689
+/agent-note-media-desk-creative-workflow-and-wiki-integration/decision/interface-and-assistant-scope:
+  en: 3bfb6b96e65cf2e9
+  zh: f4c0a90cbdac768d
+/agent-note-media-desk-creative-workflow-and-wiki-integration/decision/user-operations:
+  en: 2af682860535f44f
+  zh: 821f12fe77e9debd
+/agent-note-media-desk-creative-workflow-and-wiki-integration/decision/one-production-record-and-one-completion-operation:
+  en: d8d0eeb7f2895f1c
+  zh: 410994f6f637d61a
+/agent-note-media-desk-creative-workflow-and-wiki-integration/decision/cancellation-and-session-continuity:
+  en: 940c239458b098d1
+  zh: 73c6f7686e73b23d
+/agent-note-media-desk-creative-workflow-and-wiki-integration/decision/delegate-the-complete-collection-task:
+  en: 863b7a68983de176
+  zh: f9e5a1583057324f
+/agent-note-media-desk-creative-workflow-and-wiki-integration/decision/history-retention-and-recovery:
+  en: f271f17eefc1f0dc
+  zh: e8f460a4ef0a063f
+/agent-note-media-desk-creative-workflow-and-wiki-integration/decision/state-saves:
+  en: 9a487ac40b55e2f0
+  zh: 71455a2b6292d821
+/agent-note-media-desk-creative-workflow-and-wiki-integration/decision/external-callers-and-migration:
+  en: a86e62854689d7ba
+  zh: 6e9934909b82461e
+/agent-note-media-desk-creative-workflow-and-wiki-integration/decision/implementation-boundaries:
+  en: 811e20b30f3583b3
+  zh: 1f0359f1f8f74e27
+/agent-note-media-desk-creative-workflow-and-wiki-integration/alternatives-considered:
+  en: 78bc77e1b1fdf6ee
+  zh: 0cf0b04d5460b8b5
+/agent-note-media-desk-creative-workflow-and-wiki-integration/verification:
+  en: d540e52995bb8726
+  zh: bb65d96d81cb4a30
+/agent-note-media-desk-creative-workflow-and-wiki-integration/consequences:
+  en: e94c1a3bdb41b097
+  zh: b44abbab04cf73a9
