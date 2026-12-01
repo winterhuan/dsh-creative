@@ -4,6 +4,14 @@
 
 2026 年 9–10 月记录见[历史日志](archive/docs/HANDOFF-changelog-2026-09-10.md)，11 月 6—7 日记录见[月初日志](archive/docs/HANDOFF-changelog-2026-11-06-07.md)。
 
+<a id="student-record-refresh"></a>
+
+2026-12-01：[Student v0.2.16](https://github.com/winterhuan/dsh-student/releases/tag/v0.2.16) 已发布并更新市场，macOS 日常 `student:3082` 从固定远程提交升级并重启。按已记录作答日期稳定选择计划，补齐各任务直接引用的原计划，保留历史来源、成绩与日期核验；备课参考明确学习段和计划的关联及拟题保存时机。
+
+停机备份后修正两份学习文件：撤回未完成生成的无效检验登记，修正任务关联并暂停准备内容。全部 58 条作答、129 道题、评价与提示保持不变，原生会话和配置保留；自动备份按既有规则轮换，轮换前的全部副本也保存在外部备份。真实日常查询返回 `valid`、无记录或备份错误，原生来源可用；Ego 浏览器硬刷新后显示“自动更新”“今日收获”和“接着学”，历史学习证据可读取。
+
+Host／Client 构建、类型检查、580 项测试和 3 项规范检查通过；文档 15／16 项通过，剩余为既有 Media Desk Note 用词检查。隔离固定远程安装核对 870 个运行文件与发布源码一致。完整课堂生成、作答反馈和教学内容准确率未重新验收；历史模型 `ECONNRESET` 属于另一问题，本轮未重试生成。备份：`~/.dsh/backups/student-release-0.2.16-20261201/`；本机验收材料：`.artifacts/student-record-refresh-20261201/`。
+
 <a id="student-knowledge-library"></a>
 
 2026-11-29：[Student v0.2.13](https://github.com/winterhuan/dsh-student/releases/tag/v0.2.13) 已合并主线、发布并更新市场与日常3082。知识库浏览通过，学习文件保留；适配变化的局域网IP并更新证书，手机须重新配对。完整验收与回退记录：`~/.dsh/backups/student-release-0.2.13-20261129-eWoMo0/`。
