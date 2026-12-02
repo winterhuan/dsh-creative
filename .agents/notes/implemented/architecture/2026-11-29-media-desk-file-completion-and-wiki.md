@@ -10,7 +10,7 @@ Media Desk maintains three ways to finish text work: ordinary native file edits,
 
 [Store](../../../../plugins/dsh-media-desk/src/store.js) routes internal task-state updates through the same Notes journal as content saves. A read-only inspection on 2026-11-29 found 4 works and 1,337 receipts in the local desk, including 1,255 randomly keyed receipts. This is evidence of bookkeeping amplification, not a performance benchmark or proof that old records can be deleted.
 
-A built-in HTML collector in Host and the external adapter duplicated webpage metadata and author-text ingestion. The effective `llm-wiki` skill already owns account/page reading and ingestion. Maintaining a second collection path splits source provenance and gives Media Desk responsibility for platform behavior.
+A built-in HTML collector in Host and the external adapter duplicated webpage metadata and author-text ingestion. The effective `llm-wiki` skill already owns account/page reading and ingestion. Maintaining a second collection path splits records of source URLs and captured text across two systems and gives Media Desk responsibility for platform behavior.
 
 The simplification must preserve current content, source evidence, required fixed originals, explicit recovery, media attempt ownership and supported external callers. Retire old intermediate versions and undo records under the history policy below. A file published before its receipt is accepted cannot simply become visible because a read path was shortened.
 
@@ -80,7 +80,7 @@ Reuse existing reference files rather than adding a skill per button. Each refer
 
 | Reference | Workflow changes |
 |---|---|
-| `workbench.md` | Save ideas as shared content; immediately ingest links through `llm-wiki`, associate original paths, provenance and gaps, then read back desk registration. |
+| `workbench.md` | Save ideas as shared content; immediately ingest links through `llm-wiki`, associate original paths, source URLs when available, capture dates and gaps, then read back desk registration. |
 | `production.md` | Read this production's preferences, use `llm-wiki` research and writing guidance, save and self-check the current manuscript, then execute the format-appropriate media plan after completion acceptance. |
 | `editing.md` | Edit the current manuscript locally while preserving identity and sources; ordinary edits neither append intermediate history nor trigger a review. |
 | `learning.md` | Extract styles from selected originals; on requested review, compare the fixed AI original, current manuscript and feedback; save style cards and rule proposals for selection or activation. |
@@ -96,7 +96,7 @@ Media Desk maintains navigation and versions for ordinary work, style and review
 
 The Agent reads and edits current content with file tools, checks identity, format and actual bytes through `media-desk read/validate`, registers new content through the existing business adapter, and accepts production through the file-completion operation. Read/validation remains read-only; valid formatting proves neither registration nor factual correctness. When the plugin schedules a shared image executor, the Agent must not generate the same plan again. Rule activation, fixed originals, previous manuscripts, history cleanup and retry deduplication are enforced by the runtime rather than entrusted to prompts.
 
-Each task returns work identity, actual content/source paths, completion state and remaining gaps; detailed provenance and checks stay in files for selective reading. Load only the current task and relevant pages, not the entire Wiki, every skill reference or full history. Retiring legacy stage orchestration also removes duplicate stage prompts, retaining one shared skill entry plus necessary work identity and runtime permission information.
+Each task returns work identity, actual content/source paths, completion state and remaining gaps; source URLs, capture dates, excerpt ranges and check results stay in files for selective reading. Load only the current task and relevant pages, not the entire Wiki, every skill reference or full history. Retiring legacy stage orchestration also removes duplicate stage prompts, retaining one shared skill entry plus necessary work identity and runtime permission information.
 
 Validate real entry points for successful/failed link ingestion, writing after Wiki retrieval, local edits, style saving followed by selection, requested reviews and rule confirmation, recovery from one failed image, and an explicitly bound Wiki root. Inspect actual loaded skills, file bytes, source associations and completion registration; mentioning a skill in a prompt is insufficient. The bundled `media-desk` is the maintained source; global installations are synchronized on release or linked to that source rather than maintained as a second workflow.
 
@@ -162,7 +162,7 @@ For style extraction, the user must identify the author samples. An account URL 
 
 Reuse work `sources` entries: `title`, `reference`, `date`, `limitations`, plus the original `url` when available. `reference` may identify a source inside the bound Wiki. Carry this same list through style normalization, `add_style/update_style` allowed fields, retained SkillDesk/style validation, Notes serialization and exports; `sourceUrls` alone cannot describe Raw paths and completeness. A save-and-reload check must retain path, original URL and limitations. Do not create source IDs, an account registry, or a synchronization service.
 
-New samples already preserved as immutable Wiki Raw should be referenced rather than copied into another editable Notes material. Keep existing pasted samples and `materialContent`, `sourceContent`, `sampleContent` readable. Those references use a different path/format and must not be repointed at Raw. Any optional migration into Wiki is a new capture with honest provenance, not a rename that declares edited text immutable.
+New samples already preserved as immutable Wiki Raw should be referenced rather than copied into another editable Notes material. Keep existing pasted samples and `materialContent`, `sourceContent`, `sampleContent` readable. Those references use a different path/format and must not be repointed at Raw. Any optional migration into Wiki is a new capture that identifies the actual source of the imported text, not a rename that declares edited text immutable.
 
 Do not append collected cumulative public counters to `add_metric`. It currently adds records, so repeated observations could inflate totals. Keep dated counters with Wiki source snapshots; any future integration of latest external metrics needs a separate decision about post identity and replacement semantics. Existing manually recorded metrics and account relationships remain supported.
 

@@ -21,7 +21,7 @@
 
 ## 1. 现状速览
 
-Student 最新发布为 `0.2.16`，修复历史回答核验导致学习记录持续刷新失败及遗漏原计划的问题；macOS 日常 Student 已更新，学习记录修复和页面验收通过，580 项测试通过。Phone `0.1.1` 提供重新配对和上传失败隔离，云端调试构建、11 项单元测试和 lint 通过，APK 使用 CI 调试签名，设备迁移与真实 Jev 审核质量仍未验收。发布不会自动更新其他日常 profile。
+Student `0.2.16` 修复了学习记录刷新失败和原计划遗漏，已在 macOS 日常 Student 验收，580 项测试通过。Phone `0.1.5` 按今天、课本、笔记和连接组织学习操作，支持连续校对及每 15 分钟拉取 Obsidian 笔记。APK 沿用 `0.1.4` 的调试签名。
 
 9 个插件仓库包含 10 个源码包。`dsh-student` 发布版本为 `0.2.16`，`oh-story-dsh` fork 为 `0.1.32`（`@winterhuan/oh-story-dsh`），`dsh-project-default-mode` 为 `0.1.10`，`dsh-shadow-mind` 发布版本为 `0.2.4`，技能查看器与模型设置增强为 `0.1.10`，兼容 DSH `0.2.2-rc.5`；Superagent 原型使用 `0.1.2` 包和 `0.2.2-rc.5` 精确依赖，提供预构建 Git 发布包，不纳入发布包版本统一；`@winterhuan/dsh-antfarm` 发布版本为 `0.3.5`，固定 DSH `0.2.2-rc.5`，保留原版三个工作流、persona 身份与 SQLite 业务状态，每次尝试创建共享 standard 组合的全新 DSH Session，包含配置管理与运行界面；取舍见[原版 Agent 与存储决策](.agents/notes/implemented/architecture/2026-11-08-antfarm-original-agents-and-storage.zh.md)。技能查看器的 Host 与 Client 在一个仓库共同维护，随一个组合包安装。安装者使用[插件市场](https://winterhuan.github.io/dsh-creative/index.json)或各子模块 README 中的固定 Git 安装地址；开发者在下面的子模块目录修改源码。
 
