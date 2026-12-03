@@ -4,6 +4,10 @@
 
 2026 年 9–10 月记录见[历史日志](archive/docs/HANDOFF-changelog-2026-09-10.md)，11 月 6—7 日记录见[月初日志](archive/docs/HANDOFF-changelog-2026-11-06-07.md)。
 
+<a id="student-textbook-management"></a>
+
+2026-12-03，macOS 日常 Student 从固定远程提交升至 `0.2.20`。知识库的「课本管理」直接提供教材录入、校对、手机配对和学习档案，课程进度在学习侧栏，知识地图在课本内。日常 3082 硬刷新后打开两本教材的管理入口，检查了语文首页校对稿和知识地图。SQLite 校验和与重启前一致。安装配置备份在 `~/.dsh/backups/student-management-0.2.20-nLITGeuB/`。
+
 <a id="student-library-import"></a>
 
 2026-12-03，macOS 日常 Student 升至 `0.2.19`。停机用 `import-library` 恢复已确认档案及语文126页、数学118页、94个章节。正文和图片沿用原路径。日常3082验收学习面板、目录、正文和图片。SQLite完整性、外键检查及856个文件哈希核对通过。备份见 `~/.dsh/backups/student-library-import-20261203-210223/`。
