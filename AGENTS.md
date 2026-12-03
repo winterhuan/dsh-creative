@@ -6,6 +6,7 @@
 
 - 插件源码只在 `plugins/<仓库名>` 维护。父仓库不保留 `packages/winterhuan/` 副本，也不使用 `~/dsh-plugins`。
 - 先在子模块提交并推送，再在父仓库提交对应指针；父仓库提交不会保存子模块内未提交的改动。保留其他未提交工作，按路径暂存。
+- 交付 Phone APK 时，先在 `phone/` 子模块提交并合并到 `main`，从合并后的提交构建并打版本标签。沿用上一版签名，通过 GitHub Release 发布 APK 和 SHA-256 校验文件，向用户提供 Release 下载链接。
 - 技能查看器统一在 `plugins/dsh-skills-viewer` 维护两个源码包，由构建生成可单次安装的 `plugin/`，不要手改产物。
 - 本机市场索引在 Git 忽略的 `.worktrees/market-site` 检出维护（同一远程的 `gh-pages` 分支）；发布材料与历史副本位置见 HANDOFF 第 12 节。
 
