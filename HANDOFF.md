@@ -137,7 +137,7 @@ Windows 的 Story、Media、Antfarm 会话与工作区登记合并到 `~/.dsh/pr
 
 macOS 的 Web 与 Student 使用 DSH `0.2.2-rc.5`。Web 默认 Standard，保留原 Story 的 `writer` 兼容模式以恢复旧会话；Student 默认学习模式。Web 合并了原全局、Story、Writer、Media、Antfarm 的会话和工作区登记，附件继续使用全局 `~/.dsh/attachments/`，书稿、Wiki 与学习档案沿用原项目路径。迁移备份和文件校验记录位于 `~/.dsh/backups/two-profiles-macos-20261126-225822/`。WSL 的 Story 仍使用独立 profile，配置、存储和备份见 [Story profile 迁移记录](HANDOFF-changelog.md#story-profile-wsl)。
 
-macOS 日常 Student 已安装 `0.2.17` 固定远程提交，学习记录改用关系型 SQLite v2，从空库开始，旧学习文件不导入；见 [Student SQLite v2](HANDOFF-changelog.md#student-sqlite-v2)。一级菜单「学习知识库」连接课本、整课阅读和知识地图。管理网页保持 `127.0.0.1:3082`，同一进程在 `192.168.1.5:3082` 提供手机课本 HTTPS 接口；配对、Markdown 校对与原图保存见 [Student 包说明](plugins/dsh-student/packages/winterhuan/student/README.zh.md)。发布与回退记录见 [融合知识库发布](HANDOFF-changelog.md#student-knowledge-library)。
+macOS 日常 Student 已安装 `0.2.19` 固定远程提交。琪琪工作区通过一次性命令恢复已确认的档案和两本课本，旧学习文件保存在工作区供离线检查。见 [Student 档案与课本导入](HANDOFF-changelog.md#student-library-import)和 [Student SQLite v2](HANDOFF-changelog.md#student-sqlite-v2)。一级菜单「学习知识库」连接课本、整课阅读和知识地图。管理网页保持 `127.0.0.1:3082`，同一进程在 `192.168.1.5:3082` 提供手机课本 HTTPS 接口；配对、Markdown 校对与原图保存见 [Student 包说明](plugins/dsh-student/packages/winterhuan/student/README.zh.md)。发布与回退记录见 [融合知识库发布](HANDOFF-changelog.md#student-knowledge-library)。
 
 WSL 日常 Antfarm 已更新至 `0.3.5`，使用固定 Git 发布包；运行库、人设工作区和工作流配置位于 `~/.dsh/profiles/antfarm/data/antfarm/`。迁移保留日常项目的原会话，记录见 [Antfarm profile 拆分](HANDOFF-changelog.md#antfarm-profile-migration)。
 
