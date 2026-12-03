@@ -4,6 +4,12 @@
 
 2026 年 9–10 月记录见[历史日志](archive/docs/HANDOFF-changelog-2026-09-10.md)，11 月 6—7 日记录见[月初日志](archive/docs/HANDOFF-changelog-2026-11-06-07.md)。
 
+<a id="student-sqlite-v2"></a>
+
+2026-12-03：Student `0.2.17`（`dsh-student@08221dc`）已推送，macOS 日常 `student:3082` 从该固定远程提交安装并重启，未发布市场包或 Release。学习记录改为关系型 SQLite v2：学生、学期、教材页与章节、课程、学习记录、课堂原始事件、回答和评价版本分表保存；每页只保留一份确认 Markdown，课程通过章节关联页面，同一课程每次重学单独记录。更早的 Student 数据库被拒绝且保持原样，不迁移；`qiqiStudy` 的旧学习文件保留但不再显示，学习面板需家长重新确认档案。
+
+类型检查、构建、635 项测试、规范与 16 项文档检查通过；安装产物与提交一致。隔离预览验证 v1 库被拒绝且字节不变、新库为 `user_version=2`；日常 3082 硬刷新后原会话保留，学习面板提示确认档案。档案确认、手机上传、课程生成、真实课堂重学与备份恢复尚未在真实客户端验收。备份（profile 配置与 `qiqiStudy/.study` 及校验清单）：`~/.dsh/backups/student-release-0.2.17-20261203-202611/`。
+
 <a id="student-record-refresh"></a>
 
 2026-12-01：[Student v0.2.16](https://github.com/winterhuan/dsh-student/releases/tag/v0.2.16) 已发布并更新市场，macOS 日常 `student:3082` 从固定远程提交升级并重启。按已记录作答日期稳定选择计划，补齐各任务直接引用的原计划，保留历史来源、成绩与日期核验；备课参考明确学习段和计划的关联及拟题保存时机。
