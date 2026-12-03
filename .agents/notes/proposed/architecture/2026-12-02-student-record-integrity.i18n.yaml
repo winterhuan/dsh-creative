@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for 2026-12-02-student-record-integrity.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/proposed/architecture/2026-12-02-student-record-integrity.md
+/agent-note-student-record-integrity-and-review-requirements:
+  en: b227fb9d901e896b
+  zh: 1f434b0af2ed683c
+/agent-note-student-record-integrity-and-review-requirements/problem:
+  en: 7709582b0d9aea4d
+  zh: e7932201913a3a85
+/agent-note-student-record-integrity-and-review-requirements/proposal:
+  en: 101f0b70b3da12af
+  zh: 3fdf30d52e2c98d9
+/agent-note-student-record-integrity-and-review-requirements/proposal/existing-decision-ownership:
+  en: fda6a5c0be5e84b8
+  zh: 7c1fe6ee173c3744
+/agent-note-student-record-integrity-and-review-requirements/proposal/implementation-scope:
+  en: fea6ca460a2deddb
+  zh: 65eea4b879f0536f
+/agent-note-student-record-integrity-and-review-requirements/alternatives-considered:
+  en: 537089b1a02e172a
+  zh: ff1aeae5866808e6
+/agent-note-student-record-integrity-and-review-requirements/acceptance-criteria:
+  en: a31575ea8e0bee68
+  zh: 2cf5f2512d8e1608
+/agent-note-student-record-integrity-and-review-requirements/risks:
+  en: 49c39c0f180d8236
+  zh: 0b3e75183e083a0a

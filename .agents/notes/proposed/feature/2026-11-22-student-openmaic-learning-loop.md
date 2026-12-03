@@ -4,9 +4,13 @@ Status: proposed
 
 English | [中文](2026-11-22-student-openmaic-learning-loop.zh.md)
 
-The [unit course spec](2026-11-27-student-unit-course-spec.md) further defines full interactive lessons for new learning, mini-lessons for review and explanation, unit outlines, and generation per lesson on demand. It partially refines this proposal's teaching order while retaining native file persistence, real evidence, and bounded assessment; course organization and generation behavior remain to be implemented.
+The [unit course spec](2026-11-27-student-unit-course-spec.md) records unit organization and lesson recovery. Its mandatory full-course-first order and direct-file-write direction are subject to the replacement scope below.
 
 ## Problem
+
+The [library-to-sidebar design](../../implemented/architecture/2026-12-02-student-content-learning.md) owns the new learning entry and delivery scope. It removes daily planning and scheduling from the new flow, makes interactive courses and problem activities peer choices, and retains Host writes with SQLite. Conflicting requirements below are superseded for this work; historical compatibility, original responses, sources and bounded assessment remain applicable. This proposal is retained for its remaining rules and verification history, not as a separate daily-planning deliverable.
+
+The [record integrity proposal](../architecture/2026-12-02-student-record-integrity.md) partially replaces this proposal's direct-file-write direction with Host business operations, SQLite for core records, and mandatory review before new question publication or official assessment acceptance. It also owns historical record migration and cleanup; compatible classroom evidence requirements remain applicable under the library-to-sidebar scope.
 
 Student already has objectives, responses, assessments, weaknesses and mistake review, but children must choose among practice, classroom generation, recent lessons, consolidation and parent information. Parents also manage service addresses, queries and retries. The user wants a simplified design and phased checklist first: make official `dsh-openmaic` the classroom core so children can keep using it. Existing data must be merged, with one source exercise per question family in the bank.
 

@@ -3,11 +3,11 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/proposed/feature/2026-11-22-student-openmaic-learning-loop.md
 /agent-note-student-learning-follows-official-openmaic:
-  en: 9717871c6a9d0eb5
-  zh: 5e8e8da3e5448998
+  en: 27cc63f7b52b0abf
+  zh: e70f13673777423d
 /agent-note-student-learning-follows-official-openmaic/problem:
-  en: e8a96b7fb80a061d
-  zh: 71452e3aa3f42c9a
+  en: 87b8fae351dd9eb2
+  zh: b747915097ce3eea
 /agent-note-student-learning-follows-official-openmaic/problem/official-preview-evidence:
   en: 0da7075f45d1b60b
   zh: 204f8896d9d86d20

@@ -3,29 +3,29 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/student.md
 /:
-  en: 477a09294d3c2cce
-  zh: cab905a3d21a0e1d
+  en: 6efc233feb3e5dea
+  zh: 333c8cf03132e75e
 /student-learning:
   en: 8a9db6bc6970ef95
   zh: bcddf9a35008f256
 /student-learning/summary:
-  en: 76893c9d79cb212d
-  zh: 12c802f112b982bf
+  en: b37b69fd60c02509
+  zh: 0467f7a40dfcd1ac
 /student-learning/table-of-contents:
-  en: 175a7c1843e09fab
-  zh: 0df94d7881313f5d
+  en: fd4430f0ec37dede
+  zh: 89bf41fc890e493e
 /student-learning/ownership:
-  en: 119ba89b0f767b45
-  zh: 4e70ab3369e6155f
-/student-learning/materials-and-learner-evidence:
-  en: 32953b3a03226e2f
-  zh: 2b1ff93b81b37245
-/student-learning/elapsed-time-and-rewards:
-  en: 51a7d4fb5e5db761
-  zh: 1f04acbbfdf7c0cf
+  en: 14fe7d52624c5d2f
+  zh: d8d38653ee690b52
+/student-learning/materials-and-learning-evidence:
+  en: 0f0f15b796f4e0f2
+  zh: 5793e0369c8bea96
+/student-learning/storage-and-recovery:
+  en: ac8dfe9d1e4a2743
+  zh: dbfb96401be55d1a
 /student-learning/related-contracts:
-  en: 10c6d49cde185b4d
-  zh: d95659879285566a
+  en: 645dcfce95a51034
+  zh: 398b44d9b81754bd
 /student-learning/dev-note:
   en: b75c8458928b72b9
   zh: 003ba4e17b4b5269

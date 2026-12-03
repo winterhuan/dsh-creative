@@ -6,6 +6,8 @@ English | [中文](2026-11-27-student-unit-course-spec.zh.md)
 
 ## Problem
 
+The [library-to-sidebar design](../../implemented/architecture/2026-12-02-student-content-learning.md) owns the new learning entry and delivery scope. It removes daily planning and scheduling from the new flow, makes interactive courses and problem activities peer choices, and retains Host writes with SQLite. Conflicting requirements below are superseded for this work; historical compatibility, original responses, sources and bounded assessment remain applicable. This proposal is retained for its remaining rules and verification history, not as a separate daily-planning deliverable.
+
 A child who starts learning needs coherent teaching content and a way to resume, receive explanations, and review later. Existing goals, learning blocks, native conversations, and classroom tools do not guarantee this flow: starting may lead only to a text diagnostic, the classroom entry and selected teaching requirement are not reliably connected, and buttons expose the internal execution protocol.
 
 In qiqiStudy session `session-a18bdfa5-9cd2-466c-8cd5-fe6fe2fd7c69` on November 27, 2026, starting Chinese learning took about 775 seconds and answering “幕” took about 368 seconds, with 30 and 11 model steps respectively. Neither full classroom generation nor content presentation tools were invoked. This is an observed failure baseline, not proof of an external service failure or a performance estimate for every learning request.

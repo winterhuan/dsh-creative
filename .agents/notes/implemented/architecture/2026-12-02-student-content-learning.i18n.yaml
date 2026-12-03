@@ -1,0 +1,28 @@
+# Bilingual-pair consistency record for 2026-12-02-student-content-learning.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-12-02-student-content-learning.md
+/agent-note-student-learning-from-the-knowledge-library-to-the-sidebar:
+  en: e968fa9973034d19
+  zh: 7f57a265d4ea2624
+/agent-note-student-learning-from-the-knowledge-library-to-the-sidebar/problem:
+  en: e45378cdac862d56
+  zh: af1e5262ffb94201
+/agent-note-student-learning-from-the-knowledge-library-to-the-sidebar/decision:
+  en: b582309cade48087
+  zh: 034b9fe241f8fbef
+/agent-note-student-learning-from-the-knowledge-library-to-the-sidebar/decision/retain-and-remove:
+  en: 089d93a005e3bf71
+  zh: 9992b297149ae8be
+/agent-note-student-learning-from-the-knowledge-library-to-the-sidebar/decision/implementation-ownership:
+  en: d7070ecc08ebd6a4
+  zh: 50f2ea40657f413a
+/agent-note-student-learning-from-the-knowledge-library-to-the-sidebar/verification:
+  en: a2eea30a5cb8cb7d
+  zh: a0e23dcea79dbca7
+/agent-note-student-learning-from-the-knowledge-library-to-the-sidebar/alternatives-considered:
+  en: d0814fc3e46594fa
+  zh: ee9e16e31ab39922
+/agent-note-student-learning-from-the-knowledge-library-to-the-sidebar/consequences:
+  en: d210df3e29eb28ae
+  zh: af07b784cb8ec94f

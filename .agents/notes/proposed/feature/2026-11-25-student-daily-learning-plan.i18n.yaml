@@ -3,11 +3,11 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write .agents/notes/proposed/feature/2026-11-25-student-daily-learning-plan.md
 /agent-note-student-daily-learning-plan-and-learner-flow-spec:
-  en: e80a1fc85f6d6563
-  zh: 516268939f38f454
+  en: bc2382030abce898
+  zh: 180082d5d438d19e
 /agent-note-student-daily-learning-plan-and-learner-flow-spec/problem:
-  en: c500ef5597e820e5
-  zh: 7145a4b291b59280
+  en: 3072f1eae4ceb5da
+  zh: 892f1dd5287a907d
 /agent-note-student-daily-learning-plan-and-learner-flow-spec/problem/current-evidence:
   en: 9ef0d23b3b5bef33
   zh: 24dc9ea7eee802f4

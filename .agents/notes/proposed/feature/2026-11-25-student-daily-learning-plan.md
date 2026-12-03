@@ -4,9 +4,11 @@ Status: proposed
 
 English | [中文](2026-11-25-student-daily-learning-plan.zh.md)
 
-The [unit course spec](2026-11-27-student-unit-course-spec.md) further defines full interactive lessons for new learning, mini-lessons for review and explanation, unit outlines, and generation per lesson on demand. It partially refines this proposal's teaching order while retaining native file persistence, real evidence, and bounded assessment; course organization and generation behavior remain to be implemented.
+The [unit course spec](2026-11-27-student-unit-course-spec.md) records unit organization and lesson recovery. Its mandatory full-course-first order and direct-file-write direction are subject to the replacement scope below.
 
 ## Problem
+
+The [library-to-sidebar design](../../implemented/architecture/2026-12-02-student-content-learning.md) owns the new learning entry and delivery scope. It removes daily planning and scheduling from the new flow, makes interactive courses and problem activities peer choices, and retains Host writes with SQLite. Conflicting requirements below are superseded for this work; historical compatibility, original responses, sources and bounded assessment remain applicable. This proposal is retained for its remaining rules and verification history, not as a separate daily-planning deliverable.
 
 Children entering Student each day need to know what to learn, why those activities were selected, how to continue, and when they can finish. Parents need to confirm learning directions and school progress without choosing subjects, goals or questions every day. The capability catalog, learning records and continuation query provide part of this foundation, but do not organize these decisions into a stable, recoverable daily plan.
 
