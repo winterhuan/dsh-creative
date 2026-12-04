@@ -29,12 +29,12 @@ Select a textbook chapter or unit in the library, generate an interactive course
 | SQLite | Save textbook metadata, courses and results; reject version conflicts. |
 | OpenMAIC | Generate and play classrooms; provide original submissions and official grading. |
 
-DSH owns workspaces, native sessions, models and authorization. Student uses existing presets, slots, tools and Remote services. The model invokes the course tool; the UI opens classrooms and reads results through the authorized Host. No daily-plan or separate problem-study flow is created.
+DSH owns workspaces, native sessions, models and authorization. Student uses existing presets, slots, tools and Remote services. The model invokes `openmaic_generate`; the UI opens classrooms and reads results through the authorized Host. No daily-plan or separate problem-study flow is created.
 
 <a id="evidence"></a>
 ## Materials and learning evidence
 
-The Host saves the request, selected text and page images before model execution. Material uploads are separate from teaching instructions; the official plugin owns teaching and display. No additional Student draft or course-review step is required.
+The Host saves the request, selected text and page images before model execution. Material uploads are separate from teaching instructions; user requirements are retained when the agent adds instructions. OpenMAIC owns classroom design and display. No additional Student draft or course-review step is required.
 
 Classroom results bind the original account, learner, term and course. Reads save questions, raw answers and official feedback by response identity. Ungraded answers and no submissions have separate displays. Repeated reads preserve original answers; temporary service failures can show saved results.
 
