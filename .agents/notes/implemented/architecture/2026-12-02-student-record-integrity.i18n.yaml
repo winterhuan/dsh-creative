@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-12-02-student-record-integrity.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-12-02-student-record-integrity.md
+/agent-note-student-record-ownership-and-retry-integrity:
+  en: 22bf5e614f174e0f
+  zh: e5d736775f823eef
+/agent-note-student-record-ownership-and-retry-integrity/problem:
+  en: 118193f12508defa
+  zh: 386c602043b4bd02
+/agent-note-student-record-ownership-and-retry-integrity/decision:
+  en: 6aa4bdf6c57504de
+  zh: 9511c0a488c077ff
+/agent-note-student-record-ownership-and-retry-integrity/alternatives-considered:
+  en: fad81a9642126f4d
+  zh: a528d2e2844518ea
+/agent-note-student-record-ownership-and-retry-integrity/verification:
+  en: 80062f315c84b83d
+  zh: 5d0a153d3178da3e
+/agent-note-student-record-ownership-and-retry-integrity/consequences:
+  en: 1046dd3f27fb0451
+  zh: 89cf020d3f657102

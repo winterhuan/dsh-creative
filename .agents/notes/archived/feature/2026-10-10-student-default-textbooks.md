@@ -1,6 +1,7 @@
 # Agent Note: Default textbooks without assumed school alignment
 
 Status: implemented
+Archived: 2026-12-04
 
 English | [中文](2026-10-10-student-default-textbooks.zh.md)
 

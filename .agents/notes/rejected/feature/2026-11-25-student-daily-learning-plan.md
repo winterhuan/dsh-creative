@@ -1,6 +1,6 @@
 # Agent Note: Student daily learning plan and learner flow spec
 
-Status: proposed
+Status: rejected — Superseded by textbook-selected interactive courses and official results.
 
 English | [中文](2026-11-25-student-daily-learning-plan.zh.md)
 
@@ -8,7 +8,7 @@ The [unit course spec](2026-11-27-student-unit-course-spec.md) records unit orga
 
 ## Problem
 
-The [library-to-sidebar design](../../implemented/architecture/2026-12-02-student-content-learning.md) owns the new learning entry and delivery scope. It removes daily planning and scheduling from the new flow, makes interactive courses and problem activities peer choices, and retains Host writes with SQLite. Conflicting requirements below are superseded for this work; historical compatibility, original responses, sources and bounded assessment remain applicable. This proposal is retained for its remaining rules and verification history, not as a separate daily-planning deliverable.
+The [library-to-sidebar design](../../archived/architecture/2026-12-02-student-content-learning.md) owns the new learning entry and delivery scope. It removes daily planning and scheduling from the new flow, makes interactive courses and problem activities peer choices, and retains Host writes with SQLite. Conflicting requirements below are superseded for this work; historical compatibility, original responses, sources and bounded assessment remain applicable. This proposal is retained for its remaining rules and verification history, not as a separate daily-planning deliverable.
 
 Children entering Student each day need to know what to learn, why those activities were selected, how to continue, and when they can finish. Parents need to confirm learning directions and school progress without choosing subjects, goals or questions every day. The capability catalog, learning records and continuation query provide part of this foundation, but do not organize these decisions into a stable, recoverable daily plan.
 
@@ -20,10 +20,10 @@ The pre-implementation review examined Student `0.2.6` production logic and sour
 
 | Problem | Observable result | Source |
 | --- | --- | --- |
-| Recommendations lack daily organization | The page queries the locally remembered subject, initially math; it has no cross-subject daily task list or completion boundary. | [Subject selection](../../../../plugins/dsh-student/packages/winterhuan/student/src/client/desk.tsx), [context query](../../../../plugins/dsh-student/packages/winterhuan/student/src/client/workspace.ts) |
-| Scope confirmation has no complete path | A profile without `learningScopes` holds learning; the primary button opens the generic parent page, while the profile setup intent omits scope confirmation. | [Learning page](../../../../plugins/dsh-student/packages/winterhuan/student/src/client/today-view.tsx), [copy](../../../../plugins/dsh-student/packages/winterhuan/student/src/client/locales.ts) |
-| Ended blocks can lose remedial priority | A synthetic incorrect counting response requests teaching while active; after block end and on the next day, selection moves to a new goal while counting remains `weak`. This case has no additional mistake declaration or round constraint. | [Continuation query](../../../../plugins/dsh-student/packages/winterhuan/student/src/learning/mastery.ts) |
-| Recommendation and display disagree | The same synthetic capability is weak in `goalProgress`, but has no corresponding old map objective or displayed weak point. | [Dashboard projection](../../../../plugins/dsh-student/packages/winterhuan/student/src/dashboard.ts), [learning page](../../../../plugins/dsh-student/packages/winterhuan/student/src/client/today-view.tsx) |
+| Recommendations lack daily organization | The page queries the locally remembered subject, initially math; it has no cross-subject daily task list or completion boundary. | `Subject selection`, [context query](../../../../plugins/dsh-student/packages/winterhuan/student/src/client/workspace.ts) |
+| Scope confirmation has no complete path | A profile without `learningScopes` holds learning; the primary button opens the generic parent page, while the profile setup intent omits scope confirmation. | `Learning page`, [copy](../../../../plugins/dsh-student/packages/winterhuan/student/src/client/locales.ts) |
+| Ended blocks can lose remedial priority | A synthetic incorrect counting response requests teaching while active; after block end and on the next day, selection moves to a new goal while counting remains `weak`. This case has no additional mistake declaration or round constraint. | `Continuation query` |
+| Recommendation and display disagree | The same synthetic capability is weak in `goalProgress`, but has no corresponding old map objective or displayed weak point. | `Dashboard projection`, `learning page` |
 
 ## Proposal
 
@@ -31,7 +31,7 @@ Student reuses the learner profile, school progress and actual learning records 
 
 ### Scope and existing decisions
 
-Retain the [learning-flow and evidence architecture](../architecture/2026-11-12-student-learning-flow-architecture.md): native conversation, direct agent authoring of official files, read-only CLI validation and independent application reads. Retain capabilities, question families, source verification and classroom binding from the [OpenMAIC learning loop](2026-11-22-student-openmaic-learning-loop.md). This proposal owns daily organization and page states above that loop.
+Retain the [learning-flow and evidence architecture](../../implemented/architecture/2026-11-12-student-learning-flow-architecture.md): native conversation, direct agent authoring of official files, read-only CLI validation and independent application reads. Retain capabilities, question families, source verification and classroom binding from the `OpenMAIC learning loop`. This proposal owns daily organization and page states above that loop.
 
 This proposal partially changes the earlier choice to derive every next step from existing files without a plan file: add daily arrangement files within one learner and term to preserve the order users saw or selected. Mastery, assessment and review due dates still derive from original evidence. It also proposes one new bounded review on a subsequent learning day after the previous review round ended, under the rules below. Existing proposals remain active and cross-linked; no implemented note is fully superseded or requires archival here.
 

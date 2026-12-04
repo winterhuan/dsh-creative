@@ -1,6 +1,7 @@
 # Agent Note: 默认教材不推定校内课程匹配
 
 Status: implemented
+Archived: 2026-12-04
 
 [English](2026-10-10-student-default-textbooks.md) | 中文
 

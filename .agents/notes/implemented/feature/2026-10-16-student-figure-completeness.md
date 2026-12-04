@@ -6,7 +6,7 @@ English | [中文](2026-10-16-student-figure-completeness.zh.md)
 
 ## Problem
 
-The tenth figure kind ([overlap circles](2026-10-16-student-overlap-figure.md)) closed one gap, but walking all four grade-one and grade-two mathematics maps showed more: number splits, pattern strips, number walls, grids (magic squares, seat maps, place-value tables), dot arrays, plane and solid figure rows, counters, centimetre rulers, direction crosses, balances and writing grids had no kind, and the clock could only draw o'clock and half past. Each miss meant a text workaround, a 看图 prompt that could not carry its figure, or waiting for yet another kind.
+The tenth figure kind ([overlap circles](../../archived/feature/2026-10-16-student-overlap-figure.md)) closed one gap, but walking all four grade-one and grade-two mathematics maps showed more: number splits, pattern strips, number walls, grids (magic squares, seat maps, place-value tables), dot arrays, plane and solid figure rows, counters, centimetre rulers, direction crosses, balances and writing grids had no kind, and the clock could only draw o'clock and half past. Each miss meant a text workaround, a 看图 prompt that could not carry its figure, or waiting for yet another kind.
 
 ## Decision
 

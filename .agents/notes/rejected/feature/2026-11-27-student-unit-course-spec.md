@@ -1,12 +1,12 @@
 # Agent Note: Student unit courses and full interactive lessons first
 
-Status: proposed
+Status: rejected — Superseded by textbook-selected interactive courses and official results.
 
 English | [中文](2026-11-27-student-unit-course-spec.zh.md)
 
 ## Problem
 
-The [library-to-sidebar design](../../implemented/architecture/2026-12-02-student-content-learning.md) owns the new learning entry and delivery scope. It removes daily planning and scheduling from the new flow, makes interactive courses and problem activities peer choices, and retains Host writes with SQLite. Conflicting requirements below are superseded for this work; historical compatibility, original responses, sources and bounded assessment remain applicable. This proposal is retained for its remaining rules and verification history, not as a separate daily-planning deliverable.
+The [library-to-sidebar design](../../archived/architecture/2026-12-02-student-content-learning.md) owns the new learning entry and delivery scope. It removes daily planning and scheduling from the new flow, makes interactive courses and problem activities peer choices, and retains Host writes with SQLite. Conflicting requirements below are superseded for this work; historical compatibility, original responses, sources and bounded assessment remain applicable. This proposal is retained for its remaining rules and verification history, not as a separate daily-planning deliverable.
 
 A child who starts learning needs coherent teaching content and a way to resume, receive explanations, and review later. Existing goals, learning blocks, native conversations, and classroom tools do not guarantee this flow: starting may lead only to a text diagnostic, the classroom entry and selected teaching requirement are not reliably connected, and buttons expose the internal execution protocol.
 
@@ -18,9 +18,9 @@ This spec defines proposed product behavior, data responsibilities, and acceptan
 
 ### Scope and existing decisions
 
-This spec partially revises the cold-start path in the [daily learning plan](2026-11-25-student-daily-learning-plan.md): missing evidence no longer automatically turns new learning into a separate diagnostic task; any necessary brief check belongs inside the lesson. School progress limits, subject recommendations, bounded review, and explicit closure remain.
+This spec partially revises the cold-start path in the `daily learning plan`: missing evidence no longer automatically turns new learning into a separate diagnostic task; any necessary brief check belongs inside the lesson. School progress limits, subject recommendations, bounded review, and explicit closure remain.
 
-This spec refines lesson selection and presentation in the [OpenMAIC learning loop](2026-11-22-student-openmaic-learning-loop.md), adding unit organization and lesson recovery. That proposal retains ownership of classroom feedback import, question-family consolidation, and capability mapping. The [native learning architecture](../architecture/2026-11-12-student-learning-flow-architecture.md) retains native conversations, agent edits to formal files, read-only CLI validation, and independent app reads. This scope introduces neither a general write tool nor a separate tutoring engine.
+This spec refines lesson selection and presentation in the `OpenMAIC learning loop`, adding unit organization and lesson recovery. That proposal retains ownership of classroom feedback import, question-family consolidation, and capability mapping. The [native learning architecture](../../implemented/architecture/2026-11-12-student-learning-flow-architecture.md) retains native conversations, agent edits to formal files, read-only CLI validation, and independent app reads. This scope introduces neither a general write tool nor a separate tutoring engine.
 
 All three proposals remain active with cross-links because this spec only refines part of each. Existing decisions on [removing time limits](../../implemented/feature/2026-10-30-student-overhaul.md), [school progress](../../implemented/feature/2026-10-14-student-school-frontier.md), and [separating classroom transport from learning evidence](../../implemented/feature/2026-10-28-student-openmaic-lessons.md) still constrain the design and are not archived; the last note's historical shell path is not authority for current interfaces. This spec does not change mastery thresholds, review intervals, or the question bank, migrate the entire capability tree, or automatically prepare every classroom in a unit in the background.
 

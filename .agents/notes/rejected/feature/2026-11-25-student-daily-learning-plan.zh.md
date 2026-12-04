@@ -1,6 +1,6 @@
 # Agent Note: Student 每日学习计划与学习主流程 spec
 
-Status: proposed
+Status: rejected — Superseded by textbook-selected interactive courses and official results.
 
 [English](2026-11-25-student-daily-learning-plan.md) | 中文
 
@@ -8,7 +8,7 @@ Status: proposed
 
 ## Problem
 
-[知识库到学习侧栏设计](../../implemented/architecture/2026-12-02-student-content-learning.zh.md)负责新的学习入口与交付范围：新流程移除每日计划和调度，互动课程与问题学习平级选择，保留 Host 写入与 SQLite。下文与其冲突的要求不再适用于本轮改造；历史兼容、原回答、来源与有限检验要求继续有效。本提案保留其余规则和历史验证依据，不作为独立的每日计划交付任务。
+[知识库到学习侧栏设计](../../archived/architecture/2026-12-02-student-content-learning.md)负责新的学习入口与交付范围：新流程移除每日计划和调度，互动课程与问题学习平级选择，保留 Host 写入与 SQLite。下文与其冲突的要求不再适用于本轮改造；历史兼容、原回答、来源与有限检验要求继续有效。本提案保留其余规则和历史验证依据，不作为独立的每日计划交付任务。
 
 孩子每天进入 Student 后，需要知道今天学什么、为什么安排这些内容、怎样接着学，以及何时可以结束。家长需要确认阶段性学习方向和学校进度，无需每天选科、选知识点或准备题目。现有能力目录、学习记录和下一步查询已具备部分基础，但还没有把这些决策组织成稳定、可恢复的每日计划。
 
@@ -20,10 +20,10 @@ Status: proposed
 
 | 问题 | 可观察结果 | 源码依据 |
 | --- | --- | --- |
-| 推荐缺少每日组织 | 页面按本地记住的学科查询下一步，初始默认为数学；没有跨科今日任务与完成边界。 | [学科选择](../../../../plugins/dsh-student/packages/winterhuan/student/src/client/desk.tsx)、[上下文查询](../../../../plugins/dsh-student/packages/winterhuan/student/src/client/workspace.ts) |
-| 范围确认未闭环 | 有档案但缺少 `learningScopes` 时暂停；主按钮只切到通用家长页，档案设置意图没有包含范围确认。 | [学习页](../../../../plugins/dsh-student/packages/winterhuan/student/src/client/today-view.tsx)、[文案](../../../../plugins/dsh-student/packages/winterhuan/student/src/client/locales.ts) |
-| 结束后遗漏薄弱目标 | 合成数数错答在活动中触发讲解；结束学习段后及次日推荐新目标，数数仍为 `weak`。该例没有额外错题声明或轮次约束。 | [继续查询](../../../../plugins/dsh-student/packages/winterhuan/student/src/learning/mastery.ts) |
-| 推荐与展示不一致 | 同一合成能力记录在 `goalProgress` 中为薄弱，旧地图目标、页面薄弱点列表却没有对应项。 | [面板投影](../../../../plugins/dsh-student/packages/winterhuan/student/src/dashboard.ts)、[学习页](../../../../plugins/dsh-student/packages/winterhuan/student/src/client/today-view.tsx) |
+| 推荐缺少每日组织 | 页面按本地记住的学科查询下一步，初始默认为数学；没有跨科今日任务与完成边界。 | `学科选择`、[上下文查询](../../../../plugins/dsh-student/packages/winterhuan/student/src/client/workspace.ts) |
+| 范围确认未闭环 | 有档案但缺少 `learningScopes` 时暂停；主按钮只切到通用家长页，档案设置意图没有包含范围确认。 | `学习页`、[文案](../../../../plugins/dsh-student/packages/winterhuan/student/src/client/locales.ts) |
+| 结束后遗漏薄弱目标 | 合成数数错答在活动中触发讲解；结束学习段后及次日推荐新目标，数数仍为 `weak`。该例没有额外错题声明或轮次约束。 | `继续查询` |
+| 推荐与展示不一致 | 同一合成能力记录在 `goalProgress` 中为薄弱，旧地图目标、页面薄弱点列表却没有对应项。 | `面板投影`、`学习页` |
 
 ## Proposal
 
@@ -31,7 +31,7 @@ Student 沿用已有档案、学校进度和实际学习记录建议今天的内
 
 ### 范围与既有决策
 
-沿用[学习流程与证据架构](../architecture/2026-11-12-student-learning-flow-architecture.zh.md)的原生对话、agent（智能体）直接编辑正式文件、只读 CLI（命令行界面）校验与应用独立读取规则。沿用 [OpenMAIC 学习闭环](2026-11-22-student-openmaic-learning-loop.zh.md)的能力、母题、来源核验和课堂绑定；本提案负责其上层的每日安排与页面状态。
+沿用[学习流程与证据架构](../../implemented/architecture/2026-11-12-student-learning-flow-architecture.zh.md)的原生对话、agent（智能体）直接编辑正式文件、只读 CLI（命令行界面）校验与应用独立读取规则。沿用 `OpenMAIC 学习闭环`的能力、母题、来源核验和课堂绑定；本提案负责其上层的每日安排与页面状态。
 
 本提案部分调整上述提案中“下一步完全由现有文件推导、不新增计划文件”的选择：增加学生和学期内的每日安排文件，保存用户已看到或选择的顺序；掌握、评价、复习到期仍从原证据推导。另提议允许下一学习日为已结束的复习轮次建立一次新的有限复习，具体约束见下文。旧提案保持有效并交叉引用，本次没有已被完全取代的 implemented 笔记需要归档。
 

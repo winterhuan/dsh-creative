@@ -1,6 +1,7 @@
 # Agent Note: 重叠圈成为可打印图形
 
 Status: implemented
+Archived: 2026-12-04
 
 [English](2026-10-16-student-overlap-figure.md) | 中文
 
@@ -10,7 +11,7 @@ Status: implemented
 
 ## 决策
 
-`overlap` 是第十种 `figure`：两个相交的圈，`left`、`right` 写在各自圈的正上方，`leftOnly`、`both`、`rightOnly` 各写左圈独有、两圈重叠、右圈独有区域的一个标签（空标签印答案框，与其他图形一致），可选 `total` 画在两圈下方的括号处。它同时覆盖教材里的两种用法：和圈（`left`、`right` 是目标数，圈里两个数相加等于它，重叠区的数同时计入两个和，常见于二年级 100 以内加减；`left`、`right` 留空印答案框，用于求圈上的数本身）和集合图（`left`、`right` 是集合名，三个区域各写数量，`total` 求一共）。渲染器画两个圆心距等于 1.25 倍半径的圆、在可用宽度里居中，`figureHeight` 报 144 点（带 total 时 172 点），题目不会被分页拆开。[出题参考](../../../../plugins/dsh-student/packages/winterhuan/student/knowledge/skills/study/references/questions.md)、`worksheet` 工具描述、练习卷提示词和两份 README 都列出这种图形；printable-figures 测试现在画满十种——此前只列了九种里的六种，数轴、钟面、小棒随这一次一起补上。
+`overlap` 是第十种 `figure`：两个相交的圈，`left`、`right` 写在各自圈的正上方，`leftOnly`、`both`、`rightOnly` 各写左圈独有、两圈重叠、右圈独有区域的一个标签（空标签印答案框，与其他图形一致），可选 `total` 画在两圈下方的括号处。它同时覆盖教材里的两种用法：和圈（`left`、`right` 是目标数，圈里两个数相加等于它，重叠区的数同时计入两个和，常见于二年级 100 以内加减；`left`、`right` 留空印答案框，用于求圈上的数本身）和集合图（`left`、`right` 是集合名，三个区域各写数量，`total` 求一共）。渲染器画两个圆心距等于 1.25 倍半径的圆、在可用宽度里居中，`figureHeight` 报 144 点（带 total 时 172 点），题目不会被分页拆开。[图形 schema](../../../../plugins/dsh-student/packages/winterhuan/student/src/schema.ts)定义标签和支持的类型；可打印图形测试覆盖渲染器。
 
 ## 考虑过的替代方案
 
@@ -18,7 +19,7 @@ Status: implemented
 
 **一个带 N 个圆的通用集合图 kind。** 教材里的图就是两个圆；固定形状让校验、布局和高度计算都最简单，真需要三圈时按同样方式加一种即可。
 
-**把和圈与集合图拆成两种 kind。** 两者的几何、三个区域标签和留空印框规则完全相同，只是圈上方标签的语义（目标数 vs 集合名）；拆成两种只扩大词汇表和测试面，没有渲染收益。语义由出题参考说明，模型按题意填标签即可。
+**把和圈与集合图拆成两种 kind。** 两者的几何、三个区域标签和留空印框规则完全相同，只是圈上方标签的语义（目标数 vs 集合名）；拆成两种只扩大词汇表和测试面，没有渲染收益。标签按具体题目表达相应语义。
 
 **复用 `bar-model` 或 `shapes`。**** 两者都表达不了“同时在两个集合里”，用文字补描述就失去了配图的意义。
 

@@ -1,12 +1,12 @@
 # Agent Note: Student 单元课程与完整互动课优先学习规格
 
-Status: proposed
+Status: rejected — Superseded by textbook-selected interactive courses and official results.
 
 [English](2026-11-27-student-unit-course-spec.md) | 中文
 
 ## Problem
 
-[知识库到学习侧栏设计](../../implemented/architecture/2026-12-02-student-content-learning.zh.md)负责新的学习入口与交付范围：新流程移除每日计划和调度，互动课程与问题学习平级选择，保留 Host 写入与 SQLite。下文与其冲突的要求不再适用于本轮改造；历史兼容、原回答、来源与有限检验要求继续有效。本提案保留其余规则和历史验证依据，不作为独立的每日计划交付任务。
+[知识库到学习侧栏设计](../../archived/architecture/2026-12-02-student-content-learning.md)负责新的学习入口与交付范围：新流程移除每日计划和调度，互动课程与问题学习平级选择，保留 Host 写入与 SQLite。下文与其冲突的要求不再适用于本轮改造；历史兼容、原回答、来源与有限检验要求继续有效。本提案保留其余规则和历史验证依据，不作为独立的每日计划交付任务。
 
 孩子点击开始学习，需要得到连贯的教学内容，并能在之后恢复课程、补讲和复习。现有的目标、学习段、原生对话和课堂工具不足以保证这个流程：开始学习可能只进入文字摸底，课程入口、所选目标和教学需求未形成稳定衔接，按钮还会展示内部执行协议。
 
@@ -18,9 +18,9 @@ Status: proposed
 
 ### 范围与既有决策
 
-本 spec 部分调整[每日学习方案](2026-11-25-student-daily-learning-plan.zh.md)中的冷启动路径：缺少证据不再自动把新学转为独立摸底任务；必要的简短了解嵌入课程。保留学校进度限制、跨科推荐、有限复习和主动收尾。
+本 spec 部分调整`每日学习方案`中的冷启动路径：缺少证据不再自动把新学转为独立摸底任务；必要的简短了解嵌入课程。保留学校进度限制、跨科推荐、有限复习和主动收尾。
 
-本 spec 细化[OpenMAIC 学习闭环](2026-11-22-student-openmaic-learning-loop.zh.md)的课程选择和呈现顺序，新增单元组织与分节恢复；原提案继续拥有课堂反馈导入、母题归并及能力映射。保留[原生学习架构](../architecture/2026-11-12-student-learning-flow-architecture.zh.md)的原生会话、agent 直接写正式文件、只读 CLI 校验与应用独立读取，不在本期引入通用写入工具或另一套辅导执行器。
+本 spec 细化`OpenMAIC 学习闭环`的课程选择和呈现顺序，新增单元组织与分节恢复；原提案继续拥有课堂反馈导入、母题归并及能力映射。保留[原生学习架构](../../implemented/architecture/2026-11-12-student-learning-flow-architecture.zh.md)的原生会话、agent 直接写正式文件、只读 CLI 校验与应用独立读取，不在本期引入通用写入工具或另一套辅导执行器。
 
 以上三份提案均为部分细化，继续保留并交叉引用。现有[取消时长限制](../../implemented/feature/2026-10-30-student-overhaul.zh.md)、[学校进度](../../implemented/feature/2026-10-14-student-school-frontier.zh.md)及[课堂传输与学习证据分离](../../implemented/feature/2026-10-28-student-openmaic-lessons.zh.md)的决策仍有约束价值，不归档；后者的历史 shell 路径不作为当前接口依据。本文不改掌握阈值、复习间隔、既有题库，不实施能力树整体迁移，也不新增后台自动备齐整单元课程。
 

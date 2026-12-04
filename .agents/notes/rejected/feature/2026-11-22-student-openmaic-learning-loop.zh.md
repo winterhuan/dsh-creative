@@ -1,6 +1,6 @@
 # Agent Note: Student 以官方 OpenMAIC 串起简化学习闭环
 
-Status: proposed
+Status: rejected — Superseded by textbook-selected interactive courses and official results.
 
 [English](2026-11-22-student-openmaic-learning-loop.md) | 中文
 
@@ -8,13 +8,13 @@ Status: proposed
 
 ## Problem
 
-[知识库到学习侧栏设计](../../implemented/architecture/2026-12-02-student-content-learning.zh.md)负责新的学习入口与交付范围：新流程移除每日计划和调度，互动课程与问题学习平级选择，保留 Host 写入与 SQLite。下文与其冲突的要求不再适用于本轮改造；历史兼容、原回答、来源与有限检验要求继续有效。本提案保留其余规则和历史验证依据，不作为独立的每日计划交付任务。
+[知识库到学习侧栏设计](../../archived/architecture/2026-12-02-student-content-learning.md)负责新的学习入口与交付范围：新流程移除每日计划和调度，互动课程与问题学习平级选择，保留 Host 写入与 SQLite。下文与其冲突的要求不再适用于本轮改造；历史兼容、原回答、来源与有限检验要求继续有效。本提案保留其余规则和历史验证依据，不作为独立的每日计划交付任务。
 
-[记录一致性提案](../architecture/2026-12-02-student-record-integrity.zh.md)部分替代本提案的直接写文件方向，改为 Host 执行业务操作、SQLite 保存核心记录，并在发布新题或接受正式评分前强制复核。历史记录迁移与清理也由该提案负责，其余相容的课堂证据要求按知识库到学习侧栏的范围继续适用。
+[记录一致性提案](../../implemented/architecture/2026-12-02-student-record-integrity.zh.md)部分替代本提案的直接写文件方向，改为 Host 执行业务操作、SQLite 保存核心记录，并在发布新题或接受正式评分前强制复核。历史记录迁移与清理也由该提案负责，其余相容的课堂证据要求按知识库到学习侧栏的范围继续适用。
 
 Student 已有目标、作答、评价、薄弱点和错题复习，但孩子需要在练习、生成课堂、最近课程、课后巩固和家长资料之间选择。家长还要处理服务地址、查询与重试。用户希望先看简化设计和分步改造清单：以官方 `dsh-openmaic` 为课堂核心，让孩子能持续使用。旧数据需要合并融合，同类型题目在题库中只保留一道母题。
 
-当前 [TodayView](../../../../plugins/dsh-student/packages/winterhuan/student/src/client/today-view.tsx)同时呈现课堂、今日计划、兴趣练习、到期复习、其他活动、打印、理解提醒和摸底；就绪课堂未匹配建议目标时会回退到任意就绪课堂。[课程列表](../../../../plugins/dsh-student/packages/winterhuan/student/src/client/lessons-view.tsx)另外暴露生成、查询、重试和巩固。[提示词](../../../../plugins/dsh-student/packages/winterhuan/student/src/client/prompts.ts)与 preset 仍要求 shell/curl 操作本地服务。这些能力需要串成顺序，而不是继续增加并列入口。
+当前 `TodayView`同时呈现课堂、今日计划、兴趣练习、到期复习、其他活动、打印、理解提醒和摸底；就绪课堂未匹配建议目标时会回退到任意就绪课堂。`课程列表`另外暴露生成、查询、重试和巩固。[提示词](../../../../plugins/dsh-student/packages/winterhuan/student/src/client/prompts.ts)与 preset 仍要求 shell/curl 操作本地服务。这些能力需要串成顺序，而不是继续增加并列入口。
 
 ### 官方体验证据
 
@@ -43,7 +43,7 @@ Student 已有目标、作答、评价、薄弱点和错题复习，但孩子需
 
 把 Student 设计成学习的组织者，官方 OpenMAIC 提供课堂与教学呈现。孩子默认只有“学习”主入口，看到一个目标和一个下一步；“家长”容纳设置与记录。原生对话仍执行操作，快捷按钮发送完整意图；已有正式文件保存回答和评价，CLI 与应用共用校验。
 
-本提案细化[学习流提案](../architecture/2026-11-12-student-learning-flow-architecture.zh.md)，保留其原生对话、直接文件编辑、帮助与真实日期规则。它拟替换其中的 OpenMAIC shell 主路径、并列导航及重复题库条目，并改变[外部课堂记录决策](../../implemented/feature/2026-10-28-student-openmaic-lessons.zh.md)的生成归属与归档保留；生成日志独立、凭据隔离和浏览器播放的理由仍适用。实现前这些变化都是提议。
+本提案细化[学习流提案](../../implemented/architecture/2026-11-12-student-learning-flow-architecture.zh.md)，保留其原生对话、直接文件编辑、帮助与真实日期规则。它拟替换其中的 OpenMAIC shell 主路径、并列导航及重复题库条目，并改变[外部课堂记录决策](../../implemented/feature/2026-10-28-student-openmaic-lessons.zh.md)的生成归属与归档保留；生成日志独立、凭据隔离和浏览器播放的理由仍适用。实现前这些变化都是提议。
 
 [每日学习 spec](2026-11-25-student-daily-learning-plan.zh.md)补充跨科安排、范围确认、每日收尾和统一进度展示，并提议以最小每日计划文件保存安排事实，以及在后续学习日重新评估已结束复习轮次的需求。本提案继续拥有课堂、原始证据和学习段规则；这些调整尚未取代当前运行行为。
 
@@ -69,7 +69,7 @@ Student 已有目标、作答、评价、薄弱点和错题复习，但孩子需
 
 旧地图混合课程覆盖条目与能力，部分语文条目打包整个单元，部分英语条目混合认读与口语任务。先依据已核对课程/教材要求重建能力结构，再映射旧目录。旧条目数量不决定新目标集合，旧目录只作为课程/历史索引，不作为能力覆盖的依据。每项新目标必须写明孩子能做什么、适用难度/范围、如何检验及必要先修；独立可检验的能力拆开，数字/文本变式仍只作实例。迁移前先形成可审查的能力目标树及目标—母题关联。
 
-历史回答只映射到原题面/证据支持的新目标，旧整单元评分不能证明每项拆分能力。原 ID 与证据保留，不确定映射待核对。[能力目标重建稿](../../../../plugins/dsh-student/docs/capability-rebuild/README.zh.md)已交付三科目标树、检验判据、先修、123类母题和117条旧目标/122道旧题的条件映射；目标统计来自能力分解，不作为固定学习任务数。13项能力尚无旧课程关联，具体教材与真实历史证据仍需核对，当前运行地图和日常数据未迁移。
+历史回答只映射到原题面/证据支持的新目标，旧整单元评分不能证明每项拆分能力。原 ID 与证据保留，不确定映射待核对。`能力目标重建稿`已交付三科目标树、检验判据、先修、123类母题和117条旧目标/122道旧题的条件映射；目标统计来自能力分解，不作为固定学习任务数。13项能力尚无旧课程关联，具体教材与真实历史证据仍需核对，当前运行地图和日常数据未迁移。
 
 ### 用户看到的简化设计
 
@@ -94,7 +94,7 @@ Student 已有目标、作答、评价、薄弱点和错题复习，但孩子需
 
 例如 8+7、9+6 和 8+6 归入“20以内进位加法的凑十法”母题，数字约束包括十以内加数与需要进位；退位减法属于另一母题。巩固只按缺口生成基本、理解或变式任务，不把具体数字题追加进题库。开放题保留接受答案的判据，不强制唯一字符串。
 
-现有[查询](../../../../plugins/dsh-student/packages/winterhuan/student/src/learning/queries.ts)合并内置与工作区题库时只按 ID 去重，[来源校验](../../../../plugins/dsh-student/packages/winterhuan/student/src/files/validation.ts)依赖旧 exerciseId。题目或目标的旧条目数都不能证明能力覆盖或语义重复。重建须同时处理有效目标/题库结构和旧引用，不能只删除 UI 列表里的题。
+现有`查询`合并内置与工作区题库时只按 ID 去重，[来源校验](../../../../plugins/dsh-student/packages/winterhuan/student/src/files/validation.ts)依赖旧 exerciseId。题目或目标的旧条目数都不能证明能力覆盖或语义重复。重建须同时处理有效目标/题库结构和旧引用，不能只删除 UI 列表里的题。
 
 | 旧数据 | 融合结果 |
 | --- | --- |
@@ -186,7 +186,7 @@ Host 自动维护账户授权，家长一次配置凭据，不必周期性复制
 
 ### 最小数据与反馈
 
-当前 Student 支持语文、数学、英语，内置地图覆盖一、二年级上下学期，本次改造保留该范围。[当前读取](../../../../plugins/dsh-student/packages/winterhuan/student/src/files/read.ts)不加载旧学期证据；[现有推荐](../../../../plugins/dsh-student/packages/winterhuan/student/src/learning/mastery.ts)通常把到期错题复习放在新学习后。本方案新增已校验归档引用及上述有数量上限的短复习优先规则。
+当前 Student 支持语文、数学、英语，内置地图覆盖一、二年级上下学期，本次改造保留该范围。[当前读取](../../../../plugins/dsh-student/packages/winterhuan/student/src/files/read.ts)不加载旧学期证据；`现有推荐`通常把到期错题复习放在新学习后。本方案新增已校验归档引用及上述有数量上限的短复习优先规则。
 
 扩展[课堂日志](../../../../plugins/dsh-student/packages/winterhuan/student/src/openmaic.ts)的学生/学期/学习段/母题绑定与导入检查点，扩展[学习段](../../../../plugins/dsh-student/packages/winterhuan/student/src/files/schema.ts)的稳定题目实例引用、外部回答来源、完成事实和计划检验任务。课堂回答与必要补题复用一个学习段，不另增巩固实体；练习单保留用途。创建外部任务前已有本地课堂身份。
 

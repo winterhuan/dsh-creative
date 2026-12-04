@@ -1,19 +1,19 @@
 # Bilingual-pair consistency record for 2026-11-27-student-unit-course-spec.md (docs/i18n/README.md): per heading
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
-#   pnpm run verify-translation-pairing --write .agents/notes/proposed/feature/2026-11-27-student-unit-course-spec.md
+#   pnpm run verify-translation-pairing --write .agents/notes/rejected/feature/2026-11-27-student-unit-course-spec.md
 /agent-note-student-unit-courses-and-full-interactive-lessons-first:
-  en: da3035efe018e066
-  zh: 5c476edca8e6784c
+  en: 6992725166e88c6c
+  zh: d986e6f5a4d00e53
 /agent-note-student-unit-courses-and-full-interactive-lessons-first/problem:
-  en: ecc8db0db6bb9d8e
-  zh: 3656f77fafedd4dc
+  en: 8a9a283c54bfcdba
+  zh: 5981229e3a6d282f
 /agent-note-student-unit-courses-and-full-interactive-lessons-first/proposal:
   en: 9e1a77e021427a68
   zh: 3865448fc543601f
 /agent-note-student-unit-courses-and-full-interactive-lessons-first/proposal/scope-and-existing-decisions:
-  en: 3116d01d6f51c5a9
-  zh: 2c6f625032932eab
+  en: 790241e793491107
+  zh: ab0cee3532f0d9e1
 /agent-note-student-unit-courses-and-full-interactive-lessons-first/proposal/course-levels-and-generation-ownership:
   en: e4f2f6d6356846bf
   zh: bc7f4d0b650828dc

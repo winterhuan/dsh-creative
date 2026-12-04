@@ -1,6 +1,7 @@
 # Agent Note: Student 从知识库生成到学习侧栏的设计
 
 Status: implemented
+Archived: 2026-12-04
 
 [English](2026-12-02-student-content-learning.md) | 中文
 

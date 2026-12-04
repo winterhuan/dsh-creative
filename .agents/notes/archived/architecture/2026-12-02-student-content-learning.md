@@ -1,6 +1,7 @@
 # Agent Note: Student learning from the knowledge library to the sidebar
 
 Status: implemented
+Archived: 2026-12-04
 
 English | [中文](2026-12-02-student-content-learning.zh.md)
 

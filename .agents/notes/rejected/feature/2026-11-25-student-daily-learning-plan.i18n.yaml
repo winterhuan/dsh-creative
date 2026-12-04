@@ -1,22 +1,22 @@
 # Bilingual-pair consistency record for 2026-11-25-student-daily-learning-plan.md (docs/i18n/README.md): per heading
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
-#   pnpm run verify-translation-pairing --write .agents/notes/proposed/feature/2026-11-25-student-daily-learning-plan.md
+#   pnpm run verify-translation-pairing --write .agents/notes/rejected/feature/2026-11-25-student-daily-learning-plan.md
 /agent-note-student-daily-learning-plan-and-learner-flow-spec:
-  en: bc2382030abce898
-  zh: 180082d5d438d19e
+  en: d780d5e1d94a1887
+  zh: d52f468fe1d4625f
 /agent-note-student-daily-learning-plan-and-learner-flow-spec/problem:
-  en: 3072f1eae4ceb5da
-  zh: 892f1dd5287a907d
+  en: 35d647eeedb56826
+  zh: 78239e98aea460d8
 /agent-note-student-daily-learning-plan-and-learner-flow-spec/problem/current-evidence:
-  en: 9ef0d23b3b5bef33
-  zh: 24dc9ea7eee802f4
+  en: d5f477ccfc09acce
+  zh: 420b1dd7918a046b
 /agent-note-student-daily-learning-plan-and-learner-flow-spec/proposal:
   en: efe88511ef33b89b
   zh: 7a74ac602c53175c
 /agent-note-student-daily-learning-plan-and-learner-flow-spec/proposal/scope-and-existing-decisions:
-  en: dddb6de71efa7dcd
-  zh: 8ab8fc1855f84f78
+  en: b2e26133ac8f2053
+  zh: 8e5ebb03383465c0
 /agent-note-student-daily-learning-plan-and-learner-flow-spec/proposal/roles-and-success:
   en: c10e4214fb59ad52
   zh: 26b25dfe6ad2ecbf

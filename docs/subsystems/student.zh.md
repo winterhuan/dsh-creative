@@ -8,13 +8,13 @@ description: "Student 的职责：教材选择、互动课程、Host 统一写�
 
 ## 概述
 
-从知识库选择教材章节或单元，生成互动课程，并在学习侧栏继续原课堂。Host 保存原回答和经过复核的评价；浏览、生成成功和播放结束不代表掌握。本文定义跨组件职责，使用与配置见[包说明](../../plugins/dsh-student/packages/winterhuan/student/README.zh.md)。
+从知识库选择教材章节或单元，生成互动课程，并在学习侧栏继续原课堂。Host 保存官方课堂原题、回答、反馈和评分，不独立判分或计算掌握度。本文定义跨组件职责，使用与配置见[包说明](../../plugins/dsh-student/packages/winterhuan/student/README.zh.md)。
 
 ## 目录
 
 - [职责归属](#ownership)
 - [资料与学习证据](#evidence)
-- [存储与恢复](#storage)
+- [存储与切换](#storage)
 - [相关约定](#related)
 - [开发备注](#dev-note)
 
@@ -24,33 +24,35 @@ description: "Student 的职责：教材选择、互动课程、Host 统一写�
 | 部分 | 职责 |
 | --- | --- |
 | 知识库 | 保留已确认教材、目录及出处，提交用户选定的章节或单元。 |
-| Student skill | 阅读受理请求与教材快照，编写教学草稿，调用业务操作。 |
-| Host | 生成身份、关联课程和活动、复核内容、保存原回答与有效评分。 |
-| SQLite | 原子保存相关核心记录，拒绝版本冲突，提供备份和恢复。 |
+| Student skill | 核对已受理选材，调用课程生成和同记录重试。 |
+| Host | 保留生成身份，上传正文与页图附件，保存官方结果。 |
+| SQLite | 保存教材元数据、课程和结果，拒绝版本冲突。 |
 | OpenMAIC | 生成并播放课堂，提供原始提交与官方批改记录。 |
 
-DSH 管理工作区、原生会话、模型与权限。Student 使用现有 preset、Slot、工具和 Remote，不建立第二套对话运行时。CLI 与界面通过同一受授权 Host 操作保存正式记录；模型只能提交草稿。新流程不创建每日计划，也没有独立问题学习入口。
+DSH 管理工作区、原生会话、模型与权限。Student 使用现有 preset、Slot、工具和 Remote，不建立第二套对话运行时。模型调用课程工具，界面通过受授权 Host 打开课堂和读取结果。新流程不创建每日计划，也没有独立问题学习入口。
 
 <a id="evidence"></a>
 ## 资料与学习证据
 
-Host 在模型执行前保存生成请求及所选教材正文快照。发布课程前审查教学计划和实际生成内容；复核凭证绑定具体内容与规则。题目变化需要重新核查，不能借用另一课程的凭证。
+Host 在模型执行前保存生成请求、所选正文和页图。教材作为附件上传，教学要求单独提交；官方插件负责教学和展示。没有额外的 Student 草稿或课程复核步骤。
 
-课堂提交绑定原学生、学期、课程和题目。同步先保存不可变原回答及捕获位置，再复核评价。中断后继续同一请求，评分变更保留原回答与官方历史；来源变化或复核失败时保留未评价状态。未知帮助和实际日期不补造，也不形成强制家长补录任务。
+课堂结果绑定原账号、学生、学期和课程。读取按回答身份保存原题、原回答及官方反馈。未评分和暂无作答分别显示；重复读取不会覆盖原回答，服务暂不可用时可显示已保存结果。
 
-可用历史记录沿用原结果，不因缺少新凭证统一失效。掌握度、复习和奖励继续依据已有证据规则计算，内容复核不等于能力证据。新课堂各自拥有原会话关联，聊天导航、求助及模型示范不被当作作答。
+Student 不提供独立评分、掌握度、每日计划、手动同步或完成流程。原课堂由课程列表继续打开。
 
 <a id="storage"></a>
-## 存储与恢复
+## 存储与切换
 
 一个 Host 负责工作区学习库，多端访问同一 Host；不支持独立离线编辑合并。SQLite 位于普通学习 Agent 可写目录之外，教材、图片和媒体仍留在工作区。权限约束针对正常沙箱；机主提权或不受限程序不在保证范围内。
 
-迁移先验证格式 2 快照并保留原字节备份，再原子切换正式存储。旧 JSON 不再双写，格式 1 必须先转换。恢复补回缺失记录并保留较新的内容，冲突显式返回。旧备份不能覆盖切换后的新回答。详细文件布局、操作与限制由包说明维护。
+首次使用新流程时，Host 保留已导入教材、目录、正文和页图，一次性清除旧学习记录与学习备份。切换标记保证之后启动保留新课程与结果。Student 不提供备份恢复入口；详细范围见包说明和存储说明。
 
 <a id="related"></a>
 ## 相关约定
 
-[课程设计](../../.agents/notes/implemented/architecture/2026-12-02-student-content-learning.zh.md)与[记录一致性](../../.agents/notes/proposed/architecture/2026-12-02-student-record-integrity.zh.md)记录本轮决策及验收边界。[Skill Viewer](skill-viewer.zh.md)可查看已安装的技能和参考。
+流程范围与端到端验收见[互动课程的交付与验收](../../.agents/notes/implemented/architecture/2026-11-12-student-learning-flow-architecture.zh.md#interactive-course)。
+
+[课程设计](../../.agents/notes/implemented/architecture/2026-11-12-student-learning-flow-architecture.zh.md)与[记录一致性](../../.agents/notes/implemented/architecture/2026-12-02-student-record-integrity.zh.md)记录本轮决策及验收边界。[Skill Viewer](skill-viewer.zh.md)可查看已安装的技能和参考。
 
 <a id="dev-note"></a>
 ## 开发备注

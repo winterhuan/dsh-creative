@@ -1,0 +1,31 @@
+# Bilingual-pair consistency record for 2026-11-12-student-learning-flow-architecture.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-11-12-student-learning-flow-architecture.md
+/agent-note-student-interactive-course-workflow:
+  en: 0641c87af38ad311
+  zh: ac0e46aada2a909e
+/agent-note-student-interactive-course-workflow/problem:
+  en: 9a0af8e756cc7167
+  zh: ed6a5de77745f91c
+/agent-note-student-interactive-course-workflow/decision:
+  en: 65dcb5d0fe3c0f8f
+  zh: 87c59fc387a8edca
+/agent-note-student-interactive-course-workflow/decision/interactive-course-delivery-and-acceptance:
+  en: cc53f0da281ac9c8
+  zh: 541e8358d99c6cdf
+/agent-note-student-interactive-course-workflow/decision/failure-and-persistence:
+  en: 11f97e8019ffe31c
+  zh: 3aec2abb2326ba52
+/agent-note-student-interactive-course-workflow/decision/removal-and-cutover:
+  en: 24814a45d17507d9
+  zh: 4ff5a75d785ac4a4
+/agent-note-student-interactive-course-workflow/alternatives-considered:
+  en: b3b6de59b4b86fa3
+  zh: 399a253413711b12
+/agent-note-student-interactive-course-workflow/verification:
+  en: 2520f444bec9a334
+  zh: 6bc9517c3adebd37
+/agent-note-student-interactive-course-workflow/consequences:
+  en: d69ae92524744bff
+  zh: 23da0d5d0126b71a

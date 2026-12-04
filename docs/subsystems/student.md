@@ -8,13 +8,13 @@ English | [中文](student.zh.md)
 
 ## Summary
 
-Select a textbook chapter or unit in the library, generate an interactive course, and continue its original classroom from the learning sidebar. The Host retains original answers and reviewed assessments; browsing, successful generation and playback completion do not establish mastery. This page defines component ownership; see the [package reference](../../plugins/dsh-student/packages/winterhuan/student/README.md) for usage and configuration.
+Select a textbook chapter or unit in the library, generate an interactive course, and continue its original classroom from the learning sidebar. The Host saves official questions, answers, feedback and grades without independent grading or mastery calculations. This page defines component ownership; see the [package reference](../../plugins/dsh-student/packages/winterhuan/student/README.md) for usage and configuration.
 
 ## Table of Contents
 
 - [Ownership](#ownership)
 - [Materials and learning evidence](#evidence)
-- [Storage and recovery](#storage)
+- [Storage and cutover](#storage)
 - [Related contracts](#related)
 - [Dev Note](#dev-note)
 
@@ -23,34 +23,36 @@ Select a textbook chapter or unit in the library, generate an interactive course
 
 | Part | Responsibility |
 | --- | --- |
-| Knowledge library | Preserve confirmed textbooks, catalog and sources; submit the selected chapter or unit. |
-| Student skill | Read accepted requests and textbook snapshots, author teaching drafts, and invoke business operations. |
-| Host | Assign identities, associate courses and activities, review content, and save original answers and effective grades. |
-| SQLite | Commit related core records atomically, reject version conflicts, and support backup and restoration. |
-| OpenMAIC | Generate and play classrooms; provide original submissions and official review records. |
+| Knowledge library | Retain confirmed textbooks, directories and sources; submit selected lessons or units. |
+| Student skill | Check admitted material and invoke course generation or retry the same record. |
+| Host | Retain generation identity, upload text and page images, and save official results. |
+| SQLite | Save textbook metadata, courses and results; reject version conflicts. |
+| OpenMAIC | Generate and play classrooms; provide original submissions and official grading. |
 
-DSH owns workspaces, native sessions, models and authorization. Student uses existing presets, Slots, tools and Remote without a second conversation runtime. CLI and Client save formal records through the same authorized Host operations; models submit drafts. The primary flow creates no daily plans and has no standalone problem-learning entry.
+DSH owns workspaces, native sessions, models and authorization. Student uses existing presets, slots, tools and Remote services. The model invokes the course tool; the UI opens classrooms and reads results through the authorized Host. No daily-plan or separate problem-study flow is created.
 
 <a id="evidence"></a>
 ## Materials and learning evidence
 
-The Host saves generation requests and selected textbook snapshots before model execution. It reviews teaching plans and actual generated content before publication; receipts bind exact content and policy. Changed questions require fresh review and cannot borrow another course's receipt.
+The Host saves the request, selected text and page images before model execution. Material uploads are separate from teaching instructions; the official plugin owns teaching and display. No additional Student draft or course-review step is required.
 
-Classroom submissions bind the original learner, term, course and question. Synchronization saves immutable answers and capture positions before reviewing assessments. Interruptions resume the same request; grading changes preserve original answers and official history. Source changes or review failures retain unassessed state. Unknown assistance and actual answer dates are neither invented nor turned into mandatory parent backfilling tasks.
+Classroom results bind the original account, learner, term and course. Reads save questions, raw answers and official feedback by response identity. Ungraded answers and no submissions have separate displays. Repeated reads preserve original answers; temporary service failures can show saved results.
 
-Usable historical records keep their results without requiring new receipts. Mastery, review and rewards retain existing evidence rules; content review is not capability evidence. New classrooms keep separate original-session associations. Chat navigation, help and model examples do not become answers.
+Student provides no independent grading, mastery, daily planning, manual synchronization or completion workflow. The course list reopens the original classroom.
 
 <a id="storage"></a>
-## Storage and recovery
+## Storage and cutover
 
-One Host owns each workspace learning database; devices access that Host without independent offline merge. SQLite stays outside normal learning Agent writable roots, while textbooks, images and media remain workspace files. Protection applies to normal sandbox policy, not owner escalation or unrestricted programs.
+One Host owns the workspace database; multiple clients access that Host. Independent offline edits are unsupported. SQLite stays outside normal Agent writable roots; textbook images, text and media remain workspace files. These controls apply to the normal sandbox, not privileged machine owners.
 
-Migration validates a format-2 snapshot and preserves original-byte backups before atomic cutover. Old JSON is not dual-written; format 1 requires prior conversion. Restore adds missing records, preserves newer content and reports conflicts. Old backups cannot overwrite post-cutover answers. The package reference owns detailed layouts, operations and limits.
+On first use, the Host retains imported textbooks, directories, text and page images, and removes old learning records and learning backups once. The cutover marker preserves new courses and results on later starts. Student offers no backup or restore entry; the package and storage guides define the exact scope.
 
 <a id="related"></a>
 ## Related contracts
 
-The [course design](../../.agents/notes/implemented/architecture/2026-12-02-student-content-learning.md) and [record integrity proposal](../../.agents/notes/proposed/architecture/2026-12-02-student-record-integrity.md) record decisions and acceptance boundaries. [Skill Viewer](skill-viewer.md) displays installed skills and references.
+See [interactive course delivery and acceptance](../../.agents/notes/implemented/architecture/2026-11-12-student-learning-flow-architecture.md#interactive-course) for the shipped workflow and its end-to-end verification.
+
+The [course design](../../.agents/notes/implemented/architecture/2026-11-12-student-learning-flow-architecture.md) and [record integrity](../../.agents/notes/implemented/architecture/2026-12-02-student-record-integrity.md) record decisions and acceptance boundaries. [Skill Viewer](skill-viewer.md) displays installed skills and references.
 
 <a id="dev-note"></a>
 ## Dev Note

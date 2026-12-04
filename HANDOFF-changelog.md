@@ -4,27 +4,25 @@
 
 2026 年 9–10 月记录见[历史日志](archive/docs/HANDOFF-changelog-2026-09-10.md)，11 月 6—7 日记录见[月初日志](archive/docs/HANDOFF-changelog-2026-11-06-07.md)。
 
+<a id="student-interactive-courses"></a>
+
+2026-12-04：Student `0.2.22` 已发布、更新市场并安装到 macOS 日常3082；教材与档案校验不变，旧学习记录和业务备份已清理。验证与限制见[发布记录](archive/docs/HANDOFF-changelog-2026-12-04.md)。
+
 <a id="student-textbook-management"></a>
 
-2026-12-03，macOS 日常 Student 从固定远程提交升至 `0.2.20`。知识库的「课本管理」直接提供教材录入、校对、手机配对和学习档案，课程进度在学习侧栏，知识地图在课本内。日常 3082 硬刷新后打开两本教材的管理入口，检查了语文首页校对稿和知识地图。SQLite 校验和与重启前一致。安装配置备份在 `~/.dsh/backups/student-management-0.2.20-nLITGeuB/`。
+2026-12-03：Student 0.2.20 更新日常课本管理入口，见[记录](archive/docs/HANDOFF-changelog-2026-12.md#student-textbook-management)。
 
 <a id="student-library-import"></a>
 
-2026-12-03，macOS 日常 Student 升至 `0.2.19`。停机用 `import-library` 恢复已确认档案及语文126页、数学118页、94个章节。正文和图片沿用原路径。日常3082验收学习面板、目录、正文和图片。SQLite完整性、外键检查及856个文件哈希核对通过。备份见 `~/.dsh/backups/student-library-import-20261203-210223/`。
+2026-12-03：Student 0.2.19 恢复已确认档案和两本课本，见[记录](archive/docs/HANDOFF-changelog-2026-12.md#student-library-import)。
 
 <a id="student-sqlite-v2"></a>
 
-2026-12-03：Student `0.2.17`（`dsh-student@08221dc`）已推送，macOS 日常 `student:3082` 从该固定远程提交安装并重启，未发布市场包或 Release。学习记录改为关系型 SQLite v2：学生、学期、教材页与章节、课程、学习记录、课堂原始事件、回答和评价版本分表保存；每页只保留一份确认 Markdown，课程通过章节关联页面，同一课程每次重学单独记录。更早的 Student 数据库被拒绝且保持原样，不迁移；`qiqiStudy` 的旧学习文件保留但不再显示，学习面板需家长重新确认档案。
-
-类型检查、构建、635 项测试、规范与 16 项文档检查通过；安装产物与提交一致。隔离预览验证 v1 库被拒绝且字节不变、新库为 `user_version=2`；日常 3082 硬刷新后原会话保留，学习面板提示确认档案。档案确认、手机上传、课程生成、真实课堂重学与备份恢复尚未在真实客户端验收。备份（profile 配置与 `qiqiStudy/.study` 及校验清单）：`~/.dsh/backups/student-release-0.2.17-20261203-202611/`。
+2026-12-03：Student 0.2.17 安装关系型学习库，见[记录](archive/docs/HANDOFF-changelog-2026-12.md#student-sqlite-v2)。
 
 <a id="student-record-refresh"></a>
 
-2026-12-01：[Student v0.2.16](https://github.com/winterhuan/dsh-student/releases/tag/v0.2.16) 已发布并更新市场，macOS 日常 `student:3082` 从固定远程提交升级并重启。按已记录作答日期稳定选择计划，补齐各任务直接引用的原计划，保留历史来源、成绩与日期核验；备课参考明确学习段和计划的关联及拟题保存时机。
-
-停机备份后修正两份学习文件：撤回未完成生成的无效检验登记，修正任务关联并暂停准备内容。全部 58 条作答、129 道题、评价与提示保持不变，原生会话和配置保留；自动备份按既有规则轮换，轮换前的全部副本也保存在外部备份。真实日常查询返回 `valid`、无记录或备份错误，原生来源可用；Ego 浏览器硬刷新后显示“自动更新”“今日收获”和“接着学”，历史学习证据可读取。
-
-Host／Client 构建、类型检查、580 项测试和 3 项规范检查通过；文档 15／16 项通过，剩余为既有 Media Desk Note 用词检查。隔离固定远程安装核对 870 个运行文件与发布源码一致。完整课堂生成、作答反馈和教学内容准确率未重新验收；历史模型 `ECONNRESET` 属于另一问题，本轮未重试生成。备份：`~/.dsh/backups/student-release-0.2.16-20261201/`；本机验收材料：`.artifacts/student-record-refresh-20261201/`。
+2026-12-01：Student 0.2.16 修复记录刷新并发布，见[记录](archive/docs/HANDOFF-changelog-2026-12.md#student-record-refresh)。
 
 <a id="student-knowledge-library"></a>
 

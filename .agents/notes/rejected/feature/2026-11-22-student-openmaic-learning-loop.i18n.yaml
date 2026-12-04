@@ -1,28 +1,28 @@
 # Bilingual-pair consistency record for 2026-11-22-student-openmaic-learning-loop.md (docs/i18n/README.md): per heading
 # section, a hash of its English and Chinese blocks outside code blocks and generated regions.
 # After editing either side, bring the other along and re-record with:
-#   pnpm run verify-translation-pairing --write .agents/notes/proposed/feature/2026-11-22-student-openmaic-learning-loop.md
+#   pnpm run verify-translation-pairing --write .agents/notes/rejected/feature/2026-11-22-student-openmaic-learning-loop.md
 /agent-note-student-learning-follows-official-openmaic:
-  en: 27cc63f7b52b0abf
-  zh: e70f13673777423d
+  en: 702e1246340b280f
+  zh: 49beadd5d65f459c
 /agent-note-student-learning-follows-official-openmaic/problem:
-  en: 87b8fae351dd9eb2
-  zh: b747915097ce3eea
+  en: fb6cbd7e0d90df00
+  zh: 0b7379bc7b9547d0
 /agent-note-student-learning-follows-official-openmaic/problem/official-preview-evidence:
   en: 0da7075f45d1b60b
   zh: 204f8896d9d86d20
 /agent-note-student-learning-follows-official-openmaic/proposal:
-  en: 4b75d05af9ae4033
-  zh: 9f56af8d1e7937ab
+  en: 602cf4ade7d3dbe6
+  zh: 227cde0aa3877928
 /agent-note-student-learning-follows-official-openmaic/proposal/defining-and-selecting-learning-goals:
-  en: 725f0abab4ad780a
-  zh: cc35f7f5b329f3c6
+  en: 13d2012f57fae61a
+  zh: 91b074e3d9eef55e
 /agent-note-student-learning-follows-official-openmaic/proposal/simplified-user-design:
   en: 817b3d29bdecadc0
   zh: c3065c57f9816eb6
 /agent-note-student-learning-follows-official-openmaic/proposal/source-exercises-and-existing-data:
-  en: 6434902efa683486
-  zh: 7abf409911dd0560
+  en: 34301ee5e10e422b
+  zh: 24a9fb721db49d86
 /agent-note-student-learning-follows-official-openmaic/proposal/learning-loop:
   en: 4c4a5e16bed46c12
   zh: f5dad7c96bcbbbd3
@@ -33,8 +33,8 @@
   en: eb2a3df750ae741c
   zh: 383ccf1b56cffa5c
 /agent-note-student-learning-follows-official-openmaic/proposal/minimal-data-and-feedback:
-  en: f7c98bdd1aa5f655
-  zh: 73af678559ea2617
+  en: bec581c23c31d115
+  zh: e86bb9124a54eb76
 /agent-note-student-learning-follows-official-openmaic/proposal/cross-term-continuity:
   en: 71c094150a19d257
   zh: 4d17c0ea829461f6
