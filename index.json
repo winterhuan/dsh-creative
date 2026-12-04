@@ -79,14 +79,44 @@
       ]
     },
     {
-      "name": "@winterhuan/dsh-student",
+      "name": "@winterhuan/dsh-study",
       "title": {
-        "en": "Student learning",
-        "zh": "学生学习"
+        "en": "Study: textbook classrooms",
+        "zh": "Study 教材互动课程"
       },
       "description": {
-        "en": "Generate interactive courses from selected textbook pages and retain original answers and official feedback.",
-        "zh": "从所选教材页生成互动课程，保存原回答与官方学习反馈。"
+        "en": "Generate interactive courses from textbook pages and retain official learning results. OpenMAIC source fork; replaces Student. Remove the old Student package before installing.",
+        "zh": "从教材页生成互动课程并保存官方学习结果。基于 OpenMAIC 源码 fork，接替 Student；安装前先移除旧 Student 包。"
+      },
+      "author": "winterhuan",
+      "homepage": "https://github.com/winterhuan/dsh-study#readme",
+      "repository": {
+        "url": "https://github.com/winterhuan/dsh-study"
+      },
+      "versions": [
+        {
+          "version": "0.5.0",
+          "publishTimestamp": 1796376836,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/winterhuan/dsh-study",
+            "commit": "1a4734fc0ac4ba8a1fd75ca114d1a28baf9148f6"
+          },
+          "engines": {
+            "dsh": "0.2.2-rc.5"
+          }
+        }
+      ]
+    },
+    {
+      "name": "@winterhuan/dsh-student",
+      "title": {
+        "en": "Student (legacy; replaced by Study)",
+        "zh": "Student（旧版，已迁至 Study）"
+      },
+      "description": {
+        "en": "Historical Student releases. Use @winterhuan/dsh-study for current development; remove this package before installing Study and keep the student profile configuration and data.",
+        "zh": "保留 Student 历史版本。后续使用 @winterhuan/dsh-study；先移除此包再安装 Study，并保留 student 配置和数据。"
       },
       "author": "winterhuan",
       "homepage": "https://github.com/winterhuan/dsh-student#readme",
