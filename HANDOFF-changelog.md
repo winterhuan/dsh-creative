@@ -4,6 +4,12 @@
 
 2026 年 9–10 月记录见[历史日志](archive/docs/HANDOFF-changelog-2026-09-10.md)，11 月 6—7 日记录见[月初日志](archive/docs/HANDOFF-changelog-2026-11-06-07.md)。
 
+<a id="study-requirement-review"></a>
+
+2026-12-04：Study [v0.5.2](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.2) 已发布到公开市场，macOS 日常 `student:3082` 安装了固定远程提交 `99ed27427d6644b4875aea3252754ad931b9b402`。教材制课先展示完整 `requirement`，用户可以确认、提出修改或保留草稿。各场景按教材顺序描述画面、教师台词、孩子的动作与作答反馈。用户确认后才上传教材并提交生成。图片、视频和语音按 OpenMAIC 服务端配置生成，课程列表可查看媒体警告。
+
+类型检查、构建、192 项测试、发布包和远程 Git 安装验证通过。公开下载的发布包通过 SHA-256 校验。日常客户端硬刷新后显示 0.5.2、两个运行组件和原有两本教材。升级前后 1,383 个教材文件、学习库各表、profile 配置、凭据及其他直接依赖校验一致，原有一门互动课保留。确认卡已在隔离 DSH 验证，本次未生成新课堂。证据位于 `plugins/dsh-study/.artifacts/release-0.5.2/`。
+
 <a id="study-engaging-courses"></a>
 
 2026-12-04：Study [v0.5.1](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.1) 已发布并更新公开市场，macOS 日常 `student:3082` 从固定远程提交 `9f4a4da7f173d379b8096acb76b5a72452146ad5` 升级。Agent 默认根据教材与学段设计活动、孩子的行动和反馈，将具体设计写进生成请求；本次制课要求优先，已受理任务继续使用原设计和参数。
