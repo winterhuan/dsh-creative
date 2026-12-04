@@ -96,6 +96,19 @@
       },
       "versions": [
         {
+          "version": "0.2.23",
+          "publishTimestamp": 1796367480,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/winterhuan/dsh-student",
+            "commit": "82e0e36e5ce0c003edc68cc1750963cfaedd169e",
+            "path": "packages/winterhuan/student"
+          },
+          "engines": {
+            "dsh": "0.2.2-rc.5"
+          }
+        },
+        {
           "version": "0.2.22",
           "publishTimestamp": 1796361953,
           "source": {
