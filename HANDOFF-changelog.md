@@ -4,6 +4,14 @@
 
 2026 年 9–10 月记录见[历史日志](archive/docs/HANDOFF-changelog-2026-09-10.md)，11 月 6—7 日记录见[月初日志](archive/docs/HANDOFF-changelog-2026-11-06-07.md)。
 
+<a id="study-engaging-courses"></a>
+
+2026-12-04：Study [v0.5.1](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.1) 已发布并更新公开市场，macOS 日常 `student:3082` 从固定远程提交 `9f4a4da7f173d379b8096acb76b5a72452146ad5` 升级。Agent 默认根据教材与学段设计活动、孩子的行动和反馈，将具体设计写进生成请求；本次制课要求优先，已受理任务继续使用原设计和参数。
+
+188 项测试、类型检查、干净构建、16 项文档和 3 项规范检查通过；打包及固定 Git 隔离安装验证工具隔离、共享凭据保留和单一客户端。日常硬刷新后确认版本、两个运行组件、两本教材及课文内容；1,383 个教材文件、学习库各表、profile 配置、凭据和其他直接依赖保持不变。公开下载 SHA-256 与本地一致，证据位于 `plugins/dsh-study/.artifacts/release-0.5.1/`。
+
+真实模型采样覆盖语文、数学和明确风格限制，拦截生成调用而未创建课堂。本版未验证实际课堂互动、孩子的兴趣或学习效果；模型对教材细节的忠实程度仍需检查。Windows 和实体手机未验收。
+
 <a id="student-interactive-courses"></a>
 
 <a id="study-openmaic-fork"></a>
