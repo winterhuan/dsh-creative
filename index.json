@@ -85,8 +85,8 @@
         "zh": "学生学习"
       },
       "description": {
-        "en": "Short daily learning, confirmed curricula and spaced mistake review for primary-school students",
-        "zh": "小学日常学习、知识地图、练习单和错题复习。"
+        "en": "Generate interactive courses from selected textbook pages and retain original answers and official feedback.",
+        "zh": "从所选教材页生成互动课程，保存原回答与官方学习反馈。"
       },
       "author": "winterhuan",
       "homepage": "https://github.com/winterhuan/dsh-student#readme",
@@ -95,6 +95,19 @@
         "directory": "packages/winterhuan/student"
       },
       "versions": [
+        {
+          "version": "0.2.22",
+          "publishTimestamp": 1796361953,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/winterhuan/dsh-student",
+            "commit": "a5c7989dfa3611a04a8e96a840e05e4dd5c1834a",
+            "path": "packages/winterhuan/student"
+          },
+          "engines": {
+            "dsh": "0.2.2-rc.5"
+          }
+        },
         {
           "version": "0.2.16",
           "publishTimestamp": 1796134420,
