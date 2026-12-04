@@ -23,7 +23,7 @@ This map assigns every active package to its subsystem. Installation and configu
 
 | Subsystem | Package | Composition |
 |---|---|---|
-| [Student learning](student.md) | [@winterhuan/dsh-student](../../plugins/dsh-student/packages/winterhuan/student/README.md) | Independent bundle |
+| [Student learning](student.md) | [@winterhuan/dsh-student](../../plugins/dsh-study/README.md) | Independent bundle |
 | [Skill Viewer](skill-viewer.md) | [@winterhuan/dsh-skill-viewer](../../plugins/dsh-skills-viewer/packages/winterhuan/skill-viewer/README.md) | Independent bundle |
 | [Skill Viewer](skill-viewer.md) | [@winterhuan/dsh-client-ui-skill-viewer](../../plugins/dsh-skills-viewer/packages/winterhuan/ui-skill-viewer/README.md) | Included by Skill Viewer |
 | [Model options](model-options.md) | [@winterhuan/dsh-client-ui-settings-model-options](../../plugins/dsh-client-ui-settings-model-options/packages/winterhuan/ui-settings-model-options/README.md) | Independent bundle |

@@ -14,7 +14,7 @@ The [record integrity proposal](../../implemented/architecture/2026-12-02-studen
 
 Student already has objectives, responses, assessments, weaknesses and mistake review, but children must choose among practice, classroom generation, recent lessons, consolidation and parent information. Parents also manage service addresses, queries and retries. The user wants a simplified design and phased checklist first: make official `dsh-openmaic` the classroom core so children can keep using it. Existing data must be merged, with one source exercise per question family in the bank.
 
-The current `TodayView` presents classrooms, today's plan, interest practice, due reviews, other activities, printing, understanding reminders and diagnostics together; it falls back to any ready classroom when none matches the recommended objective. The `lesson list` separately exposes generation, queries, retries and consolidation. [Prompts](../../../../plugins/dsh-student/packages/winterhuan/student/src/client/prompts.ts) and the preset still require shell/curl operations against a local service. These capabilities need an ordered path rather than more parallel entries.
+The current `TodayView` presents classrooms, today's plan, interest practice, due reviews, other activities, printing, understanding reminders and diagnostics together; it falls back to any ready classroom when none matches the recommended objective. The `lesson list` separately exposes generation, queries, retries and consolidation. [Prompts](../../../../plugins/dsh-study/src/student/client/prompts.ts) and the preset still require shell/curl operations against a local service. These capabilities need an ordered path rather than more parallel entries.
 
 ### Official preview evidence
 
@@ -94,7 +94,7 @@ Interpret objectives as actual capabilities rather than use objectiveId strings 
 
 For example, 8+7, 9+6 and 8+6 belong to the “make-ten method for addition with carrying within 20” source exercise, constrained to addends below ten and a sum requiring carrying; subtraction with borrowing belongs to another source exercise. Consolidation generates only needed basic, understanding or variation tasks, without adding concrete numeric questions to the bank. Open questions retain acceptable-answer criteria rather than require one string.
 
-`Queries` currently deduplicate shipped and workspace exercises only by ID, and [source validation](../../../../plugins/dsh-student/packages/winterhuan/student/src/files/validation.ts) depends on old exerciseId values. Neither existing exercise nor objective counts establish semantic coverage or duplication. Rebuilding must resolve both the effective goal/bank structure and old references rather than delete questions only from UI lists.
+`Queries` currently deduplicate shipped and workspace exercises only by ID, and [source validation](../../../../plugins/dsh-study/src/student/files/validation.ts) depends on old exerciseId values. Neither existing exercise nor objective counts establish semantic coverage or duplication. Rebuilding must resolve both the effective goal/bank structure and old references rather than delete questions only from UI lists.
 
 | Existing data | Merged result |
 | --- | --- |
@@ -186,9 +186,9 @@ Before release, verify the hosted classroom → automatic import → Student che
 
 ### Minimal data and feedback
 
-Current Student supports Chinese, mathematics and English, with built-in maps for both terms of grades one and two; this redesign retains that scope. [Current reads](../../../../plugins/dsh-student/packages/winterhuan/student/src/files/read.ts) do not load earlier-term evidence, and `current recommendations` usually put due mistake review after new learning. The proposal adds validated archive references and the bounded short-review priority described above.
+Current Student supports Chinese, mathematics and English, with built-in maps for both terms of grades one and two; this redesign retains that scope. [Current reads](../../../../plugins/dsh-study/src/student/files/read.ts) do not load earlier-term evidence, and `current recommendations` usually put due mistake review after new learning. The proposal adds validated archive references and the bounded short-review priority described above.
 
-Add learner/term/block/source-exercise bindings and import checkpoints to the [classroom log](../../../../plugins/dsh-student/packages/winterhuan/student/src/openmaic.ts), and stable question-instance references, external response sources, completion facts and planned checks to [learning blocks](../../../../plugins/dsh-student/packages/winterhuan/student/src/files/schema.ts). Classroom responses and necessary supplementary checks reuse one block rather than add another consolidation entity; worksheets retain their purpose. Local lesson identity exists before external task creation.
+Add learner/term/block/source-exercise bindings and import checkpoints to the [classroom log](../../../../plugins/dsh-study/src/student/openmaic.ts), and stable question-instance references, external response sources, completion facts and planned checks to [learning blocks](../../../../plugins/dsh-study/src/student/files/schema.ts). Classroom responses and necessary supplementary checks reuse one block rather than add another consolidation entity; worksheets retain their purpose. Local lesson identity exists before external task creation.
 
 | Owner | Stored facts |
 | --- | --- |

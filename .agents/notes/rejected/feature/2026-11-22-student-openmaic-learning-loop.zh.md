@@ -14,7 +14,7 @@ Status: rejected — Superseded by textbook-selected interactive courses and off
 
 Student 已有目标、作答、评价、薄弱点和错题复习，但孩子需要在练习、生成课堂、最近课程、课后巩固和家长资料之间选择。家长还要处理服务地址、查询与重试。用户希望先看简化设计和分步改造清单：以官方 `dsh-openmaic` 为课堂核心，让孩子能持续使用。旧数据需要合并融合，同类型题目在题库中只保留一道母题。
 
-当前 `TodayView`同时呈现课堂、今日计划、兴趣练习、到期复习、其他活动、打印、理解提醒和摸底；就绪课堂未匹配建议目标时会回退到任意就绪课堂。`课程列表`另外暴露生成、查询、重试和巩固。[提示词](../../../../plugins/dsh-student/packages/winterhuan/student/src/client/prompts.ts)与 preset 仍要求 shell/curl 操作本地服务。这些能力需要串成顺序，而不是继续增加并列入口。
+当前 `TodayView`同时呈现课堂、今日计划、兴趣练习、到期复习、其他活动、打印、理解提醒和摸底；就绪课堂未匹配建议目标时会回退到任意就绪课堂。`课程列表`另外暴露生成、查询、重试和巩固。[提示词](../../../../plugins/dsh-study/src/student/client/prompts.ts)与 preset 仍要求 shell/curl 操作本地服务。这些能力需要串成顺序，而不是继续增加并列入口。
 
 ### 官方体验证据
 
@@ -94,7 +94,7 @@ Student 已有目标、作答、评价、薄弱点和错题复习，但孩子需
 
 例如 8+7、9+6 和 8+6 归入“20以内进位加法的凑十法”母题，数字约束包括十以内加数与需要进位；退位减法属于另一母题。巩固只按缺口生成基本、理解或变式任务，不把具体数字题追加进题库。开放题保留接受答案的判据，不强制唯一字符串。
 
-现有`查询`合并内置与工作区题库时只按 ID 去重，[来源校验](../../../../plugins/dsh-student/packages/winterhuan/student/src/files/validation.ts)依赖旧 exerciseId。题目或目标的旧条目数都不能证明能力覆盖或语义重复。重建须同时处理有效目标/题库结构和旧引用，不能只删除 UI 列表里的题。
+现有`查询`合并内置与工作区题库时只按 ID 去重，[来源校验](../../../../plugins/dsh-study/src/student/files/validation.ts)依赖旧 exerciseId。题目或目标的旧条目数都不能证明能力覆盖或语义重复。重建须同时处理有效目标/题库结构和旧引用，不能只删除 UI 列表里的题。
 
 | 旧数据 | 融合结果 |
 | --- | --- |
@@ -186,9 +186,9 @@ Host 自动维护账户授权，家长一次配置凭据，不必周期性复制
 
 ### 最小数据与反馈
 
-当前 Student 支持语文、数学、英语，内置地图覆盖一、二年级上下学期，本次改造保留该范围。[当前读取](../../../../plugins/dsh-student/packages/winterhuan/student/src/files/read.ts)不加载旧学期证据；`现有推荐`通常把到期错题复习放在新学习后。本方案新增已校验归档引用及上述有数量上限的短复习优先规则。
+当前 Student 支持语文、数学、英语，内置地图覆盖一、二年级上下学期，本次改造保留该范围。[当前读取](../../../../plugins/dsh-study/src/student/files/read.ts)不加载旧学期证据；`现有推荐`通常把到期错题复习放在新学习后。本方案新增已校验归档引用及上述有数量上限的短复习优先规则。
 
-扩展[课堂日志](../../../../plugins/dsh-student/packages/winterhuan/student/src/openmaic.ts)的学生/学期/学习段/母题绑定与导入检查点，扩展[学习段](../../../../plugins/dsh-student/packages/winterhuan/student/src/files/schema.ts)的稳定题目实例引用、外部回答来源、完成事实和计划检验任务。课堂回答与必要补题复用一个学习段，不另增巩固实体；练习单保留用途。创建外部任务前已有本地课堂身份。
+扩展[课堂日志](../../../../plugins/dsh-study/src/student/openmaic.ts)的学生/学期/学习段/母题绑定与导入检查点，扩展[学习段](../../../../plugins/dsh-study/src/student/files/schema.ts)的稳定题目实例引用、外部回答来源、完成事实和计划检验任务。课堂回答与必要补题复用一个学习段，不另增巩固实体；练习单保留用途。创建外部任务前已有本地课堂身份。
 
 | 归属 | 保存事实 |
 | --- | --- |

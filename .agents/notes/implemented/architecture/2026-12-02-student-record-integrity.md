@@ -10,6 +10,8 @@ A generated classroom and its original answers must remain associated after inte
 
 ## Decision
 
+Package composition follows [Study fork ownership](2026-12-04-study-openmaic-fork.md); the behavioral rules below remain in force.
+
 Follow the [interactive-course workflow](2026-11-12-student-learning-flow-architecture.md#interactive-course). Student retains actual provider facts; it does not perform an additional review or independently grade answers.
 
 1. One running Host owns the workspace database. Normal writes require storage outside the workspace, additional writable roots and temporary directories. The UI and native tool use authorized Host operations.
@@ -17,7 +19,7 @@ Follow the [interactive-course workflow](2026-11-12-student-learning-flow-archit
 3. Read results from the original classroom and learner partition. Preserve original response identity and answer bytes; reject conflicting answers. Retain multiple submissions as separate records.
 4. Match official grades to the original question and submission. Delay and repetition must not transfer another answer’s score. Missing scores remain unknown; repeated reads can add or correct official feedback.
 5. A temporary outage can return saved results with a stale notice. Authentication failures, changed ownership and altered original answers remain explicit failures.
-6. Cutover removes old learning records and backups once, preserving imported textbooks and the optional profile. A committed marker protects new courses and results on subsequent restarts. The [storage guide](../../../../plugins/dsh-student/docs/storage-v2.md) owns exact storage behavior.
+6. Cutover removes old learning records and backups once, preserving imported textbooks and the optional profile. A committed marker protects new courses and results on subsequent restarts. The [storage guide](../../../../plugins/dsh-study/docs/storage-v2.md) owns exact storage behavior.
 
 ## Alternatives considered
 

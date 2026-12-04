@@ -10,10 +10,12 @@ Textbook selection, course generation and official learning results need one con
 
 ## Decision
 
+Package composition follows [Study fork ownership](2026-12-04-study-openmaic-fork.md); the behavioral rules below remain in force.
+
 <a id="interactive-course"></a>
 ### Interactive-course delivery and acceptance
 
-Student 0.2.22 provides library selection → interactive-course generation → classroom access → official results. The [package guide](../../../../plugins/dsh-student/packages/winterhuan/student/README.md) describes current behavior; the daily installation changes only through a separate release.
+Student 0.2.22 provides library selection → interactive-course generation → classroom access → official results. The [package guide](../../../../plugins/dsh-study/README.md) describes current behavior; the daily installation changes only through a separate release.
 
 1. Select confirmed textbook pages and choose “Generate interactive course”. Teaching instructions are optional. Reuse an existing learner profile; a missing profile does not block generation. Users do not run a CLI or maintain a DSH service address.
 2. The study skill continues the admitted course. The Host freezes selected Markdown and page images, uploads them as attachments and sends only teaching goals and instructions as the generation requirement. OpenMAIC designs the teaching steps, interactions and questions.

@@ -6,7 +6,9 @@
 
 <a id="student-interactive-courses"></a>
 
-2026-12-04：Student `0.2.22` 已发布、更新市场并安装到 macOS 日常3082；教材与档案校验不变，旧学习记录和业务备份已清理。验证与限制见[发布记录](archive/docs/HANDOFF-changelog-2026-12-04.md)。
+<a id="study-openmaic-fork"></a>
+
+2026-12-04：Study `0.5.0` 已发布、更新市场并替换 macOS 日常 Student，数据与配置校验一致。验证与历史版本见[发布记录](archive/docs/HANDOFF-changelog-2026-12-04.md#study-openmaic-fork)。
 
 <a id="student-textbook-management"></a>
 

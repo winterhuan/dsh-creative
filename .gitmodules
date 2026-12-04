@@ -1,9 +1,6 @@
 [submodule "upstream"]
 	path = upstream
 	url = git@github.com:deepseek-ai/deepseek-harness.git
-[submodule "plugins/dsh-student"]
-	path = plugins/dsh-student
-	url = https://github.com/winterhuan/dsh-student.git
 [submodule "plugins/dsh-project-default-mode"]
 	path = plugins/dsh-project-default-mode
 	url = https://github.com/winterhuan/dsh-project-default-mode.git
@@ -31,3 +28,6 @@
 [submodule "phone"]
 	path = phone
 	url = https://github.com/winterhuan/dsh-student-phone.git
+[submodule "plugins/dsh-study"]
+	path = plugins/dsh-study
+	url = https://github.com/winterhuan/dsh-study.git

@@ -8,7 +8,7 @@ English | [中文](student.zh.md)
 
 ## Summary
 
-Select a textbook chapter or unit in the library, generate an interactive course, and continue its original classroom from the learning sidebar. The Host saves official questions, answers, feedback and grades without independent grading or mastery calculations. This page defines component ownership; see the [package reference](../../plugins/dsh-student/packages/winterhuan/student/README.md) for usage and configuration.
+Select a textbook chapter or unit in the library, generate an interactive course, and continue its original classroom from the learning sidebar. The Host saves official questions, answers, feedback and grades without independent grading or mastery calculations. This page defines component ownership; see the [package reference](../../plugins/dsh-study/README.md) for usage and configuration.
 
 ## Table of Contents
 
@@ -30,6 +30,8 @@ Select a textbook chapter or unit in the library, generate an interactive course
 | OpenMAIC | Generate and play classrooms; provide original submissions and official grading. |
 
 DSH owns workspaces, native sessions, models and authorization. Student uses existing presets, slots, tools and Remote services. The model invokes `openmaic_generate`; the UI opens classrooms and reads results through the authorized Host. No daily-plan or separate problem-study flow is created.
+
+[Study fork ownership](../../.agents/notes/implemented/architecture/2026-12-04-study-openmaic-fork.md) defines the single-package integration and stable Student identities.
 
 <a id="evidence"></a>
 ## Materials and learning evidence

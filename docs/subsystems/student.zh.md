@@ -8,7 +8,7 @@ description: "Student 的职责：教材选择、互动课程、Host 统一写�
 
 ## 概述
 
-从知识库选择教材章节或单元，生成互动课程，并在学习侧栏继续原课堂。Host 保存官方课堂原题、回答、反馈和评分，不独立判分或计算掌握度。本文定义跨组件职责，使用与配置见[包说明](../../plugins/dsh-student/packages/winterhuan/student/README.zh.md)。
+从知识库选择教材章节或单元，生成互动课程，并在学习侧栏继续原课堂。Host 保存官方课堂原题、回答、反馈和评分，不独立判分或计算掌握度。本文定义跨组件职责，使用与配置见[包说明](../../plugins/dsh-study/README.zh.md)。
 
 ## 目录
 
@@ -30,6 +30,8 @@ description: "Student 的职责：教材选择、互动课程、Host 统一写�
 | OpenMAIC | 生成并播放课堂，提供原始提交与官方批改记录。 |
 
 DSH 管理工作区、原生会话、模型与权限。Student 使用现有 preset、Slot、工具和 Remote，不建立第二套对话运行时。模型调用 `openmaic_generate`，界面通过受授权 Host 打开课堂和读取结果。新流程不创建每日计划，也没有独立问题学习入口。
+
+[Study fork 职责](../../.agents/notes/implemented/architecture/2026-12-04-study-openmaic-fork.zh.md)定义单包集成和保留的 Student 身份。
 
 <a id="evidence"></a>
 ## 资料与学习证据

@@ -21,9 +21,9 @@
 
 ## 1. 现状速览
 
-Student `0.2.23` 通过官方 `openmaic_generate` 生成教材互动课程，保留用户要求、教材附件和官方结果回读；192 项测试及隔离真实课堂验收通过，发布与日常切换见 [Student 互动课程](HANDOFF-changelog.md#student-interactive-courses)。Phone `0.1.6` 支持在手动拉取、推送和定时拉取 Obsidian 笔记时自动续期 GitHub 授权。`0.1.5` 保存的授权到期后需重新连接一次。APK 沿用 `0.1.5` 的调试签名。
+Study `0.5.0` 基于官方 OpenMAIC fork，直接集成工具、展示与教材课程模块；187 项测试、固定远程升级及真实课堂验收通过，已更新 macOS 日常 Student。发布与保留校验见 [Study 发布记录](HANDOFF-changelog.md#study-openmaic-fork)。Phone `0.1.6` 支持在手动拉取、推送和定时拉取 Obsidian 笔记时自动续期 GitHub 授权。`0.1.5` 保存的授权到期后需重新连接一次。APK 沿用 `0.1.5` 的调试签名。
 
-9 个插件仓库包含 10 个源码包。`dsh-student` 发布版本为 `0.2.23`，`oh-story-dsh` fork 为 `0.1.32`（`@winterhuan/oh-story-dsh`），`dsh-project-default-mode` 为 `0.1.10`，`dsh-shadow-mind` 发布版本为 `0.2.4`，技能查看器与模型设置增强为 `0.1.10`，兼容 DSH `0.2.2-rc.5`；Superagent 原型使用 `0.1.2` 包和 `0.2.2-rc.5` 精确依赖，提供预构建 Git 发布包，不纳入发布包版本统一；`@winterhuan/dsh-antfarm` 发布版本为 `0.3.5`，固定 DSH `0.2.2-rc.5`，保留原版三个工作流、persona 身份与 SQLite 业务状态，每次尝试创建共享 standard 组合的全新 DSH Session，包含配置管理与运行界面；取舍见[原版 Agent 与存储决策](.agents/notes/implemented/architecture/2026-11-08-antfarm-original-agents-and-storage.zh.md)。技能查看器的 Host 与 Client 在一个仓库共同维护，随一个组合包安装。安装者使用[插件市场](https://winterhuan.github.io/dsh-creative/index.json)或各子模块 README 中的固定 Git 安装地址；开发者在下面的子模块目录修改源码。
+9 个插件仓库包含 10 个源码包。`dsh-study` 发布版本为 `0.5.0`，`oh-story-dsh` fork 为 `0.1.32`（`@winterhuan/oh-story-dsh`），`dsh-project-default-mode` 为 `0.1.10`，`dsh-shadow-mind` 发布版本为 `0.2.4`，技能查看器与模型设置增强为 `0.1.10`，兼容 DSH `0.2.2-rc.5`；Superagent 原型使用 `0.1.2` 包和 `0.2.2-rc.5` 精确依赖，提供预构建 Git 发布包，不纳入发布包版本统一；`@winterhuan/dsh-antfarm` 发布版本为 `0.3.5`，固定 DSH `0.2.2-rc.5`，保留原版三个工作流、persona 身份与 SQLite 业务状态，每次尝试创建共享 standard 组合的全新 DSH Session，包含配置管理与运行界面；取舍见[原版 Agent 与存储决策](.agents/notes/implemented/architecture/2026-11-08-antfarm-original-agents-and-storage.zh.md)。技能查看器的 Host 与 Client 在一个仓库共同维护，随一个组合包安装。安装者使用[插件市场](https://winterhuan.github.io/dsh-creative/index.json)或各子模块 README 中的固定 Git 安装地址；开发者在下面的子模块目录修改源码。
 
 ## 2. 仓库结构
 
@@ -34,7 +34,7 @@ Student `0.2.23` 通过官方 `openmaic_generate` 生成教材互动课程，保
 | 子模块 | 源码目录（相对子模块根目录） | 构建后的安装目录 |
 |---|---|---|
 | [oh-story-dsh](plugins/oh-story-dsh/README.md) | `packages/dsh-plugin`；固定技能在 `packages/knowledge` | `packages/dsh-plugin`（需先构建） |
-| [dsh-student](plugins/dsh-student/README.zh.md) | `packages/winterhuan/student` | `packages/winterhuan/student` |
+| [dsh-study](plugins/dsh-study/README.zh.md) | `src`（OpenMAIC）和 `src/student`（教材与课程） | 子模块根目录 |
 | [dsh-project-default-mode](plugins/dsh-project-default-mode/README.zh.md) | `packages/winterhuan/project-default-mode` | `packages/winterhuan/project-default-mode` |
 | [dsh-client-ui-settings-model-options](plugins/dsh-client-ui-settings-model-options/README.zh.md) | `packages/winterhuan/ui-settings-model-options` | `packages/winterhuan/ui-settings-model-options` |
 | [dsh-skills-viewer](plugins/dsh-skills-viewer/README.zh.md) | `packages/winterhuan/skill-viewer`、`packages/winterhuan/ui-skill-viewer` | `plugin`（包含两个包） |
@@ -68,7 +68,7 @@ dsh-creative/
 1. 在目标子模块内修改源码、测试和配套文档。开始时核对该仓库的 remote、分支与未提交改动；新克隆的子模块可能处于 detached HEAD，开发前切换到工作分支。
 2. 各插件独立安装依赖、构建和测试；父仓库批量命令依次调用各插件脚本，任何失败都会停止。技能查看器只编辑两个源码包，由构建生成 `plugin/`，不直接修改生成目录。
 3. 先在子模块提交并推送改动，再在父仓库提交该子模块路径的指针更新。父仓库提交不会包含子模块内未提交的文件；其他机器应能从远程获取所记录的提交。不要在存在未保存改动时强制更新或重置子模块。
-4. Student `0.2.23` 与项目默认模式 `0.1.10` 单独发布；Oh Story fork 保留自身发布流程和版本；其余原有 4 个仓库的 5 个包在统一升级时保持版本一致，核对包清单、锁文件、预构建安装内容和 Release。Antfarm 按独立版本发布并加入市场。已发布标签不覆盖；市场插件仓库保留 `dsh-plugin` topic。先发布插件，再按[官方市场文档](https://deepseek-harness.github.io/deepseek-harness/guide/plugin-market)更新 `gh-pages` 索引中的版本、固定提交、安装路径和兼容声明；验证远程安装及详情页后更新日常 profile。
+4. Study `0.5.0` 与项目默认模式 `0.1.10` 单独发布；Oh Story fork 保留自身发布流程和版本；其余原有 4 个仓库的 5 个包在统一升级时保持版本一致，核对包清单、锁文件、预构建安装内容和 Release。Antfarm 按独立版本发布并加入市场。已发布标签不覆盖；市场插件仓库保留 `dsh-plugin` topic。先发布插件，再按[官方市场文档](https://deepseek-harness.github.io/deepseek-harness/guide/plugin-market)更新 `gh-pages` 索引中的版本、固定提交、安装路径和兼容声明；验证远程安装及详情页后更新日常 profile。
 
 Media Desk fork 在 `winterhuan/dsh-media-desk` 维护，包名为 `@winterhuan/dsh-media-desk`，发布版本为 `2.7.0-winter.15`。双语使用指南随包提供；固定 Git 包包含浏览器产物，安装不运行构建。包的 `typecheck` 为 JavaScript 语法检查，JSX 由构建解析，不提供静态类型检查；开发和验证边界见[包说明](plugins/dsh-media-desk/README.zh.md)。
 
@@ -137,7 +137,7 @@ Windows 的 Story、Media、Antfarm 会话与工作区登记合并到 `~/.dsh/pr
 
 macOS 的 Web 与 Student 使用 DSH `0.2.2-rc.5`。Web 默认 Standard，保留原 Story 的 `writer` 兼容模式以恢复旧会话；Student 默认学习模式。Web 合并了原全局、Story、Writer、Media、Antfarm 的会话和工作区登记，附件继续使用全局 `~/.dsh/attachments/`，书稿、Wiki 与学习档案沿用原项目路径。迁移备份和文件校验记录位于 `~/.dsh/backups/two-profiles-macos-20261126-225822/`。WSL 的 Story 仍使用独立 profile，配置、存储和备份见 [Story profile 迁移记录](HANDOFF-changelog.md#story-profile-wsl)。
 
-macOS 日常 Student 已安装 `0.2.23` 固定远程提交，OpenMAIC 授权在「插件 → 内置插件配置 → Student」填写。教材选页后生成互动课程，所选正文和页图作为附件上传；课程列表打开原课堂并读取官方结果。琪琪工作区保留已确认档案和两本教材，首次切换已清理旧学习记录与 Student 学习备份。发布、保留校验与验收证据见 [Student 互动课程](HANDOFF-changelog.md#student-interactive-courses)。管理网页保持 `127.0.0.1:3082`，同一进程在 `192.168.1.5:3082` 提供手机课本 HTTPS 接口；配对、Markdown 校对与原图保存见 [Student 包说明](plugins/dsh-student/packages/winterhuan/student/README.zh.md)。
+macOS 日常 Student 安装 `@winterhuan/dsh-study@0.5.0` 的固定远程提交，OpenMAIC 授权在「插件 → 内置插件配置 → Study」填写。教材选页后生成互动课程，所选正文和页图作为附件上传；课程列表打开原课堂并读取官方结果。琪琪工作区保留已确认档案和两本教材，首次切换已清理旧学习记录与 Student 学习备份。换包保留原 preset、配置、凭据和记录路径，发布与保留校验见 [Study 发布记录](HANDOFF-changelog.md#study-openmaic-fork)。管理网页保持 `127.0.0.1:3082`，同一进程在 `192.168.1.5:3082` 提供手机课本 HTTPS 接口；配对、Markdown 校对与原图保存见 [Student 包说明](plugins/dsh-study/README.zh.md)。
 
 WSL 日常 Antfarm 已更新至 `0.3.5`，使用固定 Git 发布包；运行库、人设工作区和工作流配置位于 `~/.dsh/profiles/antfarm/data/antfarm/`。迁移保留日常项目的原会话，记录见 [Antfarm profile 拆分](HANDOFF-changelog.md#antfarm-profile-migration)。
 
@@ -203,7 +203,9 @@ Antfarm `0.3.5` 的依赖及生成 Remote 使用精确 DSH `0.2.2-rc.5`。包版
 | `scripts/test-dom-environment.ts` | `scripts/test-dom-environment.ts` | 仅首行标注 |
 | `types/client-build-environment/index.d.ts` | `scripts/types/client-build-environment/index.d.ts` | 仅首行标注 |
 
-Antfarm 仅复制上表中的 `scripts/tsdown.client.ts`、`scripts/modules/src/assets.ts`、`scripts/client-build-environment.ts`、`scripts/bundle-input-isolation.ts`、`scripts/experimental-package-policy.ts` 与 `scripts/platform.ts`，与 dsh-student 对应文件逐字一致，沿用表内来源和本地差异。它不复制客户端测试辅助文件或环境类型目录。`scripts/generate-remote.ts` 是 Antfarm 自有的单包生成适配：临时建立生成器所需的 workspace，输出包内 Typert 产物，不修改上游源码。
+Antfarm 仅复制上表中的 `scripts/tsdown.client.ts`、`scripts/modules/src/assets.ts`、`scripts/client-build-environment.ts`、`scripts/bundle-input-isolation.ts`、`scripts/experimental-package-policy.ts` 与 `scripts/platform.ts`，与 dsh-study 对应文件逐字一致，沿用表内来源和本地差异。它不复制客户端测试辅助文件或环境类型目录。`scripts/generate-remote.ts` 是 Antfarm 自有的单包生成适配：临时建立生成器所需的 workspace，输出包内 Typert 产物，不修改上游源码。
+
+Study 在根目录构建单包；`patches/@deepseek-ai__dsh-typert-generator@0.2.2-rc.5.patch` 保留 npm 协议适配，并让生成器发现根包与 Host／Client 配置，仅将 `src` 识别为包内源码。补丁应用到构建依赖，不修改 `upstream/`。
 
 Shadow Mind 同样复制 `scripts/tsdown.client.ts`、`scripts/modules/src/assets.ts`、`scripts/client-build-environment.ts`、`scripts/bundle-input-isolation.ts`、`scripts/experimental-package-policy.ts` 与 `scripts/platform.ts`，配置位于子模块根目录并通过 `clientBundle(import.meta.dirname, [], { hostPhase: true })` 生成 Host/Client 两张构建面。`ShadowMind` 本身继承 `TypertRemoteService` 并提供按 Session 授权的 `shadowMind/snapshot`，Client 通过生成的 `./remote` 描述挂载；bundle 只加载一次 Shadow Mind Host 服务。它额外在 `vitest.config.ts` 内置标准装饰器预转换，以便测试 Typert Remote 源码；`lightningcss`、`react`、`zustand` 和 `immer` 是其 Client 构建所需的开发依赖。隔离 tarball profile 已通过类型检查、29 项测试、包检查、真实 DSH Host 启动和 Chrome 页面加载；发布后已更新日常 `web` 并完成服务、配置和页面健康检查。
 
@@ -221,8 +223,8 @@ Shadow Mind 同样复制 `scripts/tsdown.client.ts`、`scripts/modules/src/asset
 对比上游当前版本：
 
 ```sh
-diff <(git -C plugins/dsh-student/upstream show HEAD:packages/client/tsdown.client.ts) plugins/dsh-student/scripts/tsdown.client.ts
-diff <(git -C plugins/dsh-student/upstream show HEAD:scripts/client-build-environment.ts) plugins/dsh-student/scripts/client-build-environment.ts
+diff <(git -C plugins/dsh-study/upstream show HEAD:packages/client/tsdown.client.ts) plugins/dsh-study/scripts/tsdown.client.ts
+diff <(git -C plugins/dsh-study/upstream show HEAD:scripts/client-build-environment.ts) plugins/dsh-study/scripts/client-build-environment.ts
 ```
 
 ### `.agents/skills`（与上游同名的 skill）

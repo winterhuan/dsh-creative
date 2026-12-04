@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for 2026-12-04-study-openmaic-fork.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-12-04-study-openmaic-fork.md
+/agent-note-study-owns-its-openmaic-integration:
+  en: ae623ce53ea5a5a1
+  zh: fa1fe38206313f96
+/agent-note-study-owns-its-openmaic-integration/problem:
+  en: 6b99b043d2ab5ab4
+  zh: c6be23f8e3eb4340
+/agent-note-study-owns-its-openmaic-integration/decision:
+  en: 2e1f1c7cac63534d
+  zh: a1c39a619c8bac5b
+/agent-note-study-owns-its-openmaic-integration/alternatives-considered:
+  en: 9701fb67b78b8a45
+  zh: 0161112196c391a8
+/agent-note-study-owns-its-openmaic-integration/verification:
+  en: 2a0d5bbd39a67e80
+  zh: 8f848a1dc0518f20
+/agent-note-study-owns-its-openmaic-integration/consequences:
+  en: 62ddc8e2e2270e1e
+  zh: 5bbf17d7034f3297

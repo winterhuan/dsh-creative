@@ -10,10 +10,12 @@ Status: implemented
 
 ## 决策
 
+包组合方式见 [Study fork 职责](2026-12-04-study-openmaic-fork.zh.md)，以下业务规则继续有效。
+
 <a id="interactive-course"></a>
 ### 互动课程的交付与验收
 
-Student 0.2.22 提供的流程为教材库选页 → 生成互动课程 → 进入课堂 → 查看官方结果。[包说明](../../../../plugins/dsh-student/packages/winterhuan/student/README.zh.md)描述当前源码行为；日常安装另行发布更新。
+Student 0.2.22 提供的流程为教材库选页 → 生成互动课程 → 进入课堂 → 查看官方结果。[包说明](../../../../plugins/dsh-study/README.zh.md)描述当前源码行为；日常安装另行发布更新。
 
 1. 选择已确认的教材页并点击「生成互动课程」，可补充教学要求。已有档案自动使用，缺少档案也能生成。用户不运行 CLI，也不维护 DSH 服务地址。
 2. study 技能继续已受理的课程。Host 保存所选 Markdown 和页图快照，上传为附件；生成指令只包含教学目标和要求。教学步骤、互动和题目由 OpenMAIC 设计。
