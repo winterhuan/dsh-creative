@@ -4,6 +4,8 @@
 
 2026 年 9–10 月记录见[历史日志](archive/docs/HANDOFF-changelog-2026-09-10.md)，11 月 6—7 日记录见[月初日志](archive/docs/HANDOFF-changelog-2026-11-06-07.md)。
 
+2026-12-05：Phone 0.1.9 修复课本正文同步和误报断线，沿用原签名发布。验证与覆盖升级保留结果见[记录](archive/docs/HANDOFF-changelog-2026-12-05.md#phone-textbook-sync)。
+
 <a id="study-subject-notebooks"></a>
 
 2026-12-05：Study 0.5.6 将手机配对统一到课本管理，Phone 0.1.8 同步更新提示。发布、覆盖升级和数据保留校验见[记录](archive/docs/HANDOFF-changelog-2026-12-05.md#study-unified-pairing)。

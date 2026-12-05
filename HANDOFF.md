@@ -21,7 +21,7 @@
 
 ## 1. 现状速览
 
-Study `0.5.6` 将电脑知识库分为「课本书架 → 错题书架 → 课本管理」三个同级标签，按科目整理错题并关联课本；手机统一在课本管理配对。发布与保留校验见 [Study 发布记录](HANDOFF-changelog.md#study-subject-notebooks)。Phone `0.1.8` 提供分科错题本、整卷与单题录入、人工确认和课本关联，沿用 `0.1.6` 签名；原笔记库 GitHub 自动续期功能保留。
+Study `0.5.6` 将电脑知识库分为「课本书架 → 错题书架 → 课本管理」三个同级标签，按科目整理错题并关联课本；手机统一在课本管理配对。发布与保留校验见 [Study 发布记录](HANDOFF-changelog.md#study-subject-notebooks)。Phone `0.1.9` 修复课本正文同步和误报断线，保留分科错题本、整卷与单题录入、人工确认及课本关联，沿用 `0.1.6` 签名；原笔记库 GitHub 自动续期功能保留。
 
 9 个插件仓库包含 10 个源码包。`dsh-study` 发布版本为 `0.5.6`，`oh-story-dsh` fork 为 `0.1.32`（`@winterhuan/oh-story-dsh`），`dsh-project-default-mode` 为 `0.1.10`，`dsh-shadow-mind` 发布版本为 `0.2.4`，技能查看器与模型设置增强为 `0.1.10`，兼容 DSH `0.2.2-rc.5`；Superagent 原型使用 `0.1.2` 包和 `0.2.2-rc.5` 精确依赖，提供预构建 Git 发布包，不纳入发布包版本统一；`@winterhuan/dsh-antfarm` 发布版本为 `0.3.5`，固定 DSH `0.2.2-rc.5`，保留原版三个工作流、persona 身份与 SQLite 业务状态，每次尝试创建共享 standard 组合的全新 DSH Session，包含配置管理与运行界面；取舍见[原版 Agent 与存储决策](.agents/notes/implemented/architecture/2026-11-08-antfarm-original-agents-and-storage.zh.md)。技能查看器的 Host 与 Client 在一个仓库共同维护，随一个组合包安装。安装者使用[插件市场](https://winterhuan.github.io/dsh-creative/index.json)或各子模块 README 中的固定 Git 安装地址；开发者在下面的子模块目录修改源码。
 

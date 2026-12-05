@@ -1,5 +1,11 @@
 # 2026-12-05 本机环境变更记录
 
+<a id="phone-textbook-sync"></a>
+
+2026-12-05：Phone [v0.1.9](https://github.com/winterhuan/dsh-student-phone/releases/tag/v0.1.9) 修复「正文不属于此页面」阻断课本同步的问题，支持当前正文 `content/current.md`、重新解析候选 `pending/*.md` 与旧版 `revisions/*.md`。单页内容错误保留在该页及待处理中，其他页面继续同步；内容错误不再误报电脑断线，成功重试清除错误。
+
+从 main 使用 macOS 原生 Gradle 构建，沿用官方签名发布 APK 与 SHA-256 文件，versionCode 为 10。59 项 JVM 测试、5 项模拟器测试、Android lint（0 errors）、同提交 GitHub CI、16 项文档检查、3 项规范检查通过。隔离真实 DSH 验证当前正文、候选采用、人工稿与冲突保护、单页错误恢复、断网识别和错题识别关联；浏览器与手机界面分别确认课本到达及连接正常。0.1.8 覆盖升级后 12 个应用私有文件逐字节一致，正式 APK 与通过设备测试的 APK 字节一致，下载回来的 Release 文件也通过 SHA-256 校验。SHA-256 为 `60059027619e1966c399642df5d751cf44e9692b163b31f61f49666aaa7f0db0`，证据位于 `phone/evidence/release-0.1.9/`。没有修改日常学习数据，也未测试实体手机或真实模型识别质量。
+
 <a id="study-unified-pairing"></a>
 
 2026-12-05：Study [v0.5.6](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.6) 已发布并安装到 macOS 日常 Student；手机统一在「知识库 → 课本管理 → 配对 Phone」配对，授予当前工作区的课本与错题同步权限。错题书架、分科错题本和课本相关错题移除重复授权按钮。旧课本专用授权仍需重新配对。
