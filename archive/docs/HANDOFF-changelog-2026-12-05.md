@@ -1,5 +1,13 @@
 # 2026-12-05 本机环境变更记录
 
+<a id="study-unified-pairing"></a>
+
+2026-12-05：Study [v0.5.6](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.6) 已发布并安装到 macOS 日常 Student；手机统一在「知识库 → 课本管理 → 配对 Phone」配对，授予当前工作区的课本与错题同步权限。错题书架、分科错题本和课本相关错题移除重复授权按钮。旧课本专用授权仍需重新配对。
+
+类型检查、构建、24 项相关测试、隔离原生配对与权限检查、固定 Git 安装通过。真实 DSH 验证管理页二维码可同时访问课本与错题，旧课本授权仍被拒绝访问错题；日常浏览器核对三个标签、唯一配对入口与文案。升级前后两本课本、两门课程、1,383 个教材文件、数据库各表、profile 配置、凭据及其他直接依赖一致。证据与备份位于 `plugins/dsh-study/.artifacts/release-0.5.6/`。
+
+Phone [v0.1.8](https://github.com/winterhuan/dsh-student-phone/releases/tag/v0.1.8) 更新错题页配对指引，从 main 使用 macOS 原生 Gradle 构建，沿用官方签名发布 APK 与 SHA-256 校验文件。构建、JVM 测试、lint 和同提交 CI 通过；模拟器验证 0.1.7 覆盖升级到 0.1.8、新提示、测试课本、数据库记录和本机标记文件保留。没有新增数据库迁移；系统运行标记 `profileInstalled` 随升级更新。证据位于 `phone/evidence/release-0.1.8/`。本轮未复测实体手机扫码或真实模型识别。
+
 <a id="study-subject-notebooks"></a>
 
 2026-12-05：Study [v0.5.5](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.5) 已发布，电脑「知识库」依次显示「课本书架」「错题书架」「课本管理」三个同级标签。错题按数学、语文、英语独立收录，保留原题出处、人工确认和课本关联；课本阅读页仍可查看相关错题。标签切换保留阅读位置和当前错题编辑。错题仅保留当前内容及必要原图，不提供历史档案或回收站。

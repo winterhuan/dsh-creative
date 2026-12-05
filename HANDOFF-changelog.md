@@ -6,6 +6,8 @@
 
 <a id="study-subject-notebooks"></a>
 
+2026-12-05：Study 0.5.6 将手机配对统一到课本管理，Phone 0.1.8 同步更新提示。发布、覆盖升级和数据保留校验见[记录](archive/docs/HANDOFF-changelog-2026-12-05.md#study-unified-pairing)。
+
 2026-12-05：Study 0.5.5 已发布并更新 macOS 日常 Student，知识库分为课本书架、错题书架、课本管理。错题录入、课本关联、Phone 发布与数据保留校验见[记录](archive/docs/HANDOFF-changelog-2026-12-05.md#study-subject-notebooks)。
 
 <a id="study-conversation-tutoring"></a>

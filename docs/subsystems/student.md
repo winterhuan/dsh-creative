@@ -48,7 +48,7 @@ The course flow provides no independent grading, mastery, daily planning, manual
 
 One Host owns the workspace database; multiple clients access that Host. Phone mistakes support offline confirmation and queued synchronization, with human review of version conflicts. Classroom results do not support independent offline editing. SQLite stays outside normal Agent writable roots; textbook images, text and media remain workspace files. These controls apply to the normal sandbox, not privileged machine owners.
 
-Mistakes retain only current content, necessary source photos and textbook links, without revision archives or a recycle bin. Existing textbook pairings require a new grant for mistake access; see the [mistake reference](../../plugins/dsh-study/README.md).
+Mistakes retain only current content, necessary source photos and textbook links, without revision archives or a recycle bin. Pairing in textbook management grants access to both textbooks and mistakes in the selected workspace. Existing textbook pairings require a new grant for mistake access; see the [mistake reference](../../plugins/dsh-study/README.md).
 
 On first use, the Host retains imported textbooks, directories, text and page images, and removes old learning records and learning backups once. The cutover marker preserves new courses and results on later starts. Student offers no backup or restore entry; the package and storage guides define the exact scope.
 
