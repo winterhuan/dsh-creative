@@ -4,13 +4,13 @@
 
 2026 年 9–10 月记录见[历史日志](archive/docs/HANDOFF-changelog-2026-09-10.md)，11 月 6—7 日记录见[月初日志](archive/docs/HANDOFF-changelog-2026-11-06-07.md)。
 
+<a id="study-subject-notebooks"></a>
+
+2026-12-05：Study 0.5.5 已发布并更新 macOS 日常 Student，知识库分为课本书架、错题书架、课本管理。错题录入、课本关联、Phone 发布与数据保留校验见[记录](archive/docs/HANDOFF-changelog-2026-12-05.md#study-subject-notebooks)。
+
 <a id="study-conversation-tutoring"></a>
 
-2026-12-05：Study [v0.5.3](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.3) 已发布到公开市场，macOS 日常 `student:3082` 安装固定远程提交 `fc66473ff4a6ace51c1a4f0cc55c7a72a300c82a`。课程旁的「聊聊这课」和学习结果中的「讲讲这题」将上下文追加到输入框，保留草稿和附件，用户发送后开始辅导。教学卡片、互动工具和幻灯片显示在回复下方；展开使用原生弹窗。制课要求区分先后步骤与并列情形，题量只在用户明确限定时作为硬性要求；用户要求检查课程时可读取原始课堂 JSON。
-
-类型检查、干净构建、195 项测试、16 项文档检查、3 项规范检查以及发布包和固定 Git 安装验证通过。隔离真实 DSH 验证三类教学内容、草稿和附件保留、弹窗关闭、刷新恢复及浅色／深色与窄屏；日常客户端显示 0.5.3、两个运行组件、两门课程和两本教材，「聊聊这课」正确填入草稿，未发送消息。公开下载包 SHA-256 为 `48c3bbe84b357bc7da38eb6a2382ab37a65e5e1646d921f87c42375ee8067abc`。
-
-升级前备份学习库和 profile 配置，仅清理《小蝌蚪找妈妈》记录中已废弃的 `generationOptions`，以便现行严格校验继续读取该课程；源码未恢复旧字段定义。其余课程内容、链接、学习结果、1,383 个教材文件、配置、凭据及其他直接依赖校验一致。发布材料、备份和验收证据位于 `plugins/dsh-study/.artifacts/release-0.5.3/`。本次未重新验证真实模型辅导质量，也未生成新课堂；卡片内作答不会自动传回助手或写为官方学习结果。
+2026-12-05：Study 0.5.3 发布对话辅导入口与回复教学卡片，验收和数据保留见[记录](archive/docs/HANDOFF-changelog-2026-12-05.md#study-conversation-tutoring)。
 
 <a id="study-requirement-review"></a>
 

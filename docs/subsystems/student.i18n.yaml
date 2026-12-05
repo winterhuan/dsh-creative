@@ -3,8 +3,8 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write docs/subsystems/student.md
 /:
-  en: 6efc233feb3e5dea
-  zh: 333c8cf03132e75e
+  en: 7281bf49448472e8
+  zh: 344391b879336d8b
 /student-learning:
   en: 8a9db6bc6970ef95
   zh: bcddf9a35008f256
@@ -15,14 +15,14 @@
   en: 21001cb7241efb22
   zh: 3d7c086a9d1b579e
 /student-learning/ownership:
-  en: 8ac61b975b85f1bf
-  zh: b64bac66f9ef5767
+  en: e94da4887d32e2ce
+  zh: 52ac639e69767cdb
 /student-learning/materials-and-learning-evidence:
-  en: 2f57d8b1edb22aae
-  zh: 31c5c73dff4e660c
+  en: 1e744656fa430fcb
+  zh: d760d5b36883eb1a
 /student-learning/storage-and-cutover:
-  en: 9dbbe06cb98cae0a
-  zh: 46785608407f5402
+  en: 362efa29397816f7
+  zh: 0142b05aaaa3c869
 /student-learning/related-contracts:
   en: e48d81038ecf893d
   zh: f768577343d33ad5

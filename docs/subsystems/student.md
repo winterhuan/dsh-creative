@@ -1,5 +1,5 @@
 ---
-description: "Student ownership: textbook selection, interactive courses, Host writes and original learning evidence."
+description: "Student ownership: textbooks, mistakes, interactive courses, Host writes and original learning evidence."
 ---
 
 # Student learning
@@ -23,7 +23,8 @@ Select a textbook chapter or unit in the library, generate an interactive course
 
 | Part | Responsibility |
 | --- | --- |
-| Knowledge library | Retain confirmed textbooks, directories and sources; submit selected lessons or units. |
+| Knowledge library | Retain confirmed textbooks, directories and sources; display subject notebooks and maintain textbook links, and submit selected lessons or units. |
+| Phone | Retain source photos, current edits and pending synchronization; request Host collection after human confirmation. |
 | Student skill | Check admitted material and invoke course generation or retry the same record. |
 | Host | Retain generation identity, upload text and page images, and save official results. |
 | SQLite | Save textbook metadata, courses and results; reject version conflicts. |
@@ -40,12 +41,14 @@ The Host saves the request, selected text and page images before model execution
 
 Classroom results bind the original account, learner, term and course. Reads save questions, raw answers and official feedback by response identity. Ungraded answers and no submissions have separate displays. Repeated reads preserve original answers; temporary service failures can show saved results.
 
-Student provides no independent grading, mastery, daily planning, manual synchronization or completion workflow. The course list reopens the original classroom.
+The course flow provides no independent grading, mastery, daily planning, manual synchronization or completion steps. The course list reopens the original classroom. Mistake recognition produces candidates for human confirmation; textbook links do not generate courses or mastery results.
 
 <a id="storage"></a>
 ## Storage and cutover
 
-One Host owns the workspace database; multiple clients access that Host. Independent offline edits are unsupported. SQLite stays outside normal Agent writable roots; textbook images, text and media remain workspace files. These controls apply to the normal sandbox, not privileged machine owners.
+One Host owns the workspace database; multiple clients access that Host. Phone mistakes support offline confirmation and queued synchronization, with human review of version conflicts. Classroom results do not support independent offline editing. SQLite stays outside normal Agent writable roots; textbook images, text and media remain workspace files. These controls apply to the normal sandbox, not privileged machine owners.
+
+Mistakes retain only current content, necessary source photos and textbook links, without revision archives or a recycle bin. Existing textbook pairings require a new grant for mistake access; see the [mistake reference](../../plugins/dsh-study/README.md).
 
 On first use, the Host retains imported textbooks, directories, text and page images, and removes old learning records and learning backups once. The cutover marker preserves new courses and results on later starts. Student offers no backup or restore entry; the package and storage guides define the exact scope.
 
