@@ -4,6 +4,10 @@
 
 2026 年 9–10 月记录见[历史日志](archive/docs/HANDOFF-changelog-2026-09-10.md)，11 月 6—7 日记录见[月初日志](archive/docs/HANDOFF-changelog-2026-11-06-07.md)。
 
+<a id="study-auto-parsing"></a>
+
+2026-12-05：Study 0.5.7 将上传与解析请求一起保存，最多并发 3 页，并提供课本和错题识别会话；Phone 0.1.10 支持稳定请求和断线恢复。发布、升级保留与英语课本补排见[记录](archive/docs/HANDOFF-changelog-2026-12-05.md#study-auto-parsing)。
+
 2026-12-05：Phone 0.1.9 修复课本正文同步和误报断线，沿用原签名发布。验证与覆盖升级保留结果见[记录](archive/docs/HANDOFF-changelog-2026-12-05.md#phone-textbook-sync)。
 
 <a id="study-subject-notebooks"></a>

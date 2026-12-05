@@ -34,6 +34,8 @@ DSH 管理工作区、原生会话、模型与权限。Student 使用现有 pres
 
 [Study fork 职责](../../.agents/notes/implemented/architecture/2026-12-04-study-openmaic-fork.zh.md)定义单包集成和保留的 Student 身份。
 
+课本上传同时持久化解析请求；电脑独立继续，每个工作区最多并发解析 3 页，重试同一请求不重复处理。课本解析、知识目录生成和错题识别使用受限的原生 DSH Agent，并创建有名称的可见会话。课本录入与错题页面链接已保存尝试的会话；模型输入输出由 DSH 会话记录保留，不随错题清理删除。
+
 <a id="evidence"></a>
 ## 资料与学习证据
 
