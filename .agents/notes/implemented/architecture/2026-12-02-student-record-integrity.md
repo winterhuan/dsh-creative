@@ -21,6 +21,8 @@ Follow the [interactive-course workflow](2026-11-12-student-learning-flow-archit
 5. A temporary outage can return saved results with a stale notice. Authentication failures, changed ownership and altered original answers remain explicit failures.
 6. Cutover removes old learning records and backups once, preserving imported textbooks and the optional profile. A committed marker protects new courses and results on subsequent restarts. The [storage guide](../../../../plugins/dsh-study/docs/storage-v2.md) owns exact storage behavior.
 
+Import workers retain DSH histories in a separate background project, using the existing conversation page without filling the learning workspace or adding a viewer sidebar. Earlier import records are archived and can be restored for viewing. History restoration disables tools and rejects model steps: a completed worker no longer has its temporary submission tools and cannot safely become an ordinary chat. Page parsing has an independent queue; whole-book processing stays serial within each workspace because paid reviews share one budget ledger.
+
 ## Alternatives considered
 
 **Direct Agent edits to formal JSON or SQLite.** Rejected because independent file writes cannot reliably retain ownership and atomic related updates.
@@ -31,6 +33,7 @@ Follow the [interactive-course workflow](2026-11-12-student-learning-flow-archit
 
 ## Verification
 
+- Queue and native-runtime tests cover new uploads during whole-book processing, retained background-project logs and restoration without model or tool execution.
 - Regression tests cover duplicate admission, source changes, upload failure, accepted-job polling and unknown outcomes without duplicate classrooms.
 - Result tests preserve empty and ungraded responses, delayed corrections, repeated answers and question-specific official grades.
 - Real classroom results remain readable after restarting the same Host. Cutover tests preserve textbook bytes and external symlink targets while removing retired records once.
