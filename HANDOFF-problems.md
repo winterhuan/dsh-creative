@@ -137,6 +137,7 @@ Host 测试一开始就全部通过，失败的都是客户端测试，原因有
 
 - shell 里的 `ls` 是长格式别名，脚本里拼路径时要用 `command ls`，或直接用 glob。
 - 环境变量里有 SOCKS 形式的 `all_proxy`：dsh 启动时会打印一条不支持的警告，不影响运行；curl 访问本地服务需要 `--noproxy '*'`。
+- TypeSafe/Jev 返回 HTTP 451 时，先区分独立 Node 探测与 DSH 宿主。独立 Node 的 `fetch` 不会仅因存在 `HTTPS_PROXY` 就走代理；使用 `node --use-env-proxy`（或 `NODE_USE_ENV_PROXY=1`）复测。DSH 自身按 [代理指南](upstream/docs/user/guide/network-proxy.zh.md)在启动时配置全局请求，日常代理保存在 `~/.dsh/.env`。本机 HTTP 代理入口为 `http://127.0.0.1:10808`，不要把 SOCKS 地址传给 HTTP 代理设置。2026-12-05 同一 Jev 正反例请求直连为 451，启用该代理为 200；不能据独立探测的 451 判定审核服务不可用或改换审核模型。
 - 全局 dsh 原来是 0.1.5-rc.3，比插件目标版本旧，已换成 0.1.7-rc.2（见[本机环境变更记录](HANDOFF-changelog.md)）。
 
 ## 问题 15：升级 0.2.2-rc.1 时 cordis 配套范围不匹配

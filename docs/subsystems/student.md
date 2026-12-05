@@ -34,6 +34,8 @@ DSH owns workspaces, native sessions, models and authorization. Student uses exi
 
 Textbook uploads persist parsing requests together with originals. The computer continues independently with up to three concurrent pages per workspace; retries of the same request do not repeat parsing. Page parsing runs independently of whole-book processing; whole-book jobs remain serial within a workspace to preserve the shared review budget. Textbook parsing, knowledge generation and mistake recognition use restricted native DSH Agents in a separate background project and retain their sessions. Import and mistake views open records in the existing conversation and trace pages without adding a sidebar; textbooks and mistakes stay in their source workspace. Earlier import sessions are archived; opening one restores it, and it can be archived again. Restored task Agents cannot execute models or tools; DSH retains their inputs and outputs independently of mistake cleanup.
 
+Uploads with all expected pages proceed through automatic source review, bounded correction and knowledge publication. Temporary failures retry after a durable delay; completed reviews and candidates are reused. Manual edits remain protected, and exhausted repairs stay visible. Defaults, cost limits and the Jev proxy check are documented in the [textbook workflow](../../plugins/dsh-study/README.md).
+
 [Study fork ownership](../../.agents/notes/implemented/architecture/2026-12-04-study-openmaic-fork.md) defines the single-package integration and stable Student identities.
 
 <a id="evidence"></a>

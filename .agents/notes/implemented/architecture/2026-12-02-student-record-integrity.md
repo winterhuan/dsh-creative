@@ -23,6 +23,8 @@ Follow the [interactive-course workflow](2026-11-12-student-learning-flow-archit
 
 Import workers retain DSH histories in a separate background project, using the existing conversation page without filling the learning workspace or adding a viewer sidebar. Earlier import records are archived and can be restored for viewing. History restoration disables tools and rejects model steps: a completed worker no longer has its temporary submission tools and cannot safely become an ordinary chat. Page parsing has an independent queue; whole-book processing stays serial within each workspace because paid reviews share one budget ledger.
 
+Textbook recovery persists attempt counts and retry deadlines. Automatic source corrections use the existing journaled Markdown replacement, preserving the SQL page identity and a copy of the preceding draft. Manual drafts are never replaced automatically. Review uncertainties retain their cost reservations; bounded retries reuse successful results. Only reviewed source revisions can publish and confirm a book.
+
 ## Alternatives considered
 
 **Direct Agent edits to formal JSON or SQLite.** Rejected because independent file writes cannot reliably retain ownership and atomic related updates.
