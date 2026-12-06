@@ -4,6 +4,10 @@
 
 2026 年 9–10 月记录见[历史日志](archive/docs/HANDOFF-changelog-2026-09-10.md)，11 月 6—7 日记录见[月初日志](archive/docs/HANDOFF-changelog-2026-11-06-07.md)。
 
+<a id="study-photo-organization"></a>
+
+2026-12-06：Study 0.5.20 自动整理页序、筛选重复与错拍照片，默认只显示保留页；原图可恢复，手机重传保持排除结果。已发布并更新市场和 macOS 日常 Student。类型检查、构建、253 项测试覆盖、16 项文档与 3 项规范检查通过；全量中的原有 Chrome 登录测试超时，独立重跑 3/3 通过。隔离原生 DSH 与浏览器验收通过；换包前后 3,997 个学习文件、数据库、配置及凭据一致。备份：`~/.dsh/backups/student-release-0.5.20-20261206/`；证据：`plugins/dsh-study/.artifacts/release-0.5.20/`。
+
 <a id="study-jev-settings"></a>
 
 2026-12-06：Study 0.5.19 发布 Jev Base URL 与 API Key 配置，已更新市场和 macOS 日常 Student；验证与数据保留见[记录](archive/docs/HANDOFF-changelog-2026-12-06.md#study-jev-settings)。
