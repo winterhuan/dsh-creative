@@ -4,7 +4,7 @@
 
 2026 年 9–10 月记录见[历史日志](archive/docs/HANDOFF-changelog-2026-09-10.md)，11 月 6—7 日记录见[月初日志](archive/docs/HANDOFF-changelog-2026-11-06-07.md)。
 
-2026-12-06：Study 0.5.14 修正完整性与空排版误判，允许省略奖励贴与模糊手写；发布校验见[记录](archive/docs/HANDOFF-changelog-2026-12-06.md#study-review-scope)。
+2026-12-06：Study 0.5.15 修正完整性与空排版误判，允许省略奖励贴与模糊手写；发布校验见[记录](archive/docs/HANDOFF-changelog-2026-12-06.md#study-review-scope)。
 
 2026-12-05：Study 0.5.8 将导入会话集中到独立后台项目，保留原有会话页查看记录，并分离课页解析与整本处理队列。发布与日常数据保留见[记录](archive/docs/HANDOFF-changelog-2026-12-05.md#study-background-imports)。
 
