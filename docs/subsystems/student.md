@@ -45,7 +45,7 @@ The Host saves the request, selected text and page images before model execution
 
 Classroom results bind the original account, learner, term and course. Reads save questions, raw answers and official feedback by response identity. Ungraded answers and no submissions have separate displays. Repeated reads preserve original answers; temporary service failures can show saved results.
 
-The course flow provides no independent grading, mastery, daily planning, manual synchronization or completion steps. The course list reopens the original classroom. Mistake recognition produces candidates for human confirmation; textbook links do not generate courses or mastery results.
+The course flow provides no independent grading, mastery, daily planning, manual synchronization or completion steps. The course list reopens the original classroom. Mistake recognition reads all photos in one intake as a single paper, joins cross-page context and retains multiple source regions. It produces candidates for human confirmation; textbook links do not generate courses or mastery results.
 
 <a id="storage"></a>
 ## Storage and cutover
