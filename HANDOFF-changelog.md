@@ -4,6 +4,12 @@
 
 2026 年 9–10 月记录见[历史日志](archive/docs/HANDOFF-changelog-2026-09-10.md)，11 月 6—7 日记录见[月初日志](archive/docs/HANDOFF-changelog-2026-11-06-07.md)。
 
+<a id="study-mistake-notebooks"></a>
+
+2026-12-08：Study [0.5.28](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.28) 与 Phone [0.1.14](https://github.com/winterhuan/dsh-student-phone/releases/tag/v0.1.14) 发布学科错题书架、按需原题预览、多区域原图查看和两步核对；连续核对后进入录入收尾，未核对候选阻止提前结束；Phone 首张照片保存后才创建录入，两端提供空录入清理。市场和 macOS 日常 Student 已更新至固定远程包，安装产物与发布提交一致，配置和其他直接依赖保留。Phone APK 从已提交 main 构建，沿用前版签名，附 SHA-256；未连接实体手机。
+
+Study 类型检查、构建、280 项全量测试及后续针对性回归、16 项文档与 3 项规范检查通过。Phone 构建、64 项单元测试、4 项仪器测试通过；360dp／1.3 倍字号复测通过，lint 为 0 errors、31 warnings。独立真实 DSH 验证空录入清理、连续核对与结束、多来源查看、390px 详情及深色主题；日常页面验证已收录题目。换包前后学习文件摘要一致；教材学科修正经过 Host，保留已有确认状态。双语设计记录见[错题本决策](.agents/notes/implemented/feature/2026-12-08-student-mistake-notebook-experience.zh.md)；私有数据清点、备份和合成验收材料保存在本机 Git 忽略的 `output/student-mistake-implementation-20261208/`。
+
 <a id="study-knowledge-load"></a>
 
 2026-12-08：Study 0.5.27 修复知识库加载时的重复全库扫描。错题书架按需加载、先显示题目，关联候选复用课本目录，离开标签后暂停刷新；数据库提交使缓存失效，正文摘要校验与中断恢复检查保留。固定 Git 包已发布至 [Release](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.27)，市场及 macOS 日常 Student 已更新，独立远程安装和日常浏览器验收通过。类型检查、构建、全量测试、新增回归、文档和代码规范检查通过；文档引用扫描误读本地诊断图片后，排除该本地副本并复跑通过。换包前后学习文件、数据库逻辑记录和配置摘要一致。Windows 和 Phone 未验证。备份与验收材料保存在本机 Git 忽略的 `output/knowledge-load-20261208/`。
@@ -18,7 +24,7 @@
 
 <a id="study-photo-organization"></a>
 
-2026-12-06：Study 0.5.20 自动整理页序、筛选重复与错拍照片，默认只显示保留页；原图可恢复，手机重传保持排除结果。已发布并更新市场和 macOS 日常 Student。类型检查、构建、253 项测试覆盖、16 项文档与 3 项规范检查通过；全量中的原有 Chrome 登录测试超时，独立重跑 3/3 通过。隔离原生 DSH 与浏览器验收通过；换包前后 3,997 个学习文件、数据库、配置及凭据一致。备份：`~/.dsh/backups/student-release-0.5.20-20261206/`；证据：`plugins/dsh-study/.artifacts/release-0.5.20/`。
+2026-12-06：Study 0.5.20 发布自动选页整理，验收与数据保留见[记录](archive/docs/HANDOFF-changelog-2026-12-06.md#study-photo-organization)。
 
 <a id="study-jev-settings"></a>
 

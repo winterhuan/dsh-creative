@@ -1,0 +1,31 @@
+# Bilingual-pair consistency record for 2026-12-08-student-mistake-notebook-experience.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-12-08-student-mistake-notebook-experience.md
+/agent-note-student-mistake-notebook-experience-and-existing-record-completion:
+  en: a4531ecfe73f2af2
+  zh: d611f1aa9cd143b6
+/agent-note-student-mistake-notebook-experience-and-existing-record-completion/problem:
+  en: a0514eb5ad780003
+  zh: 124c2d69a5b52790
+/agent-note-student-mistake-notebook-experience-and-existing-record-completion/decision:
+  en: 5487756db84fc874
+  zh: 0edc6fb887cf87e4
+/agent-note-student-mistake-notebook-experience-and-existing-record-completion/decision/browse-and-review:
+  en: 48e6048672f741fb
+  zh: 8115c079e9efeaea
+/agent-note-student-mistake-notebook-experience-and-existing-record-completion/decision/intake-completion-and-empty-cleanup:
+  en: d6f7f8affafc4582
+  zh: 9bfe6f19d6237210
+/agent-note-student-mistake-notebook-experience-and-existing-record-completion/decision/loading-and-storage:
+  en: 8944d8bebd3c1c39
+  zh: e3b3f75df3931aff
+/agent-note-student-mistake-notebook-experience-and-existing-record-completion/alternatives-considered:
+  en: ac9905df0418a0a9
+  zh: 7d4bcb3b97dfe77c
+/agent-note-student-mistake-notebook-experience-and-existing-record-completion/consequences:
+  en: 0eeedaf47a68b9f8
+  zh: bc64e95d7cb4a8f1
+/agent-note-student-mistake-notebook-experience-and-existing-record-completion/verification:
+  en: 5055b99a56a323e4
+  zh: c80d4883b4512f34
