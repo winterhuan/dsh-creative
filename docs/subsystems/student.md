@@ -30,7 +30,7 @@ Select a textbook chapter or unit in the library, generate an interactive course
 | SQLite | Save textbook metadata, courses and results; reject version conflicts. |
 | OpenMAIC | Generate and play classrooms; provide original submissions and official grading. |
 
-DSH owns workspaces, native sessions, models and authorization. Student uses existing presets, slots, tools and Remote services. The model invokes `openmaic_generate`; the UI opens classrooms and reads results through the authorized Host. No daily-plan or separate problem-study flow is created.
+DSH owns workspaces, native sessions, models and authorization. Student uses existing presets, slots, tools and Remote services. The model invokes `openmaic_generate`; the UI opens classrooms and reads results through the authorized Host. Short activities use the current conversation; no daily plan or separate tutoring Agent is created.
 
 Textbook uploads persist parsing requests together with originals. The computer continues independently with up to three concurrent pages per workspace; retries of the same request do not repeat parsing. Page parsing runs independently of whole-book processing; whole-book jobs remain serial within a workspace to preserve the shared review budget. Textbook parsing, knowledge generation and mistake recognition use restricted native DSH Agents in a separate background project and retain their sessions. Import and mistake views open records in the existing conversation and trace pages without adding a sidebar; textbooks and mistakes stay in their source workspace. Earlier import sessions are archived; opening one restores it, and it can be archived again. Restored task Agents cannot execute models or tools; DSH retains their inputs and outputs independently of mistake cleanup.
 
@@ -46,6 +46,8 @@ The Host saves the request, selected text, page images and demonstration audio i
 Classroom results bind the original account, learner, term and course. Reads save questions, raw answers and official feedback by response identity. Ungraded answers and no submissions have separate displays. Repeated reads preserve original answers; temporary service failures can show saved results.
 
 The course flow provides no independent grading, mastery, daily planning, manual synchronization or completion steps. The course list reopens the original classroom. Mistake recognition reads all photos in one intake as a single paper, joins cross-page context and retains multiple source regions. It produces candidates for human confirmation; textbook links do not generate courses or mastery results.
+
+Short activities retain source versions, checkpoints and independent attempts in protected Host records. Their answer messages and tutoring feedback stay in the current native conversation; the model cannot submit learner answers or parent confirmation. Reviewed audio segments and optional practice use retained evidence. Official classroom grades remain separate. See [direct learning](../../.agents/notes/implemented/feature/2026-12-08-student-learning-phase-one-spec.md) and [answer cards and audio](../../.agents/notes/implemented/feature/2026-12-08-student-learning-phase-two-spec.md) for the decisions.
 
 <a id="storage"></a>
 ## Storage and cutover

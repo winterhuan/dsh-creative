@@ -12,6 +12,8 @@ Textbook selection, course generation and official learning results need one con
 
 Package composition follows [Study fork ownership](2026-12-04-study-openmaic-fork.md); the behavioral rules below remain in force.
 
+Short conversation activities and their independent attempt evidence are defined by [direct learning](../feature/2026-12-08-student-learning-phase-one-spec.md); they do not replace official classroom results.
+
 <a id="interactive-course"></a>
 ### Interactive-course delivery and acceptance
 

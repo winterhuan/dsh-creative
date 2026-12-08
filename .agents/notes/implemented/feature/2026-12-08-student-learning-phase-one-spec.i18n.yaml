@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-12-08-student-learning-phase-one-spec.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-12-08-student-learning-phase-one-spec.md
+/agent-note-direct-learning-and-resumable-activities:
+  en: 0c6f661f252773a1
+  zh: 4d67cc4fc03c7537
+/agent-note-direct-learning-and-resumable-activities/problem:
+  en: c9ab622420a3be72
+  zh: a2179dcd201214d2
+/agent-note-direct-learning-and-resumable-activities/decision:
+  en: 6aee0606844837ea
+  zh: db10233a192654b3
+/agent-note-direct-learning-and-resumable-activities/alternatives-considered:
+  en: 545f326c35c1d194
+  zh: 326c0ffcbf1e61bc
+/agent-note-direct-learning-and-resumable-activities/consequences:
+  en: a3da149d89937aae
+  zh: 5a823f8e8726f855

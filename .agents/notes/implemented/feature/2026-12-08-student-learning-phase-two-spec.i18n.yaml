@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-12-08-student-learning-phase-two-spec.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-12-08-student-learning-phase-two-spec.md
+/agent-note-bounded-answer-cards-reviewed-audio-and-evidence-based-practice:
+  en: 589753d19ce857aa
+  zh: 51703e7461d0125e
+/agent-note-bounded-answer-cards-reviewed-audio-and-evidence-based-practice/problem:
+  en: 6e9259b55ae691a5
+  zh: 5062f5644d44664f
+/agent-note-bounded-answer-cards-reviewed-audio-and-evidence-based-practice/decision:
+  en: 8367818263fb5f88
+  zh: 6dbd36c868a323d9
+/agent-note-bounded-answer-cards-reviewed-audio-and-evidence-based-practice/alternatives-considered:
+  en: 1e026f30a90fb7a1
+  zh: 878c1abcf0b001af
+/agent-note-bounded-answer-cards-reviewed-audio-and-evidence-based-practice/consequences:
+  en: a5f7459a858e744d
+  zh: 56935872b2ba427f
