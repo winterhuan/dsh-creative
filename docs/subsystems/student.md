@@ -41,7 +41,7 @@ Uploads with all expected pages proceed through automatic source review, bounded
 <a id="evidence"></a>
 ## Materials and learning evidence
 
-The Host saves the request, selected text and page images before model execution. Material uploads are separate from teaching instructions; user requirements are retained when the agent adds instructions. OpenMAIC owns classroom design and display. No additional Student draft or course-review step is required.
+The Host saves the request, selected text, page images and demonstration audio identities before model execution. Textbook and original audio uploads are separate from teaching instructions; user requirements are retained when the agent adds instructions. OpenMAIC owns classroom design and display. No additional Student draft or course-review step is required.
 
 Classroom results bind the original account, learner, term and course. Reads save questions, raw answers and official feedback by response identity. Ungraded answers and no submissions have separate displays. Repeated reads preserve original answers; temporary service failures can show saved results.
 

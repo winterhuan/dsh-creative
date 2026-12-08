@@ -4,6 +4,10 @@
 
 2026 年 9–10 月记录见[历史日志](archive/docs/HANDOFF-changelog-2026-09-10.md)，11 月 6—7 日记录见[月初日志](archive/docs/HANDOFF-changelog-2026-11-06-07.md)。
 
+<a id="study-lesson-audio"></a>
+
+2026-12-08：Study [0.5.29](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.29)发布课文示范音频，支持原音播放、变速、循环、搜索和随课上传；市场及macOS日常Student已更新固定远程包。类型检查、构建、290项测试、文档和规范检查通过；真实DSH验证上传、播放、跨单元隔离及窄屏深色布局。英语教材七份原音已关联对应单元，重启可用；原文件摘要一致，既有数据库记录和4,214个学习文件保留。功能边界见[包说明](plugins/dsh-study/README.zh.md#使用示范音频)。备份与验收：本机忽略目录`output/english-audio-20261208/`。
+
 <a id="study-mistake-notebooks"></a>
 
 2026-12-08：Study [0.5.28](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.28) 与 Phone [0.1.14](https://github.com/winterhuan/dsh-student-phone/releases/tag/v0.1.14) 发布学科错题书架、按需原题预览、多区域原图查看和两步核对；连续核对后进入录入收尾，未核对候选阻止提前结束；Phone 首张照片保存后才创建录入，两端提供空录入清理。市场和 macOS 日常 Student 已更新至固定远程包，安装产物与发布提交一致，配置和其他直接依赖保留。Phone APK 从已提交 main 构建，沿用前版签名，附 SHA-256；未连接实体手机。
