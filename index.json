@@ -85,8 +85,8 @@
         "zh": "Study 教材互动课程"
       },
       "description": {
-        "en": "Generate interactive courses from textbook pages and retain official learning results. OpenMAIC source fork; replaces Student. Remove the old Student package before installing.",
-        "zh": "从教材页生成互动课程并保存官方学习结果。基于 OpenMAIC 源码 fork，接替 Student；安装前先移除旧 Student 包。"
+        "en": "Learn passages, listen to reviewed audio and retry mistakes in the current conversation; generate OpenMAIC classrooms and retain official results.",
+        "zh": "在当前会话学课文、听读已核对音频和重做错题；生成 OpenMAIC 课堂并保留官方结果。"
       },
       "author": "winterhuan",
       "homepage": "https://github.com/winterhuan/dsh-study#readme",
@@ -94,6 +94,18 @@
         "url": "https://github.com/winterhuan/dsh-study"
       },
       "versions": [
+        {
+          "version": "0.5.30",
+          "publishTimestamp": 1796768730,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/winterhuan/dsh-study",
+            "commit": "46fe81cf4dcb564e8ef737edb711836a862fde2c"
+          },
+          "engines": {
+            "dsh": "0.2.2-rc.5"
+          }
+        },
         {
           "version": "0.5.29",
           "publishTimestamp": 1796724975,
