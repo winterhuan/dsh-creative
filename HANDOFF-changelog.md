@@ -4,6 +4,10 @@
 
 2026 年 9–10 月记录见[历史日志](archive/docs/HANDOFF-changelog-2026-09-10.md)，11 月 6—7 日记录见[月初日志](archive/docs/HANDOFF-changelog-2026-11-06-07.md)。
 
+<a id="study-linked-pronunciation"></a>
+
+2026-12-09：Study [0.5.31](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.31)已发布，市场与macOS日常Student已更新固定远程包并重启。关联课页的原页注音默认折叠，手动展开后关闭外层再打开，注音重新收起；远程隔离包与日常语文第72页均通过真实DSH验收。22项针对性测试、类型检查、完整构建及规范检查通过，Release下载包SHA-256一致。4,221个学习文件、64张原有数据库表、3份配置及其他直接依赖保留。备份与证据：`output/student-annotations-release-20261209/`。
+
 <a id="study-conversation-learning"></a>
 
 2026-12-09：Study [0.5.30](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.30)发布当前会话内学习、独立重答和人工核对后的逐句听读，已合入主线、更新市场及macOS日常Student。远程包、作答反馈、刷新续学、历史定位和合成逐句音频验收通过；日常已有课堂与七份原音可用。类型检查、构建、301项全套测试及1项新增重试回归、16项文档与3项规范检查通过。4,221个学习文件、52张原有表、3份配置及其他依赖保留。真实录音与教学质量须人工核对，Windows和Phone未验收。边界见[包说明](plugins/dsh-study/README.zh.md#在当前会话中学习)，备份与证据：`output/student-learning-release-20261209/`。
@@ -259,12 +263,7 @@ Release 包 SHA-256：`f77a724f4d838066b19861a7b792052056d488d83ff6bae7565e131e0
 
 <a id="writer-0.2.8"></a>
 
-2026-11-19：Writer [v0.2.8](https://github.com/winterhuan/dsh-writer/releases/tag/v0.2.8) 已合并 `main`、发布并更新公开市场。七个共享角色源文生成 Claude、Codex、OpenCode、ZCode 和 DSH 定义，Antigravity 继续使用部署生成器；78 组共享资料和脚本通过明确映射维护，共检查 143 个生成产物。技能仍按任务条件渐进读取资料，安装包不运行开发生成器。DSH 包内角色使用原生生成提示词，项目定制模板继续优先，选定来源失败时直接报告。
-
-- 实现阶段类型检查、构建、33 个文件中的 263 项测试、16 项文档检查和 3 项规范检查通过；最终发布版本另完成 34 项生成、角色、原生委派与挂载测试，以及类型检查、构建和文档规范检查。
-- 发布包的 474 个技能文件及可执行权限与工作区一致，开发源文和生成器不进入安装包。隔离 profile 从远程固定标签安装后，546 个受 Git 管理的运行与技能文件与发布提交一致，七个 DSH 角色均能加载；Web 启动无组件激活警告，认证后返回 200。第三方宿主权限执行、真实模型的按需读取和付费调用未在本轮验收。
-- 公开市场索引已回读确认 `0.2.8` 和固定安装来源。本轮只发布并作隔离安装验证，日常 `writer` profile 继续使用 `0.2.7`，未重启日常服务。
-- Release 包 SHA-256 为 `0ce56ef089e59cc8f7558ed7abe2e6a1a0b36c4a242bd4d24a362d8edb0a144c`。发布包、检查日志与隔离验证材料位于 `.artifacts/writer-release-0.2.8-20261119-121045/`。
+2026-11-19：Writer 0.2.8 发布共享角色与技能生成适配；远程包、市场、验收范围和备份见[记录](archive/docs/HANDOFF-changelog-writer-2026-11-19.md#writer-0.2.8)。
 
 <a id="writer-oh-story-profile"></a>
 
