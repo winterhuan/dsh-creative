@@ -4,6 +4,12 @@
 
 2026 年 9–10 月记录见[历史日志](archive/docs/HANDOFF-changelog-2026-09-10.md)，11 月 6—7 日记录见[月初日志](archive/docs/HANDOFF-changelog-2026-11-06-07.md)。
 
+<a id="study-learning-continuity"></a>
+
+2026-12-09：Study [0.5.34](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.34) 已发布、更新市场并从固定远程提交安装到 macOS 日常 Student。支持最近学习的原题、实际回答与反馈回看，听读位置与文字草稿恢复，语音接口生成待核对分句，以及人工确认教材关联建议后按章节或知识点选题练习。
+
+类型检查、构建、308 项测试、16 项文档检查和 3 项规范检查通过；最终选题布局调整另通过 7 项针对性测试。真实隔离 DSH 已验证三项流程、浅色与深色窄屏；固定 Git 远程安装的 238 个运行文件与发布提交一致，插件详情显示两个组件运行中，Release 回下载 SHA-256 校验通过。日常 Student 已重启，浏览器硬刷新后确认原有会话、课程、课本书架和最近学习列表加载；4,222 个学习文件、64 张原有表、3 份配置及其他直接依赖保留。语音草稿须配置兼容接口；外部语音识别与时间对齐质量尚未实测。备份与证据：`output/study-release-0.5.34/`。
+
 <a id="study-tutoring-answers"></a>
 
 2026-12-09：Study [0.5.33](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.33) 已发布、更新市场并从固定远程提交安装到 macOS 日常 Student。教具答案经确认后进入同一会话；听读支持逐句听辨、跟读录音或上传、回放和提交后切换下一句；错题根据实际回答提供提示、有效关联课页补讲和同类题练习。
