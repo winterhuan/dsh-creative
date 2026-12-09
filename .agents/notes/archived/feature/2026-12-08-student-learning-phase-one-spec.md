@@ -1,6 +1,7 @@
 # Agent Note: Direct learning and resumable activities
 
 Status: implemented
+Archived: 2026-12-09
 
 English | [中文](2026-12-08-student-learning-phase-one-spec.zh.md)
 

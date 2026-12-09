@@ -1,6 +1,7 @@
 # Agent Note: 受控题卡、已核对音频与有依据再练
 
 Status: implemented
+Archived: 2026-12-09
 
 [English](2026-12-08-student-learning-phase-two-spec.md) | 中文
 

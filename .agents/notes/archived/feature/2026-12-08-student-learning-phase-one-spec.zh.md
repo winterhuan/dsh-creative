@@ -1,6 +1,7 @@
 # Agent Note: 直接学习与暂停续学
 
 Status: implemented
+Archived: 2026-12-09
 
 [English](2026-12-08-student-learning-phase-one-spec.md) | 中文
 

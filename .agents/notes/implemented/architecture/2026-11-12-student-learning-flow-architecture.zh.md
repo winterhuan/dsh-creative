@@ -12,7 +12,7 @@ Status: implemented
 
 包组合方式见 [Study fork 职责](2026-12-04-study-openmaic-fork.zh.md)，以下业务规则继续有效。
 
-短会话活动与独立尝试依据由[直接学习](../feature/2026-12-08-student-learning-phase-one-spec.zh.md)定义，不替代官方课堂结果。
+知识库选材进入当前会话的规则见 [OpenMAIC 辅导决策](../feature/2026-12-09-student-openmaic-conversation.zh.md)。
 
 <a id="interactive-course"></a>
 ### 互动课程的交付与验收

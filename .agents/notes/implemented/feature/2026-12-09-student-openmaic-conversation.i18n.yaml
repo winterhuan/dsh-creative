@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-12-09-student-openmaic-conversation.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-12-09-student-openmaic-conversation.md
+/agent-note-openmaic-tutoring-from-student-materials:
+  en: 566431c437bb6228
+  zh: 0053be826f5865a6
+/agent-note-openmaic-tutoring-from-student-materials/problem:
+  en: d571c77036823294
+  zh: a504653555e55c2d
+/agent-note-openmaic-tutoring-from-student-materials/decision:
+  en: 817da004b4a521a7
+  zh: f5fd4ae4b699d2d6
+/agent-note-openmaic-tutoring-from-student-materials/alternatives-considered:
+  en: dcb3131dd70553b1
+  zh: a2cac2c81a0a2643
+/agent-note-openmaic-tutoring-from-student-materials/consequences:
+  en: 5a8d6f0e93695468
+  zh: 3265320cf4105e3c

@@ -1,6 +1,7 @@
 # Agent Note: Bounded answer cards, reviewed audio and evidence-based practice
 
 Status: implemented
+Archived: 2026-12-09
 
 English | [中文](2026-12-08-student-learning-phase-two-spec.zh.md)
 
