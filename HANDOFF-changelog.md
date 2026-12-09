@@ -8,7 +8,7 @@
 
 ## Study 本地语音分句
 
-2026-12-09：Study [0.5.35](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.35) 已发布、更新市场并远程安装到日常 Student。默认复用本地 SenseVoice，按原音停顿生成待核对分句；配置与限制见[音频说明](plugins/dsh-study/README.zh.md)。隔离 DSH 完成真实转写、三种格式解码与核对保存，类型、构建、测试及规范检查通过。日常服务已重启，运行文件匹配发布提交，原学习文件、数据库与配置保持不变。日常页面复验等待处理浏览器麦克风权限弹窗。备份与证据：`output/study-release-0.5.35/`、`output/study-local-speech/`。
+2026-12-09：Study [0.5.35](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.35) 已发布、更新市场并远程安装到日常 Student。默认复用本地 SenseVoice，按原音停顿生成待核对分句；配置与限制见[音频说明](plugins/dsh-study/README.zh.md)。隔离 DSH 完成真实转写、三种格式解码与核对保存，类型、构建、测试及规范检查通过。日常服务已重启，运行文件匹配发布提交，原学习文件、数据库与配置保持不变。日常页面硬刷新后确认版本、两个组件运行、本地模型就绪，原课本、课程、会话与最近学习列表加载正常。备份与证据：`output/study-release-0.5.35/`、`output/study-local-speech/`。
 
 <a id="study-learning-continuity"></a>
 
