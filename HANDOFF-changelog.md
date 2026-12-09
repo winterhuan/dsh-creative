@@ -4,6 +4,12 @@
 
 2026 年 9–10 月记录见[历史日志](archive/docs/HANDOFF-changelog-2026-09-10.md)，11 月 6—7 日记录见[月初日志](archive/docs/HANDOFF-changelog-2026-11-06-07.md)。
 
+<a id="study-tutoring-answers"></a>
+
+2026-12-09：Study [0.5.33](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.33) 已发布、更新市场并从固定远程提交安装到 macOS 日常 Student。教具答案经确认后进入同一会话；听读支持逐句听辨、跟读录音或上传、回放和提交后切换下一句；错题根据实际回答提供提示、有效关联课页补讲和同类题练习。
+
+类型检查、构建、295 项测试、16 项文档检查与 3 项规范检查通过。真实隔离 DSH 验证教具作答、音频上传、错题提示、同类题及刷新回看；远程安装的 222 个运行文件与发布提交一致，Release 回下载 SHA-256 通过。日常服务重启后，浏览器确认现有会话、课程和辅导入口加载；4,222 个学习文件、64 张原有表、3 份配置及其他直接依赖保留。实体麦克风授权与采集、真实语音理解质量未验收。备份与证据：`output/study-release-0.5.33/`。
+
 <a id="study-openmaic-tutoring"></a>
 
 2026-12-09，Study [0.5.32](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.32) 发布，市场和 macOS 日常 Student 已更新固定远程包。学课文、听读英语和练错题从当前会话发起 OpenMAIC 对话辅导。移除 `study_activity`、专用题卡、续学和再练入口。听读消息可播放示范录音，逐句文本在知识库核对。
