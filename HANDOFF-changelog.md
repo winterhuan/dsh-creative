@@ -4,6 +4,12 @@
 
 2026 年 9–10 月记录见[历史日志](archive/docs/HANDOFF-changelog-2026-09-10.md)，11 月 6—7 日记录见[月初日志](archive/docs/HANDOFF-changelog-2026-11-06-07.md)。
 
+<a id="study-local-speech"></a>
+
+## Study 本地语音分句
+
+2026-12-09：Study [0.5.35](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.35) 已发布、更新市场并远程安装到日常 Student。默认复用本地 SenseVoice，按原音停顿生成待核对分句；配置与限制见[音频说明](plugins/dsh-study/README.zh.md)。隔离 DSH 完成真实转写、三种格式解码与核对保存，类型、构建、测试及规范检查通过。日常服务已重启，运行文件匹配发布提交，原学习文件、数据库与配置保持不变。日常页面复验等待处理浏览器麦克风权限弹窗。备份与证据：`output/study-release-0.5.35/`、`output/study-local-speech/`。
+
 <a id="study-learning-continuity"></a>
 
 2026-12-09：Study [0.5.34](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.34) 已发布、更新市场并从固定远程提交安装到 macOS 日常 Student。支持最近学习的原题、实际回答与反馈回看，听读位置与文字草稿恢复，语音接口生成待核对分句，以及人工确认教材关联建议后按章节或知识点选题练习。
