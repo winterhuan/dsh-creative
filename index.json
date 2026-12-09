@@ -85,8 +85,8 @@
         "zh": "Study 教材互动课程"
       },
       "description": {
-        "en": "Learn passages, listen to reviewed audio and retry mistakes in the current conversation; generate OpenMAIC classrooms and retain official results. Replaces Student; remove the old Student package before installing.",
-        "zh": "在当前会话学课文、听读已核对音频和重做错题；生成 OpenMAIC 课堂并保留官方结果。 接替 Student；安装前先移除旧 Student 包。"
+        "en": "Use OpenMAIC tutoring for textbook passages, listening and mistakes in the current conversation. Generate full classrooms and retain official results. Remove the old Student package before installing Study.",
+        "zh": "在当前对话用 OpenMAIC 学课文、听读英语和练错题，也可生成完整课堂并保存官方结果。安装 Study 前请先移除旧 Student 包。"
       },
       "author": "winterhuan",
       "homepage": "https://github.com/winterhuan/dsh-study#readme",
@@ -94,6 +94,18 @@
         "url": "https://github.com/winterhuan/dsh-study"
       },
       "versions": [
+        {
+          "version": "0.5.32",
+          "publishTimestamp": 1796796844,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/winterhuan/dsh-study",
+            "commit": "6da4e972c464183311dba3efba7200ee5b953804"
+          },
+          "engines": {
+            "dsh": "0.2.2-rc.5"
+          }
+        },
         {
           "version": "0.5.31",
           "publishTimestamp": 1796771463,
