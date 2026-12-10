@@ -4,6 +4,12 @@
 
 2026 年 9–10 月记录见[历史日志](archive/docs/HANDOFF-changelog-2026-09-10.md)，11 月 6—7 日记录见[月初日志](archive/docs/HANDOFF-changelog-2026-11-06-07.md)。
 
+<a id="study-learning-rewards"></a>
+
+## Study 成长探险册
+
+2026-12-10：Study [0.5.37](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.37) 已发布、更新市场并远程安装到 macOS 日常 Student。成长印记、三种主题收藏与可选家庭约定见[规格](plugins/dsh-study/docs/learning-rewards-spec.zh.md)。类型检查、构建、347 项全套测试及最终 28 项相关回归、文档与规范检查通过。隔离 DSH 验证作答回顾与领取、解锁、家庭约定、来源回看和重启恢复；远程与日常安装的 273 个运行文件匹配发布提交，Release 下载校验通过。日常浏览器确认成长探险册、个人档案、两门已有课程及两种选学入口；4,224 个学习文件、66 张原有表、3 份配置及其他依赖保留。未验证真实付费制课与教学效果。备份与证据：`output/study-release-0.5.37/`，功能验收见 `output/study-rewards/`。
+
 <a id="study-learning-profile"></a>
 
 ## Study 学习工作台与个人档案
