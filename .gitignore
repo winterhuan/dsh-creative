@@ -3,6 +3,8 @@ node_modules/
 lib/
 *.tsbuildinfo
 .artifacts/
+# Local acceptance bundles and evidence, not maintained source.
+/output/
 coverage/
 packages/**/__pycache__/
 .venv/

@@ -27,6 +27,11 @@ export interface RepositoryReference {
   kind: 'commit-hash' | 'organization-url'
 }
 
+interface ReferenceCandidate {
+  reference: RepositoryReference
+  hashes: string[]
+}
+
 function isMaintained(file: string): boolean {
   return !excludedPrefixes.some(prefix => file.startsWith(prefix))
 }
@@ -43,34 +48,43 @@ export function findRepositoryReferences(
   source: string,
   commits: ReadonlySet<string>,
 ): RepositoryReference[] {
+  return matchingReferences(referenceCandidates(file, source), commits)
+}
+
+function referenceCandidates(file: string, source: string): ReferenceCandidate[] {
   if (!isMaintained(file)) return []
-  const references: RepositoryReference[] = []
+  const references: ReferenceCandidate[] = []
   for (const [index, line] of source.split('\n').entries()) {
     if (organizationUrl.test(canonicalReferenceText(line).replace(kitRepositoryUrl, ''))) {
-      references.push({ file, line: index + 1, kind: 'organization-url' })
+      references.push({ reference: { file, line: index + 1, kind: 'organization-url' }, hashes: [] })
     }
-    if ([...line.matchAll(commitCandidate)].some(match => commits.has(match[0].toLowerCase()))) {
-      references.push({ file, line: index + 1, kind: 'commit-hash' })
-    }
+    const hashes = [...new Set(Array.from(line.matchAll(commitCandidate), match => match[0].toLowerCase()))]
+    if (hashes.length) references.push({ reference: { file, line: index + 1, kind: 'commit-hash' }, hashes })
   }
   return references
 }
 
-function readMaintainedFiles(repoRoot: string): Map<string, string> {
+function matchingReferences(candidates: ReferenceCandidate[], commits: ReadonlySet<string>): RepositoryReference[] {
+  return candidates.filter(({ reference, hashes }) => reference.kind === 'organization-url' || hashes.some(hash => commits.has(hash)))
+    .map(({ reference }) => reference)
+}
+
+function readReferenceCandidates(repoRoot: string): ReferenceCandidate[] {
   const files = authoredGitFiles(repoRoot, true).filter(file => file !== '' && isMaintained(file))
-  const sources = new Map<string, string>()
+  const candidates: ReferenceCandidate[] = []
   for (const file of files) {
     const path = resolve(repoRoot, file)
     const stat = lstatSync(path, { throwIfNoEntry: false })
-    if (stat?.isSymbolicLink() === true) sources.set(file, readlinkSync(path))
-    else if (stat?.isFile() === true) sources.set(file, readFileSync(path, 'utf8'))
+    if (stat?.isSymbolicLink() !== true && stat?.isFile() !== true) continue
+    const source = stat.isSymbolicLink() ? readlinkSync(path) : readFileSync(path, 'utf8')
+    // Retain only reference locations and hashes, not the complete source corpus.
+    for (const candidate of referenceCandidates(file, source)) candidates.push(candidate)
   }
-  return sources
+  return candidates
 }
 
-function repositoryCommits(repoRoot: string, sources: Iterable<string>): Set<string> {
-  const candidates = [...new Set([...sources].flatMap(source =>
-    [...source.matchAll(commitCandidate)].map(match => match[0].toLowerCase())))]
+function repositoryCommits(repoRoot: string, references: ReferenceCandidate[]): Set<string> {
+  const candidates = [...new Set(references.flatMap(reference => reference.hashes))]
   if (candidates.length === 0) return new Set()
   const results = execFileSync('git', ['cat-file', '--batch-check=%(objectname) %(objecttype)'], {
     cwd: repoRoot,
@@ -89,14 +103,13 @@ function repositoryCommits(repoRoot: string, sources: Iterable<string>): Set<str
 }
 
 /**
- * Scan tracked and nonignored new files using only the local Git object database.
+ * Scan tracked and nonignored new files one at a time using only the local Git object database.
  * @param repoRoot - Working tree whose files and Git objects are inspected.
  * @returns Prohibited references outside vendor and frozen Agent Notes; absent shallow-history objects cannot match.
  */
 export function scanRepositoryReferences(repoRoot: string): RepositoryReference[] {
-  const sources = readMaintainedFiles(repoRoot)
-  const commits = repositoryCommits(repoRoot, sources.values())
-  return [...sources].flatMap(([file, source]) => findRepositoryReferences(file, source, commits))
+  const candidates = readReferenceCandidates(repoRoot)
+  return matchingReferences(candidates, repositoryCommits(repoRoot, candidates))
 }
 
 const invokedPath = process.argv[1]

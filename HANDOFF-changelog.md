@@ -4,6 +4,12 @@
 
 2026 年 9–10 月记录见[历史日志](archive/docs/HANDOFF-changelog-2026-09-10.md)，11 月 6—7 日记录见[月初日志](archive/docs/HANDOFF-changelog-2026-11-06-07.md)。
 
+<a id="study-learning-feedback"></a>
+
+## Study 学习反馈与周回顾
+
+2026-12-10：Study [0.5.38](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.38) 已合并主线、发布、更新市场并从固定远程提交安装到 macOS 日常 Student。历史指导练习、本地跟读自查和近七天回顾见[规格](plugins/dsh-study/docs/learning-feedback-spec.zh.md)。类型检查、构建、360 项插件测试、16 项文档检查和 3 项规范检查通过；父仓库脚本类型检查与 25 项测试通过。父仓库引用扫描逐文件保留候选，并忽略本地 output 产物；Markdown 工具统一类型依赖。隔离 DSH 验证历史输入、英文录音本地识别、自查提交、回顾来源链接及浅深窄栏。Release 下载校验通过；隔离远程与日常安装的 281 个运行文件匹配发布提交。日常服务重启后，Ego 确认近七天回顾及两门原有课堂；升级前后 4,224 个学习文件、68 张原有数据表、3 份配置及其他依赖保持一致。真实儿童语音准确度和教学效果未验证。备份与证据：`output/study-release-0.5.38/`，功能验收见 `output/study-feedback/`。
+
 <a id="study-learning-rewards"></a>
 
 ## Study 成长探险册
