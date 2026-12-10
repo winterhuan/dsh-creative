@@ -85,8 +85,8 @@
         "zh": "Study 教材互动课程"
       },
       "description": {
-        "en": "Choose interactive tutoring or generate full classrooms from the learning workbench. Build a personal profile from actual learning evidence and revisit weak points. Existing classrooms and official results stay available. Remove the old Student package before installing Study.",
-        "zh": "在学习工作台选择互动学习或生成互动课程，根据实际学习记录积累个人档案并巩固薄弱点，保留已有课程与官方结果。安装 Study 前请先移除旧 Student 包。"
+        "en": "Choose interactive tutoring or generate classrooms from the learning workbench. Build a personal learning profile, revisit weak points, and collect adventure rewards from actual answers. Existing classrooms and official results stay available. Remove the old Student package before installing Study.",
+        "zh": "在学习工作台选择互动学习或生成互动课程，积累个人学习档案、巩固薄弱点，并通过真实作答收集成长探险奖励，保留已有课程与官方结果。安装 Study 前请先移除旧 Student 包。"
       },
       "author": "winterhuan",
       "homepage": "https://github.com/winterhuan/dsh-study#readme",
@@ -94,6 +94,18 @@
         "url": "https://github.com/winterhuan/dsh-study"
       },
       "versions": [
+        {
+          "version": "0.5.37",
+          "publishTimestamp": 1796869884,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/winterhuan/dsh-study",
+            "commit": "c1bdcf41ffd022f51dc742e1524641f55a02f441"
+          },
+          "engines": {
+            "dsh": "0.2.2-rc.5"
+          }
+        },
         {
           "version": "0.5.36",
           "publishTimestamp": 1796862425,
