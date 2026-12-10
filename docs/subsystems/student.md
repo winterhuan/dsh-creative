@@ -8,7 +8,7 @@ English | [中文](student.zh.md)
 
 ## Summary
 
-Select a textbook chapter or unit in the library, generate an interactive course, and continue its original classroom from the learning sidebar. The Host saves official questions, answers, feedback and grades without independent grading or mastery calculations. This page defines component ownership; see the [package reference](../../plugins/dsh-study/README.md) for usage and configuration.
+Select a textbook chapter or unit in the library, generate an interactive course, and continue its original classroom from the learning workbench. A personal profile collects actual-answer evidence and offers focused practice. The Host saves official questions, answers, feedback and grades without independent grading or mastery calculations. This page defines component ownership; see the [package reference](../../plugins/dsh-study/README.md) for usage and configuration.
 
 ## Table of Contents
 
@@ -27,7 +27,8 @@ Select a textbook chapter or unit in the library, generate an interactive course
 | Phone | Retain source photos, current edits and pending synchronization; request Host collection after human confirmation. |
 | Student skill | Check admitted material and invoke course generation or retry the same record. |
 | Host | Retain generation identity, upload text and page images, and save official results. |
-| SQLite | Save textbook metadata, courses and results; reject version conflicts. |
+| SQLite | Save textbook metadata, courses, results and explicit profile edits; reject version conflicts. |
+| Learning profile | Aggregate authorized native answers and cached classroom results, keep tutor judgments separate from official grades and recommend practice from known evidence. |
 | OpenMAIC | Generate and play classrooms; provide original submissions and official grading. |
 
 DSH owns workspaces, native sessions, models and authorization. Student uses existing presets, slots, tools and Remote services. The model invokes `openmaic_generate`; the UI opens classrooms and reads results through the authorized Host. Conversational tutoring uses the current native session.
@@ -48,6 +49,8 @@ Classroom results bind the original account, learner, term and course. Reads sav
 The course flow provides no independent grading, mastery, daily planning, manual synchronization or completion steps. The course list reopens the original classroom. Mistake recognition reads all photos in one intake as a single paper, joins cross-page context and retains multiple source regions. It produces candidates for human confirmation; textbook links do not generate courses or mastery results.
 
 The lesson, listening and mistake buttons submit selected material to the current native conversation. The bundled OpenMAIC teaching skill guides the tutor and displays aids. The learner shares answers in the conversation. The Host keeps reviewed audio timing with the recording. See [conversational tutoring](../../.agents/notes/implemented/feature/2026-12-09-student-openmaic-conversation.md).
+
+The [learning profile specification](../../plugins/dsh-study/docs/learning-profile-spec.md) defines evidence states and practice eligibility. Its Remote service checks each source session and derives states without model calls. Tutor assessments can refer only to actual submissions; parent observations never become answer evidence. Missing help or source information stays unknown. Profile fields and assessments use protected Host storage, while original answers remain in native sessions.
 
 <a id="storage"></a>
 ## Storage and cutover
