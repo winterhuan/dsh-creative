@@ -4,6 +4,12 @@
 
 2026 年 9–10 月记录见[历史日志](archive/docs/HANDOFF-changelog-2026-09-10.md)，11 月 6—7 日记录见[月初日志](archive/docs/HANDOFF-changelog-2026-11-06-07.md)。
 
+<a id="study-browser-links"></a>
+
+## Study 普通浏览器课堂入口
+
+2026-12-10：已发布并远程安装 [Study 0.5.39](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.39)。课堂改为当前浏览器普通标签页，用户负责登录和账号一致性；类型检查、构建、测试、浏览器验收与数据保留校验通过。备份及证据：`output/study-release-0.5.39/`。
+
 <a id="study-learning-feedback"></a>
 
 ## Study 学习反馈与周回顾

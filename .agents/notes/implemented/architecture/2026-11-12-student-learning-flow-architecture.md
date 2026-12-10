@@ -54,4 +54,4 @@ Results merge by original response identity. Delayed grades update the same answ
 
 ## Consequences
 
-Teaching quality and score correctness depend on OpenMAIC and its models. Generation requests can consume provider credits. An unknown submission may require provider-side investigation. Cutover deletes old learning history and backups; it does not offer in-place downgrade. Browser playback requires Chrome.
+Teaching quality and score correctness depend on OpenMAIC and its models. Generation requests can consume provider credits. An unknown submission may require provider-side investigation. Cutover deletes old learning history and backups; it does not offer in-place downgrade. Classrooms open in a new tab of the current browser. Users handle sign-in and account consistency; generation and result reads still verify the original configured account.
