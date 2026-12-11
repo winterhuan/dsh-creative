@@ -122,3 +122,41 @@ test('invalid dates, custom YAML tags and duplicate output URLs stop publication
   await writeFile(resolve(root, 'publications.json'), JSON.stringify([...selected, ...selected]))
   await assert.rejects(syncWiki(root, wiki), /Duplicate slug/)
 })
+
+test('strips Media Desk managed wiki-bundle block while keeping prose checks strict', async (t) => {
+  const { root, wiki } = await fixture()
+  t.after(() => rm(root, { recursive: true, force: true }))
+  const bundle = [
+    '',
+    '---',
+    '',
+    '<!-- media-desk:wiki-bundle:start -->',
+    '## 视觉素材',
+    '',
+    '![封面](<../assets/Sample/cover.jpg>)',
+    '',
+    '## 参考与 Wiki 关联',
+    '',
+    '- [[concepts/llm-wiki|LLM Wiki]] — 2026-12-07 · Wiki concept',
+    '<!-- media-desk:wiki-bundle:end -->',
+  ].join('\n')
+  const articlePath = resolve(wiki, 'notes/works/post.md')
+  const original = await readFile(articlePath, 'utf8')
+  await writeFile(articlePath, `${original.trimEnd()}\n${bundle}\n`)
+
+  assert.equal(await syncWiki(root, wiki), 1)
+  const exported = await readFile(resolve(root, 'content/posts/a-post.md'), 'utf8')
+  assert.ok(!exported.includes('media-desk:wiki-bundle'))
+  assert.ok(!exported.includes('[[concepts/llm-wiki'))
+  assert.ok(!exported.includes('../assets/Sample/cover.jpg'))
+
+  // A short draft padded only by the managed bundle must still be rejected.
+  const shortArticle = `---\ntitle: Short\ncreatedAt: 2026-12-11T00:00:00Z\nupdatedAt: 2026-12-11T00:00:00Z\n---\n\n太短的正文。\n${bundle}\n`
+  await writeFile(articlePath, shortArticle)
+  await assert.rejects(syncWiki(root, wiki), /Article is incomplete/)
+
+  // Unresolved Wikilinks outside the managed block must still fail closed.
+  await writeFile(articlePath, `${original.trimEnd()}\n\n正文直接写了 [[concepts/llm-wiki]]。\n${bundle}\n`)
+  await assert.rejects(syncWiki(root, wiki), /unresolved Wiki link/)
+})
+

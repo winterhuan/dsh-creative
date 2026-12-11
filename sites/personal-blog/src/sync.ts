@@ -7,6 +7,18 @@ import { dump } from 'js-yaml'
 import { date, parseDocument, record, renderArticle, slug, string, tags } from './content.ts'
 import type { Post } from './content.ts'
 
+const WIKI_BUNDLE_RE = /(?:\r?\n---\r?\n)?\s*<!--\s*media-desk:wiki-bundle:start\s*-->[\s\S]*?<!--\s*media-desk:wiki-bundle:end\s*-->\s*/g
+
+/**
+ * Strip Media Desk's managed Wiki bundle block (Obsidian backlinks and local asset previews)
+ * before length validation and public Markdown rendering.
+ * @param body - Raw Markdown body read from `notes/`.
+ * @returns Public prose with managed internal bundle sections removed.
+ */
+export function stripMediaDeskBundle(body: string): string {
+  return body.replace(WIKI_BUNDLE_RE, '\n\n').trim()
+}
+
 /** Read a selected file only when its real path stays inside an allowed Wiki subtree. */
 export async function wikiFile(wiki: string, path: string, asset = false): Promise<Buffer> {
   const root = await realpath(wiki)
@@ -32,7 +44,8 @@ export async function syncWiki(root: string, wiki: string): Promise<number> {
   for (const item of manifest) {
     const selection = record(item)
     const source = string(selection.source, 'source')
-    const { data, body } = parseDocument((await wikiFile(wiki, source)).toString('utf8'))
+    const { data, body: rawBody } = parseDocument((await wikiFile(wiki, source)).toString('utf8'))
+    const body = stripMediaDeskBundle(rawBody)
     if (data.sample === true || String(data.id ?? '').startsWith('seed_') || data.draft === true
       || data.private === true || data.published === false || data.publish === false
       || ['private', 'draft', 'idea', 'outline'].includes(String(data.status)) || data.visibility === 'private') {
