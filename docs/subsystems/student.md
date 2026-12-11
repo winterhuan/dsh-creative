@@ -24,11 +24,12 @@ Select a textbook chapter or unit in the library, generate an interactive course
 | Part | Responsibility |
 | --- | --- |
 | Knowledge library | Retain confirmed textbooks, directories and sources; display subject notebooks and maintain textbook links, and submit selected lessons or units. |
-| Phone | Retain source photos, current edits and pending synchronization; request Host collection after human confirmation. |
+| Exams and quizzes | Create sealed Study paper versions, online and paper attempts, reviewed results and correction history. |
+| Phone | Retain textbook and mistake sources, offline edits and paper-attempt photos until the paired Host acknowledges synchronization. |
 | Student skill | Check admitted material and invoke course generation or retry the same record. |
-| Host | Retain generation identity, upload text and page images, and save official results. |
-| SQLite | Save textbook metadata, courses, results and explicit profile edits; reject version conflicts. |
-| Learning profile | Aggregate authorized native answers and cached classroom results, keep tutor judgments separate from official grades and recommend practice from known evidence. |
+| Host | Validate current textbook sources and scoring rules, own paper and attempt mutations, authorize scoped Phone uploads, and save parent-confirmed results. |
+| SQLite | Save textbook metadata, courses, Study papers, attempts, corrections, results and explicit profile edits; reject stale revisions. |
+| Learning profile | Aggregate authorized native answers, cached classroom results and confirmed Study attempts, keep tutor judgments separate from grades and recommend practice from known evidence. |
 | OpenMAIC | Generate and play classrooms; provide original submissions and official grading. |
 
 DSH owns workspaces, native sessions, models and authorization. Student uses existing presets, slots, tools and Remote services. The model invokes `openmaic_generate`; the UI opens classrooms and reads results through the authorized Host. Conversational tutoring uses the current native session.
@@ -46,6 +47,8 @@ The Host saves the request, selected text, page images and demonstration audio i
 
 Classroom results bind the original account, learner, term and course. Reads save questions, raw answers and official feedback by response identity. Ungraded answers and no submissions have separate displays. Repeated reads preserve original answers; temporary service failures can show saved results.
 
+Study papers use their own sealed versions and attempts. Online answers and paper transcriptions share the same scoring rules, but a parent must review every answer before confirmation. Confirmed Study results remain separate from OpenMAIC grades; corrections update the current attempt and its mistake links while preserving correction history. The [exams and quizzes specification](../../plugins/dsh-study/docs/exams-spec.md) defines the Phone return and review states.
+
 The course flow provides no independent grading, mastery, daily planning, manual synchronization or completion steps. The course list reopens the original classroom. Mistake recognition reads all photos in one intake as a single paper, joins cross-page context and retains multiple source regions. It produces candidates for human confirmation; textbook links do not generate courses or mastery results.
 
 The lesson, listening and mistake buttons submit selected material to the current native conversation. The bundled OpenMAIC teaching skill guides the tutor and displays aids. The learner shares answers in the conversation. The Host keeps reviewed audio timing with the recording. See [conversational tutoring](../../.agents/notes/implemented/feature/2026-12-09-student-openmaic-conversation.md).
@@ -57,6 +60,8 @@ The [learning profile specification](../../plugins/dsh-study/docs/learning-profi
 
 One Host owns the workspace database; multiple clients access that Host. Phone mistakes support offline confirmation and queued synchronization, with human review of version conflicts. Classroom results do not support independent offline editing. SQLite stays outside normal Agent writable roots; textbook images, text and media remain workspace files. These controls apply to the normal sandbox, not privileged machine owners.
 
+Phone paper photos stay in its private offline queue until the paired Host acknowledges them. The pairing grant scopes uploads to one workspace; classroom results and Study scoring remain Host-owned.
+
 Mistakes retain only current content, necessary source photos and textbook links, without revision archives or a recycle bin. Pairing in textbook management grants access to both textbooks and mistakes in the selected workspace. Existing textbook pairings require a new grant for mistake access; see the [mistake reference](../../plugins/dsh-study/README.md).
 
 On first use, the Host retains imported textbooks, directories, text and page images, and removes old learning records and learning backups once. The cutover marker preserves new courses and results on later starts. Student offers no backup or restore entry; the package and storage guides define the exact scope.
@@ -65,6 +70,8 @@ On first use, the Host retains imported textbooks, directories, text and page im
 ## Related contracts
 
 See [interactive course delivery and acceptance](../../.agents/notes/implemented/architecture/2026-11-12-student-learning-flow-architecture.md#interactive-course) for the shipped workflow and its end-to-end verification.
+
+The [exams and quizzes specification](../../plugins/dsh-study/docs/exams-spec.md) defines paper versioning, online answers, Phone photo return, parent confirmation and the resulting mistake and learning evidence.
 
 The [course design](../../.agents/notes/implemented/architecture/2026-11-12-student-learning-flow-architecture.md) and [record integrity](../../.agents/notes/implemented/architecture/2026-12-02-student-record-integrity.md) record decisions and acceptance boundaries. [Skill Viewer](skill-viewer.md) displays installed skills and references.
 
