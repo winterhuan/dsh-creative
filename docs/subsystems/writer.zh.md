@@ -35,7 +35,7 @@ bundle 在所属 DSH profile 中登记 `oh-story`，提供四个工作台、技�
 
 四套固定资产位于 `packages/knowledge/{oh-story,drama,novel-to-game,video-recap}`，manifest 记录版本与逐文件哈希。遵循 fork 的 [AGENTS.md](../../plugins/oh-story-dsh/AGENTS.md) 及同步命令，不手改知识副本。角色和参考资料的加载沿用 fork 自身适配。
 
-Windows 日常 Oh Story 与 Media Desk、Antfarm 共用 `web:3080`；本地源码用独立开发 profile 验证。macOS 和 WSL 保留 `story:3081`，macOS 另有旧版 `writer:3086`，WSL 已停用旧 Writer。新会话使用原生 Standard 模式，并保留采用 Standard 配置的 `writer` 模式供旧会话恢复。服务命令、安装和数据位置见 [HANDOFF.md](../../HANDOFF.md#independent-service-profiles)。
+Windows 日常 Oh Story 与 Media Desk 共用 `web:3080`；本地源码用独立开发 profile 验证。macOS 和 WSL 保留 `story:3081`，macOS 另有旧版 `writer:3086`，WSL 已停用旧 Writer。新会话使用原生 Standard 模式，并保留采用 Standard 配置的 `writer` 模式供旧会话恢复。服务命令、安装和数据位置见 [HANDOFF.md](../../HANDOFF.md#independent-service-profiles)。
 
 <a id="development"></a>
 ## 开发

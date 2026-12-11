@@ -35,7 +35,7 @@ The bundle registers `oh-story` in its DSH profile. It supplies four workbenches
 
 The four fixed asset sets live in `packages/knowledge/{oh-story,drama,novel-to-game,video-recap}`. Their manifests record versions and file hashes. Follow the fork's [AGENTS.md](../../plugins/oh-story-dsh/AGENTS.md) and synchronization commands; do not edit vendored knowledge by hand. Role and reference loading follows the fork's own adapters.
 
-Windows runs daily Oh Story with Media Desk and Antfarm in `web:3080`; local source uses a separate development profile. macOS and WSL retain `story:3081`; macOS also has legacy `writer:3086`, while WSL has retired legacy Writer. New sessions use native Standard mode, with a Standard-based `writer` preset retained for older sessions. See [HANDOFF.md](../../HANDOFF.md#independent-service-profiles) for service commands, installation details, and data locations.
+Windows runs daily Oh Story with Media Desk in `web:3080`; local source uses a separate development profile. macOS and WSL retain `story:3081`; macOS also has legacy `writer:3086`, while WSL has retired legacy Writer. New sessions use native Standard mode, with a Standard-based `writer` preset retained for older sessions. See [HANDOFF.md](../../HANDOFF.md#independent-service-profiles) for service commands, installation details, and data locations.
 
 <a id="development"></a>
 ## Development

@@ -14,7 +14,7 @@ import ts from 'typescript'
 import { isReferencePluginPath } from './plugin-workspaces.ts'
 
 const root = resolve(import.meta.dirname, '..')
-const MINIMUM_CLIENT_UI_SOURCES = 40
+const MINIMUM_CLIENT_UI_SOURCES = 30
 
 const COPY_ATTRIBUTES = new Set([
   'alt',

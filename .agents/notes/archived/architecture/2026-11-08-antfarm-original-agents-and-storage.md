@@ -1,6 +1,7 @@
 # Agent Note: Original Antfarm agents and storage on DSH
 
 Status: implemented
+Archived: 2026-12-11
 
 English | [中文](2026-11-08-antfarm-original-agents-and-storage.zh.md)
 
