@@ -8,7 +8,7 @@
 
 ## Student
 
-2026-12-12：Study [0.5.41](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.41)已发布、更新市场并装入日常Student（`8e12d3a`，Node`24.22.3`，返回`401`）；550项测试与构建通过（未做浏览器验收），数据与补丁保留。同日稍早发布[0.5.40](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.40)并统一macOS启动器为Node`24.22.3`。
+2026-12-12：Study [0.5.42](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.42)已发布、更新市场并装入日常Student（`3855c85`，Node`24.22.3`，返回`401`）；完成复核补修、安全与并发加固、受保护Jev账本与异步I/O，562项测试与构建通过（未做浏览器验收），数据与补丁保留。同日稍早发布[0.5.40](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.40)/[0.5.41](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.41)并统一macOS启动器为Node`24.22.3`。
 
 <a id="study-browser-links"></a>
 
