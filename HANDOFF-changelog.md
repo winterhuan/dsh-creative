@@ -8,7 +8,7 @@
 
 ## Student
 
-2026-12-12：Study [0.5.40](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.40) 已发布；539 项测试、类型检查和构建通过。日常 Student 已升级至该版本并运行 Node `24.22.3`；服务返回 `401`。数据和补丁保留。
+2026-12-12：Study [0.5.40](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.40) 已发布；539 项测试、类型检查和构建通过。日常 Student 已升级至该版本并运行 Node `26.15.0`；服务返回 `401`。数据和补丁保留。
 
 <a id="study-browser-links"></a>
 
