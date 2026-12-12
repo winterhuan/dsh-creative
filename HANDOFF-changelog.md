@@ -4,6 +4,12 @@
 
 2026 年 9–10 月记录见[历史日志](archive/docs/HANDOFF-changelog-2026-09-10.md)，11 月 6—7 日记录见[月初日志](archive/docs/HANDOFF-changelog-2026-11-06-07.md)。
 
+<a id="study-v0540-node-upgrade"></a>
+
+## Student
+
+2026-12-12：Study [0.5.40](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.40) 已发布；539 项测试、类型检查和构建通过。日常 Student 已升级至该版本并运行 Node `24.22.3`；服务返回 `401`。数据和补丁保留。
+
 <a id="study-browser-links"></a>
 
 ## Study 普通浏览器课堂入口
