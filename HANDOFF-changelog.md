@@ -8,7 +8,7 @@
 
 ## Student
 
-2026-12-12：Study [0.5.40](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.40) 已发布；539 项测试、类型检查和构建通过。macOS DSH 启动器均优先使用全局 Node `24.22.3`；Web、Student 重启正常。数据与补丁保留。
+2026-12-12：Study [0.5.41](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.41)已发布、更新市场并装入日常Student（`8e12d3a`，Node`24.22.3`，返回`401`）；550项测试与构建通过（未做浏览器验收），数据与补丁保留。同日稍早发布[0.5.40](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.40)并统一macOS启动器为Node`24.22.3`。
 
 <a id="study-browser-links"></a>
 
