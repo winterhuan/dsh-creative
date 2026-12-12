@@ -85,8 +85,8 @@
         "zh": "Study 教材互动课程"
       },
       "description": {
-        "en": "Learn from textbooks with interactive tutoring or generated classrooms. Use actual answers for focused practice, check reading text locally, and revisit progress in a seven-day family review. Learning profiles, adventure rewards and existing classrooms remain available.",
-        "zh": "从教材开始互动辅导或生成课堂，结合真实作答针对练习、本地核对跟读文字，并通过近七天回顾查看进步与困难，保留学习档案、成长探险奖励和已有课堂。"
+        "en": "Learn from textbooks with English read-aloud, vocabulary, phonics and role-play, versioned exams, focused tutoring, and interactive classrooms.",
+        "zh": "围绕教材开展英语跟读、生词复习、自然拼读与角色对话，使用固定版本试卷，并进行针对辅导和互动课堂学习。"
       },
       "author": "winterhuan",
       "homepage": "https://github.com/winterhuan/dsh-study#readme",
@@ -94,6 +94,18 @@
         "url": "https://github.com/winterhuan/dsh-study"
       },
       "versions": [
+        {
+          "version": "0.5.40",
+          "publishTimestamp": 1797044591,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/winterhuan/dsh-study",
+            "commit": "36f70a0"
+          },
+          "engines": {
+            "dsh": "0.2.3-alpha.4"
+          }
+        },
         {
           "version": "0.5.39",
           "publishTimestamp": 1796875704,
