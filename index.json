@@ -136,7 +136,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/winterhuan/dsh-study",
-            "commit": "36f70a0"
+            "commit": "36f70a005b6f0d2b209f60871e2d584aa177e7e9"
           },
           "engines": {
             "dsh": "0.2.3-alpha.4"
