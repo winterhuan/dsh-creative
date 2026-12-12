@@ -20,7 +20,7 @@ Status: rejected — Superseded by textbook-selected interactive courses and off
 
 | 问题 | 可观察结果 | 源码依据 |
 | --- | --- | --- |
-| 推荐缺少每日组织 | 页面按本地记住的学科查询下一步，初始默认为数学；没有跨科今日任务与完成边界。 | `学科选择`、[上下文查询](../../../../plugins/dsh-study/src/student/client/workspace.ts) |
+| 推荐缺少每日组织 | 页面按本地记住的学科查询下一步，初始默认为数学；没有跨科今日任务与完成边界。 | `学科选择`、`src/student/client/workspace.ts` |
 | 范围确认未闭环 | 有档案但缺少 `learningScopes` 时暂停；主按钮只切到通用家长页，档案设置意图没有包含范围确认。 | `学习页`、[文案](../../../../plugins/dsh-study/src/student/client/locales.ts) |
 | 结束后遗漏薄弱目标 | 合成数数错答在活动中触发讲解；结束学习段后及次日推荐新目标，数数仍为 `weak`。该例没有额外错题声明或轮次约束。 | `继续查询` |
 | 推荐与展示不一致 | 同一合成能力记录在 `goalProgress` 中为薄弱，旧地图目标、页面薄弱点列表却没有对应项。 | `面板投影`、`学习页` |

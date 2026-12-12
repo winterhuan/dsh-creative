@@ -188,7 +188,7 @@ Before release, verify the hosted classroom → automatic import → Student che
 
 Current Student supports Chinese, mathematics and English, with built-in maps for both terms of grades one and two; this redesign retains that scope. [Current reads](../../../../plugins/dsh-study/src/student/files/read.ts) do not load earlier-term evidence, and `current recommendations` usually put due mistake review after new learning. The proposal adds validated archive references and the bounded short-review priority described above.
 
-Add learner/term/block/source-exercise bindings and import checkpoints to the [classroom log](../../../../plugins/dsh-study/src/student/openmaic.ts), and stable question-instance references, external response sources, completion facts and planned checks to [learning blocks](../../../../plugins/dsh-study/src/student/files/schema.ts). Classroom responses and necessary supplementary checks reuse one block rather than add another consolidation entity; worksheets retain their purpose. Local lesson identity exists before external task creation.
+Add learner/term/block/source-exercise bindings and import checkpoints to the [classroom log](../../../../plugins/dsh-study/src/student/openmaic.ts), and stable question-instance references, external response sources, completion facts and planned checks to learning blocks (`src/student/files/schema.ts`). Classroom responses and necessary supplementary checks reuse one block rather than add another consolidation entity; worksheets retain their purpose. Local lesson identity exists before external task creation.
 
 | Owner | Stored facts |
 | --- | --- |

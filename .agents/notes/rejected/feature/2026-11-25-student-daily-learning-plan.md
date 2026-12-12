@@ -20,7 +20,7 @@ The pre-implementation review examined Student `0.2.6` production logic and sour
 
 | Problem | Observable result | Source |
 | --- | --- | --- |
-| Recommendations lack daily organization | The page queries the locally remembered subject, initially math; it has no cross-subject daily task list or completion boundary. | `Subject selection`, [context query](../../../../plugins/dsh-study/src/student/client/workspace.ts) |
+| Recommendations lack daily organization | The page queries the locally remembered subject, initially math; it has no cross-subject daily task list or completion boundary. | `Subject selection`, `src/student/client/workspace.ts` |
 | Scope confirmation has no complete path | A profile without `learningScopes` holds learning; the primary button opens the generic parent page, while the profile setup intent omits scope confirmation. | `Learning page`, [copy](../../../../plugins/dsh-study/src/student/client/locales.ts) |
 | Ended blocks can lose remedial priority | A synthetic incorrect counting response requests teaching while active; after block end and on the next day, selection moves to a new goal while counting remains `weak`. This case has no additional mistake declaration or round constraint. | `Continuation query` |
 | Recommendation and display disagree | The same synthetic capability is weak in `goalProgress`, but has no corresponding old map objective or displayed weak point. | `Dashboard projection`, `learning page` |

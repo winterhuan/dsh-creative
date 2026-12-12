@@ -8,7 +8,9 @@
 
 ## Student
 
-2026-12-12：Study [0.5.42](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.42)已发布、更新市场并装入日常Student（`3855c85`，Node`24.22.3`，返回`401`）；完成复核补修、安全与并发加固、受保护Jev账本与异步I/O，562项测试与构建通过（未做浏览器验收），数据与补丁保留。同日稍早发布[0.5.40](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.40)/[0.5.41](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.41)并统一macOS启动器为Node`24.22.3`。
+2026-12-12：Study [0.5.43](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.43)已发布、更新市场并装入日常Student（`23876a8`）；修复核验入口、答案与评分标准展示和新建确认；补全市场旧版0.5.40提交地址，恢复索引读取。类型检查、构建、11项相关测试通过；隔离与日常浏览器验收通过，358个运行文件匹配提交，4223个学习文件、80张表及3份配置保留。证据与备份：`output/study-release-0.5.43/`。
+
+2026-12-12：Study [0.5.42](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.42)已发布、更新市场并装入日常Student（`3855c85`，Node`24.22.3`，返回`401`）；完成复核补修、安全与并发加固、受保护Jev账本与异步I/O，562项测试与构建通过（未做浏览器验收），数据与补丁保留。同日稍早发布[0.5.40](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.40)/[0.5.41](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.41)并统一macOS启动器为Node`24.22.3`。同日完成[预览隔离与考试验收](HANDOFF-problems.md#study-preview-isolation)。
 
 <a id="study-browser-links"></a>
 
