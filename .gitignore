@@ -5,6 +5,7 @@ lib/
 .artifacts/
 # Local acceptance bundles and evidence, not maintained source.
 /output/
+/tmp/
 coverage/
 packages/**/__pycache__/
 .venv/
