@@ -119,9 +119,9 @@ Antfarm（`@winterhuan/dsh-antfarm`）已于 2026-12-11 废弃并移出父仓库
 
 Windows、macOS、Linux 与 WSL 的统一入口为 `dsh-sre`，安装及原生控制器在 [ops/dsh-sre](ops/dsh-sre/README.zh.md) 维护。安装、更新和启停均针对所属 profile。
 
-Windows 和 macOS 本机日常保留两个入口：`web:3080` 集中 Oh Story、Media Desk 和已有通用工具（Antfarm 已废弃移除），`student` 保留独立学习模式（Windows 为 3084，本机 macOS 为 3082，以所属服务控制器为准）；Superagent 按需启动。Windows 的 `~/.dsh/services/windows-config.json` 与 macOS 的 `~/.dsh/services/config.json` 均设置 `dailyProfiles: ["web", "student"]`，省略目标的状态和显式 `all` 只操作这两个服务；Windows 的默认 `url` 也使用日常组。Superagent 使用 `dsh-superagent start`；Windows 博客独立使用 `dsh-blog`。Web 与 Student 使用 Student 页面配置的 `me` provider，凭据通过同一个 DSH home 解析。
+Windows 日常保留两个入口：`web:3080` 集中 Oh Story、Media Desk 和已有通用工具（Antfarm 已废弃移除），`student`（3084）保留独立学习模式，Superagent 按需启动；macOS 日常运行三个入口：`web:3080`、`student:3082` 与 `superagent:3088`（均经 LaunchAgent 登录自启）。Windows 的 `~/.dsh/services/windows-config.json` 设置 `dailyProfiles: ["web", "student"]`，macOS 的 `~/.dsh/services/config.json` 设置 `dailyProfiles: ["web", "student", "superagent"]`，省略目标的状态和显式 `all` 操作各自日常组；Windows 博客独立使用 `dsh-blog`。Web 与 Student 使用 Student 页面配置的 `me` provider，凭据通过同一个 DSH home 解析。
 
-Windows 的 Story、Media、Antfarm 会话与工作区登记合并到 `~/.dsh/profiles/web/data/`，原项目文件继续使用原路径；Antfarm 运行库位于其中的 `antfarm/`。旧 profile 已停止并移至 `~/.dsh/archived-profiles/`，不再作为日常入口。macOS 的 Web 会话和工作区登记同样保存在 `~/.dsh/profiles/web/data/`，原全局数据、独立 profile 和旧 Writer 数据保留用于恢复；Story、Writer、Media、Antfarm、Superagent 已停止，五个登录启动项保存在 `~/.dsh/services/disabled-launch-agents/`。Linux／WSL 保留独立 profile，端口映射如下（macOS 旧入口仅按需使用）：
+Windows 的 Story、Media、Antfarm 会话与工作区登记合并到 `~/.dsh/profiles/web/data/`，原项目文件继续使用原路径；Antfarm 运行库位于其中的 `antfarm/`。旧 profile 已停止并移至 `~/.dsh/archived-profiles/`，不再作为日常入口。macOS 的 Web 会话和工作区登记同样保存在 `~/.dsh/profiles/web/data/`，原全局数据、独立 profile 和旧 Writer 数据保留用于恢复；Story、Writer、Media、Antfarm 已停止，其登录启动项保存在 `~/.dsh/services/disabled-launch-agents/`，Superagent 已恢复至 `~/Library/LaunchAgents/com.winter.dsh-superagent.plist`。Linux／WSL 保留独立 profile，端口映射如下（macOS 旧入口仅按需使用）：
 
 | 插件 | 日常 profile | 本机端口 | 服务脚本 | 会话与存储根 |
 |---|---|---|---|---|
