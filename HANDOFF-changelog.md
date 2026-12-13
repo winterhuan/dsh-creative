@@ -8,6 +8,8 @@
 
 ## Student
 
+2026-12-13：Study [0.5.44](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.44)已发布、更新市场（`e9686e4`）并从固定 Git 提交装入日常 Student（`b0927cfbc37a9d51170aab7e2d252135b33448f1`，服务端口 `127.0.0.1:3082` 返回 `401`）；新增小学语文 v1 与 v1.1（中文逐字对照、中英文点读、语文附表折叠与范读连播、独立语文字词积累本、双来源三档遮罩背诵、轻量写话伴学、七类语文错因标签、档案语文汇总及一键田字格／拼音加田字格 A4 听写默写卷）以及数学专项增强。类型检查、构建、74 个文件 594 项测试、16 项文档与 3 项代码卫生检查全通；隔离 DSH `ego-browser` 验收通过并修复跨题语境防泄底与复选框对齐，日常 `qiqiStudy` 原有 4,826 个文件完整保留。验收截图：`output/chinese-e2e-verify/`。
+
 2026-12-12：Study [0.5.43](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.43)已发布、更新市场并装入日常Student（`23876a8`）；修复核验入口、答案与评分标准展示和新建确认；补全市场旧版0.5.40提交地址，恢复索引读取。类型检查、构建、11项相关测试通过；隔离与日常浏览器验收通过，358个运行文件匹配提交，4223个学习文件、80张表及3份配置保留。证据与备份：`output/study-release-0.5.43/`。
 
 2026-12-12：Study [0.5.42](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.42)已发布、更新市场并装入日常Student（`3855c85`，Node`24.22.3`，返回`401`）；完成复核补修、安全与并发加固、受保护Jev账本与异步I/O，562项测试与构建通过（未做浏览器验收），数据与补丁保留。同日稍早发布[0.5.40](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.40)/[0.5.41](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.41)并统一macOS启动器为Node`24.22.3`。同日完成[预览隔离与考试验收](HANDOFF-problems.md#study-preview-isolation)。
