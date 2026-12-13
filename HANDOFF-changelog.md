@@ -8,7 +8,7 @@
 
 ## Student
 
-2026-12-13：Study [0.5.44](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.44)已发布、更新市场并装入日常Student（`127.0.0.1:3082`返回`401`）；新增小学语文v1/v1.1（逐字对照、双语点读、语文附表折叠、独立语文字词本、阶梯背诵、写话伴学、语文错因、档案汇总与田字格听写默写卷）及数学专项增强。594项测试、构建、文档卫生与隔离浏览器验收全通，日常`qiqiStudy` 4,826文件保留；证据：`output/chinese-e2e-verify/`。
+2026-12-13：Study [0.5.45](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.45)已发布、更新市场并装入日常Student（`127.0.0.1:3082`返回`401`，`qiqiStudy` 4,826文件保留）；新增数学v2（错题重做/变式卷、6类SVG矢量图、知识目录与错题沉淀方法本、交互竖式与12类模板、前置链溯源、分题裁图）与语文v1.2（年段适配、听写播报器、短文题组与简答、注音切换、错字复听卷、写话成长集）；611项测试、文档卫生与隔离浏览器验收全通。同日稍早发布[0.5.44](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.44)完成语文v1/v1.1与数学v1/v1.1/v1.2落地（证据：`output/chinese-e2e-verify/`）。
 
 2026-12-12：Study [0.5.43](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.43)已发布、更新市场并装入日常Student（`23876a8`）；修复核验入口、答案与评分标准展示和新建确认；补全市场旧版0.5.40提交地址，恢复索引读取。类型检查、构建、11项相关测试通过；隔离与日常浏览器验收通过，358个运行文件匹配提交，4223个学习文件、80张表及3份配置保留。证据与备份：`output/study-release-0.5.43/`。
 
