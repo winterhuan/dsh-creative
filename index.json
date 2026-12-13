@@ -27,6 +27,19 @@
       },
       "versions": [
         {
+          "version": "0.1.33",
+          "publishTimestamp": 1797139165,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/winterhuan/oh-story-dsh",
+            "commit": "6254fe6378ad16d0f059d873adcc8bf66a36667b",
+            "path": "packages/dsh-plugin"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5 <0.2.3-0 || >=0.2.3-alpha.3 <0.2.4-0 || >=0.3.0-rc.1 <0.3.1-0"
+          }
+        },
+        {
           "version": "0.1.32",
           "publishTimestamp": 1795589664,
           "source": {
@@ -94,6 +107,18 @@
         "url": "https://github.com/winterhuan/dsh-study"
       },
       "versions": [
+        {
+          "version": "0.5.46",
+          "publishTimestamp": 1797139165,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/winterhuan/dsh-study",
+            "commit": "c2f266a27a6bb9940c1d17cd4b9ce40147b92392"
+          },
+          "engines": {
+            "dsh": "0.3.0-rc.1"
+          }
+        },
         {
           "version": "0.5.45",
           "publishTimestamp": 1797131708,
@@ -883,6 +908,19 @@
       },
       "versions": [
         {
+          "version": "0.1.11",
+          "publishTimestamp": 1797139165,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/winterhuan/dsh-skills-viewer",
+            "commit": "16fdded3fc3c3e5397d1ff848b1efb5379b8ff34",
+            "path": "plugin"
+          },
+          "engines": {
+            "dsh": "0.3.0-rc.1"
+          }
+        },
+        {
           "version": "0.1.10",
           "publishTimestamp": 1795589664,
           "source": {
@@ -941,6 +979,19 @@
       },
       "versions": [
         {
+          "version": "0.1.11",
+          "publishTimestamp": 1797139165,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/winterhuan/dsh-project-default-mode",
+            "commit": "82d4827aba0c4a745a700a9be2429f92f0fd6f9e",
+            "path": "packages/winterhuan/project-default-mode"
+          },
+          "engines": {
+            "dsh": "0.3.0-rc.1"
+          }
+        },
+        {
           "version": "0.1.10",
           "publishTimestamp": 1795589664,
           "source": {
@@ -998,6 +1049,19 @@
         "directory": "packages/winterhuan/ui-settings-model-options"
       },
       "versions": [
+        {
+          "version": "0.1.11",
+          "publishTimestamp": 1797139165,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/winterhuan/dsh-client-ui-settings-model-options",
+            "commit": "97595e4abd899de3b184596eb95dc42f941fafdf",
+            "path": "packages/winterhuan/ui-settings-model-options"
+          },
+          "engines": {
+            "dsh": "0.3.0-rc.1"
+          }
+        },
         {
           "version": "0.1.10",
           "publishTimestamp": 1795589664,
@@ -1133,6 +1197,18 @@
         "url": "https://github.com/winterhuan/dsh-media-desk"
       },
       "versions": [
+        {
+          "version": "2.7.0-winter.21",
+          "publishTimestamp": 1797139165,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/winterhuan/dsh-media-desk",
+            "commit": "0ed0c505b0d154f8b2d6c45f35d0f2f53057a271"
+          },
+          "engines": {
+            "dsh": "0.3.0-rc.1"
+          }
+        },
         {
           "version": "2.7.0-winter.20",
           "publishTimestamp": 1796994307,
@@ -1392,6 +1468,18 @@
       },
       "versions": [
         {
+          "version": "0.2.5",
+          "publishTimestamp": 1797139165,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/winterhuan/dsh-shadow-mind",
+            "commit": "fcb6521871a4ff82462e014c6e46b5ca6ac3d099"
+          },
+          "engines": {
+            "dsh": "0.3.0-rc.1"
+          }
+        },
+        {
           "version": "0.2.4",
           "publishTimestamp": 1795589664,
           "source": {
@@ -1457,6 +1545,18 @@
         "url": "https://github.com/winterhuan/dsh-superagent-prototype"
       },
       "versions": [
+        {
+          "version": "0.1.3",
+          "publishTimestamp": 1797139165,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/winterhuan/dsh-superagent-prototype",
+            "commit": "b382a65bbc3feebf9581d72fd53c2c7345eb9269"
+          },
+          "engines": {
+            "dsh": "0.3.0-rc.1"
+          }
+        },
         {
           "version": "0.1.2",
           "publishTimestamp": 1795589664,
