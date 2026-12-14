@@ -10,14 +10,14 @@ it.each([
   { installed: [] },
   { installed: ['story'] },
   { installed: ['writer'] },
-  { installed: ['writer', 'story'] },
-])('restart all includes only installed writing profiles: $installed', ({ installed }) => {
+  { installed: ['writer', 'story', 'antfarm', 'media'] },
+])('restart all skips retired profiles: $installed', ({ installed }) => {
   const home = mkdtempSync(join(tmpdir(), 'dsh-sre-'))
   onTestFinished(() => rmSync(home, { recursive: true, force: true }))
-  const base = ['webctl', 'student', 'superagent', 'antfarm', 'media']
+  const base = ['webctl', 'student', 'superagent']
   const bin = join(home, '.dsh/bin')
   mkdirSync(bin, { recursive: true })
-  for (const name of [...base, 'writer', 'story']) writeFileSync(join(bin, `dsh-${name}`), '')
+  for (const name of [...base, 'writer', 'story', 'media', 'antfarm']) writeFileSync(join(bin, `dsh-${name}`), '')
   for (const name of installed) {
     const profile = join(home, '.dsh/profiles', name)
     mkdirSync(profile, { recursive: true })
@@ -52,6 +52,6 @@ print('RESTARTED=' + json.dumps([Path(args[0]).name for args in calls if args[1]
   const line = result.stdout.split('\n').find(value => value.startsWith('RESTARTED='))
   expect(line).toBeDefined()
   expect(JSON.parse(line!.slice('RESTARTED='.length)).sort()).toEqual(
-    [...base, ...installed].map(name => `dsh-${name}`).sort(),
+    base.map(name => `dsh-${name}`).sort(),
   )
 })

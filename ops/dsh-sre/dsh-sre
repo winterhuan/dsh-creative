@@ -12,17 +12,13 @@ import sys
 HOME = Path.home()
 DSH_HOME = HOME / '.dsh'
 WINDOWS = sys.platform == 'win32'
+MACOS = sys.platform == 'darwin'
+MERGED = {'story', 'media', 'writer', 'antfarm'}
 SERVICES = {
     'web': ('dsh-webctl', 3080),
-    'student': ('dsh-student', 3084),
-    'superagent': ('dsh-superagent', 3082),
-    'antfarm': ('dsh-antfarm', 3083),
-    'media': ('dsh-media', 3085),
+    'student': ('dsh-student', 3082 if MACOS else 3084),
+    'superagent': ('dsh-superagent', 3088 if MACOS else 3082),
 }
-if (DSH_HOME / 'profiles/writer/package.json').is_file():
-    SERVICES['writer'] = ('dsh-writer', 3086)
-if (DSH_HOME / 'profiles/story/package.json').is_file():
-    SERVICES['story'] = ('dsh-story', 3081)
 if WINDOWS:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     sys.path.append(str(DSH_HOME / 'bin'))
@@ -34,7 +30,7 @@ if WINDOWS:
 os.environ['PATH'] = os.pathsep.join([
     str(HOME / '.local/bin'),
     str(DSH_HOME / 'bin'),
-    str(HOME / '.nvm/versions/node/v24.22.2/bin'),
+    str(HOME / '.nvm/versions/node/v24.22.3/bin'),
     os.environ.get('PATH', ''),
     '/usr/local/bin', '/usr/bin', '/bin', '/usr/sbin', '/sbin',
 ])
@@ -53,7 +49,7 @@ def controller_command(profile, action):
 def profile_names():
     directory = DSH_HOME / 'profiles'
     installed = {p.name for p in directory.iterdir() if p.is_dir() and (p / 'cordis.yml').is_file()} if directory.is_dir() else set()
-    return sorted(set(SERVICES) | installed)
+    return sorted(set(SERVICES) | (installed - MERGED))
 
 
 def location(profile):

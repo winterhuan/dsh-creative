@@ -12,7 +12,7 @@ import urllib.error
 import urllib.request
 
 ROOT = Path.home() / '.dsh'
-PORTS = {'web': 3080, 'story': 3081, 'superagent': 3082, 'antfarm': 3083, 'student': 3084, 'media': 3085, 'writer': 3086}
+PORTS = {'web': 3080, 'superagent': 3082, 'student': 3084}
 HTTP = urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 WINDOWS = sys.platform == 'win32'
 if WINDOWS:
@@ -66,15 +66,6 @@ def health(profile):
         }
     if not ready:
         return details, 1
-    if profile == 'media':
-        try:
-            with HTTP.open(url + '/media-desk/settings', timeout=5) as response:
-                settings = json.load(response)
-            if not isinstance(settings, dict) or 'error' in settings:
-                raise ValueError('unexpected settings response')
-        except (OSError, ValueError) as error:
-            details.update(state='unhealthy', errors=[f'Media Desk runtime unavailable: {error}'])
-            return details, 2
     if profile == 'superagent':
         request = urllib.request.Request(url + '/orchestrator/api/state', headers={'x-orchestrator-request': '1'})
         try:

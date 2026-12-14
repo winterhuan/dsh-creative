@@ -36,8 +36,7 @@ def windows_files(source, root, local_bin, args):
     contents[root / 'services/windows-config.json'] = (json.dumps(config, indent=2) + '\n').encode('utf-8')
     commands = {'dsh-sre': ('dsh-sre', ''), 'dsh-service': ('dsh-service', '')}
     for name, profile in [('webctl', 'web'), ('web', 'web'), ('student', 'student'),
-                          ('superagent', 'superagent'), ('antfarm', 'antfarm'), ('media', 'media'),
-                          ('story', 'story'), ('writer', 'writer'), ('blog', 'blog')]:
+                          ('superagent', 'superagent'), ('blog', 'blog')]:
         commands['dsh-' + name] = ('dsh-service', profile + ' ')
     for name, (script, prefix) in commands.items():
         python = str(Path(sys.executable).resolve()).replace('%', '%%')
@@ -57,7 +56,8 @@ def main():
     source = Path(__file__).resolve().parent
     root = Path.home() / '.dsh'
     local_bin = Path.home() / '.local/bin'
-    controllers = ['dsh-webctl', 'dsh-antfarm', 'dsh-media', 'dsh-student', 'dsh-superagent', 'dsh-writer', 'dsh-story', 'dsh-service']
+    controllers = ['dsh-webctl', 'dsh-student', 'dsh-superagent', 'dsh-service']
+    standalone = ('story', 'media', 'writer', 'antfarm')
     copies = {root / 'bin' / name: source / name for name in controllers}
     copies[local_bin / 'dsh-sre'] = source / 'dsh-sre'
     links = {local_bin / name: root / 'bin' / name for name in controllers}
@@ -71,6 +71,9 @@ def main():
         contents = windows_files(source, root, local_bin, args)
         links = {}
         retired = [root / 'bin/dsh-windows.ps1']
+    suffix = '.cmd' if sys.platform == 'win32' else ''
+    retired.extend(directory / f'dsh-{name}{suffix}' for directory in (root / 'bin', local_bin)
+                   for name in standalone)
     backup = root / 'backups' / ('dsh-sre-install-' + datetime.now().strftime('%Y%m%d-%H%M%S-%f'))
     backup.mkdir(mode=0o700, parents=True)
     for target in contents.keys() | links.keys() | set(retired):

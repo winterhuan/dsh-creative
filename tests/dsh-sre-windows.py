@@ -161,15 +161,6 @@ class WindowsServices(unittest.TestCase):
         self.assertEqual(details['state'], 'setup-pending')
         self.assertTrue(details['httpReady'])
 
-    def test_media_backend_failure_is_not_ready(self):
-        service = self.service()
-        with patch.object(windows, 'status', return_value={'pids': [1], 'url': 'http://127.0.0.1:3085/?token=x', 'errors': []}), \
-             patch.object(service, 'reachable', return_value=True), \
-             patch.object(service.HTTP, 'open', side_effect=OSError('backend unavailable')):
-            details, code = service.health('media')
-        self.assertEqual(code, 2)
-        self.assertEqual(details['state'], 'unhealthy')
-
     def test_windows_sre_uses_python_controller_without_lsof(self):
         (self.root / 'profiles/web').mkdir()
         (self.root / 'profiles/web/package.json').write_text('{}')
@@ -215,6 +206,8 @@ class WindowsServices(unittest.TestCase):
         (self.root / 'bin').mkdir()
         legacy = self.root / 'bin/dsh-windows.ps1'
         legacy.write_text('old controller')
+        media = self.root / 'bin/dsh-media.cmd'
+        media.write_text('old media')
         old = self.home / '.local/bin/dsh-sre.cmd'
         old.parent.mkdir(parents=True)
         old.write_text('old launcher')
@@ -223,6 +216,8 @@ class WindowsServices(unittest.TestCase):
              patch.object(sys, 'argv', ['install.py', '--node', str(self.node), '--dsh-cli', str(self.cli), '--repository', str(self.repository)]):
             installer.main()
         self.assertFalse(legacy.exists())
+        self.assertFalse(media.exists())
+        self.assertNotIn('media', self.service().PORTS)
         backups = list((self.root / 'backups').iterdir())
         self.assertEqual((backups[0] / '.dsh/bin/dsh-windows.ps1').read_text(), 'old controller')
         self.assertEqual((backups[0] / '.local/bin/dsh-sre.cmd').read_text(), 'old launcher')
@@ -233,6 +228,32 @@ class WindowsServices(unittest.TestCase):
 
 
 class PosixDailyProfiles(unittest.TestCase):
+    @unittest.skipIf(os.name == 'nt', 'POSIX launcher symlinks')
+    def test_merged_launchers_are_retired_on_mac_and_linux(self):
+        installer = load('posix_installer', SOURCE / 'install.py')
+        for platform in ('darwin', 'linux'):
+            with self.subTest(platform=platform), tempfile.TemporaryDirectory() as directory:
+                home = Path(directory)
+                root = home / '.dsh'
+                legacy = root / 'bin/dsh-story'
+                legacy.parent.mkdir(parents=True)
+                legacy.write_text('old')
+                profile = root / 'profiles/story'
+                profile.mkdir(parents=True)
+                (profile / 'cordis.yml').touch()
+                (profile / 'package.json').write_text('{}')
+                with patch('sys.platform', platform), patch('pathlib.Path.home', return_value=home), \
+                     patch.object(sys, 'argv', ['install.py']):
+                    installer.main()
+                    sre = load('posix_list', SOURCE / 'dsh-sre')
+                backup = next((root / 'backups').iterdir())
+                self.assertEqual((backup / '.dsh/bin/dsh-story').read_text(), 'old')
+                self.assertTrue((profile / 'cordis.yml').exists())
+                self.assertNotIn('story', sre.profile_names())
+                for name in ('story', 'media', 'writer', 'antfarm'):
+                    self.assertFalse((home / '.local/bin' / ('dsh-' + name)).is_symlink())
+                    self.assertFalse((root / 'bin' / ('dsh-' + name)).exists())
+
     def test_daily_actions_and_explicit_on_demand_start(self):
         for platform in ('darwin', 'linux'):
             with self.subTest(platform=platform), tempfile.TemporaryDirectory() as directory:
@@ -247,6 +268,8 @@ class PosixDailyProfiles(unittest.TestCase):
                 with patch('sys.platform', platform), patch('pathlib.Path.home', return_value=home):
                     sre = load('posix_sre_test', SOURCE / 'dsh-sre')
                 self.assertIsNone(sre.daily_profiles())
+                ports = [sre.SERVICES[name][1] for name in ('student', 'superagent')]
+                self.assertEqual(ports, [3082, 3088] if platform == 'darwin' else [3084, 3082])
                 config.write_text(json.dumps({'dailyProfiles': ['web', 'student']}))
                 for action, target, expected in [('start', 'all', ['web', 'student']),
                                                  ('restart', 'all', ['web', 'student']),

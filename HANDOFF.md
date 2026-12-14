@@ -81,7 +81,7 @@ Media Desk fork 在 `winterhuan/dsh-media-desk` 维护，包名为 `@winterhuan/
 
 ## 4. 开发命令与构建流程
 
-使用 Node 24（兼容 Node `^22.19.0 || >=24`）和 pnpm 11.7.0。在父仓库根目录初始化：
+使用 Node `24.22.3`（兼容 Node `^22.19.0 || >=24`）和 pnpm 11.7.0。在父仓库根目录初始化：
 
 ```sh
 git submodule update --init --recursive
@@ -121,16 +121,7 @@ Windows、macOS、Linux 与 WSL 的统一入口为 `dsh-sre`，安装及原生�
 
 Windows 日常保留两个入口：`web:3080` 集中 Oh Story、Media Desk 和已有通用工具（Antfarm 已废弃移除），`student`（3084）保留独立学习模式，Superagent 按需启动；macOS 日常运行三个入口：`web:3080`、`student:3082` 与 `superagent:3088`（均经 LaunchAgent 登录自启）。Windows 的 `~/.dsh/services/windows-config.json` 设置 `dailyProfiles: ["web", "student"]`，macOS 的 `~/.dsh/services/config.json` 设置 `dailyProfiles: ["web", "student", "superagent"]`，省略目标的状态和显式 `all` 操作各自日常组；Windows 博客独立使用 `dsh-blog`。Web 与 Student 使用 Student 页面配置的 `me` provider，凭据通过同一个 DSH home 解析。
 
-Windows 的 Story、Media、Antfarm 会话与工作区登记合并到 `~/.dsh/profiles/web/data/`，原项目文件继续使用原路径；Antfarm 运行库位于其中的 `antfarm/`。旧 profile 已停止并移至 `~/.dsh/archived-profiles/`，不再作为日常入口。macOS 的 Web 会话和工作区登记同样保存在 `~/.dsh/profiles/web/data/`，原全局数据、独立 profile 和旧 Writer 数据保留用于恢复；Story、Writer、Media、Antfarm 已停止，其登录启动项保存在 `~/.dsh/services/disabled-launch-agents/`，Superagent 已恢复至 `~/Library/LaunchAgents/com.winter.dsh-superagent.plist`。Linux／WSL 保留独立 profile，端口映射如下（macOS 旧入口仅按需使用）：
-
-| 插件 | 日常 profile | 本机端口 | 服务脚本 | 会话与存储根 |
-|---|---|---|---|---|
-| Oh Story | `story` | `3081` | `~/.dsh/bin/dsh-story` | `~/.dsh/profiles/story/data/` |
-| 旧版 Writer `0.2.8`（macOS） | `writer` | `3086` | `~/.dsh/bin/dsh-writer` | `~/.dsh/profiles/writer/data/` |
-| Media Desk | `media` | `3085` | `~/.dsh/bin/dsh-media` | `~/.dsh/profiles/media/data/` |
-| Student | `student` | `3084` | `~/.dsh/bin/dsh-student` | `~/.dsh/profiles/student/data/` |
-| Superagent | `superagent` | `3082` | `~/.dsh/bin/dsh-superagent` | `~/.dsh/profiles/superagent/data/` |
-| Antfarm | `antfarm` | `3083` | `~/.dsh/bin/dsh-antfarm` | `~/.dsh/profiles/antfarm/data/` |
+各平台统一使用 `dsh-web` 管理创作服务。Story、Media、Writer 和 Antfarm 的独立入口已移除。Web 会话与工作区登记位于 `~/.dsh/profiles/web/data/`，原项目文件继续使用原路径。Linux／WSL 使用 Web（3080）、Student（3084）和 Superagent（3082）。旧 systemd 用户服务和历史数据由远端自行清理。
 
 各服务脚本均支持 `start`、`stop`、`restart` 和 `status`；登录启动尊重手动停止。更新后使用对应服务脚本重启，再硬刷新该端口的浏览器页面。
 
@@ -147,8 +138,6 @@ Superagent `0.1.3` 使用 `winterhuan/dsh-superagent-prototype` 的预构建固�
 macOS 日常 `superagent` profile 已接入 Media Desk 共用 skill，飞书创作工单可以保存成稿和媒体，并返回作品 ID、Notes 路径及接收回执。接入配置见 [Media Desk 技能](plugins/dsh-superagent-prototype/docs/006-deployment.zh.md#media-desk-技能)，本机验证见 [接入记录](HANDOFF-changelog.md#superagent-media-desk-integration)。
 
 WSL 日常 `student` 从 `v0.2.6` 对应的固定 Git 提交安装 `@winterhuan/dsh-student`，以 Web 界面独立启动，默认使用 Student 学习模式。原生对话与工作区登记位于该 profile 的 `data/`；macOS 的琪琪学习档案位于 `/Users/winter/workspace/qiqiStudy/.study/`，本轮未更新 macOS 安装。左侧栏提供学习工作台，学习内容与原生辅导对话并排显示；旧版档案可浏览和预览打印，保存新数据前由家长在对话中确认迁移。`qiqiStudy` 已迁入格式 2，档案编辑与保存通过日常 Web 验证。工作台提供四个直接入口，窄窗口可切换学习内容和助手；家长档案底部的「作答记录资料（可选）」默认收起，可集中整理或按题核对，缺失事实保留未知。发布与备份见 [Student 旧档案显示修复](HANDOFF-changelog.md#student-legacy-display)，数据迁移见 [琪琪学习档案迁移](HANDOFF-changelog.md#student-full-migration)，服务拆分见 [Student 独立 profile](HANDOFF-changelog.md#student-profile-migration)。
-
-WSL 独立 `media` profile 安装了 `@winterhuan/dsh-media-desk@2.7.0-winter.15`，来源为 `github:winterhuan/dsh-media-desk#7bbda83f57f481acee0357f0513d982068c86b73`。原生会话和工作区登记保存在 `~/.dsh/profiles/media/data/`，业务数据沿用 `~/.dsh/media-desk/`，作品文件沿用 `~/wiki/notes/`；日常 `web` 不加载 Media Desk。原生创作与 Notes 存储的首次发布见 [Media Desk 原生创作发布记录](HANDOFF-changelog.md#media-desk-native-release)；标题文件名、隐藏历史与本机整理验收见 [Notes 整理记录](HANDOFF-changelog.md#media-desk-readable-files)；保存日志简化见 [单日志记录](HANDOFF-changelog.md#media-desk-single-journal)；聊天回执展示移除见 [聊天简化记录](HANDOFF-changelog.md#media-desk-chat-simplification)；全局复盘空 ID 读取与真实模型验收见 [复盘验收记录](HANDOFF-changelog.md#media-desk-review-empty-id)；复盘读隔离、单篇刷新和本机升级验收见 [Media Desk 发布记录](HANDOFF-changelog.md#media-desk-winter10)。
 
 macOS Web 从固定 Git 提交安装 Oh Story、Media Desk、Shadow Mind、Skill Viewer、Project Default Mode 与 Model Options（均含预构建产物）；Antfarm 已废弃移除。Media Desk 业务数据仍位于 `~/.dsh/media-desk/`，作品仍位于 `~/wiki/notes/`；需要 Host 的执行适配须显式指定 `--url http://127.0.0.1:3080 --login-log ~/.dsh/logs/dsh-web.log`。只读 CLI 的离线数据路径保持不变，技能首次发布见 [Media Desk skill 发布](HANDOFF-changelog.md#media-desk-skill-release)。
 

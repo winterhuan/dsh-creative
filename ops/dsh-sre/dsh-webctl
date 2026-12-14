@@ -3,12 +3,12 @@ if [ "$(uname -s)" = "Linux" ]; then
     exec python3 "$HOME/.dsh/bin/dsh-service" web "$@"
 fi
 set -euo pipefail
-export PATH="/Users/winter/.nvm/versions/node/v24.22.2/bin:/usr/local/bin:/usr/bin:/bin"
+export PATH="/Users/winter/.nvm/versions/node/v24.22.3/bin:/usr/local/bin:/usr/bin:/bin"
 
 LABEL="com.winter.dsh-web"
 PLIST="$HOME/Library/LaunchAgents/${LABEL}.plist"
 LOG="$HOME/.dsh/logs/dsh-web.log"
-DSH_BIN="/Users/winter/.nvm/versions/node/v24.22.2/bin/dsh"
+DSH_BIN="/Users/winter/.nvm/versions/node/v24.22.3/bin/dsh"
 PROFILE="web"
 PORT="3080"
 
