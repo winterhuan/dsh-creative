@@ -6,9 +6,11 @@ This directory maintains the same DSH service commands on Windows, macOS, Linux 
 
 - `dsh-sre` installs to `~/.local/bin/` and lists, inspects, starts, stops, and restarts profiles. Windows uses `.cmd` launchers in this directory and `~/.dsh/bin/`; add `~/.local/bin/` to your user PATH if it is absent.
 - Use Node.js `24.22.3` and check it with `node -v`. The macOS scripts load Node.js and DSH from `~/.nvm/versions/node/v24.22.3/bin`.
-- On all platforms, use `dsh-web` (an alias for `dsh-webctl`) for the combined Web service. The installer backs up and removes the separate Story, Media, Writer and Antfarm commands and keeps historical data. On macOS, Web, Student and Superagent use ports 3080, 3082 and 3088 respectively.
+- On all platforms, use `dsh-web` (an alias for `dsh-webctl`) for the combined Web service. The installer backs up and removes the separate Story, Media, Writer and Antfarm commands and keeps historical data. Web, Student and Superagent use ports 3080, 3082 and 3088 respectively.
 - Windows, Linux and WSL share `dsh-service`. See [HANDOFF](../../HANDOFF.md#independent-service-profiles) for ports.
 - Windows also exposes `dsh-blog` on port 4173 when this checkout has built blog output and its Vite dependency; `dsh-sre` includes it in `all` unless a daily group selects other services.
+
+When migrating from the old ports, stop Student and Superagent with the old commands first to avoid a conflict on port 3082. On Linux and WSL, update the listening ports in the systemd user services as well.
 
 Install from the repository root with Python 3 available. Windows requires native Node.js and a globally installed DSH CLI; macOS and Linux require `lsof`, and Linux also requires working systemd user services:
 

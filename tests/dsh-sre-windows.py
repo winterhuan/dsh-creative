@@ -50,34 +50,34 @@ class WindowsServices(unittest.TestCase):
         patch.object(windows, 'CONFIG', self.config_path).start()
 
     def record(self, created='launch-one'):
-        args, _ = windows.launch_arguments('student', 3084, self.config)
+        args, _ = windows.launch_arguments('student', 3082, self.config)
         process = {'pid': 1234, 'executable': str(self.node),
                    'commandLine': subprocess.list2cmdline(args), 'created': 'launch-one'}
-        record = dict(process, profile='student', port=3084, created=created)
+        record = dict(process, profile='student', port=3082, created=created)
         (self.root / 'services/windows-student.json').write_text(json.dumps(record), encoding='utf-8')
         return process, args
 
     def test_stale_log_does_not_supply_login_url(self):
         logs = self.root / 'logs'
         logs.mkdir()
-        (logs / 'windows-student.log').write_text('http://127.0.0.1:3084/?token=old_token')
+        (logs / 'windows-student.log').write_text('http://127.0.0.1:3082/?token=old_token')
         with patch.object(windows, 'managed_process', return_value=None):
-            self.assertIsNone(windows.status('student', 3084)['url'])
+            self.assertIsNone(windows.status('student', 3082)['url'])
 
     def test_live_log_uses_latest_token(self):
         logs = self.root / 'logs'
         logs.mkdir()
         (logs / 'windows-student.log').write_text(
-            'http://127.0.0.1:3084/?token=old\nhttp://127.0.0.1:3084/?token=current')
+            'http://127.0.0.1:3082/?token=old\nhttp://127.0.0.1:3082/?token=current')
         with patch.object(windows, 'managed_process', return_value={'pid': 1234}):
-            self.assertEqual(windows.status('student', 3084)['url'], 'http://127.0.0.1:3084/?token=current')
+            self.assertEqual(windows.status('student', 3082)['url'], 'http://127.0.0.1:3082/?token=current')
 
     def test_reused_pid_is_not_stopped(self):
         process, args = self.record(created='previous-launch')
         with patch.object(windows, 'inspect_process', return_value=process), \
              patch.object(windows, 'command_arguments', return_value=args), \
              patch('subprocess.run') as run:
-            windows.stop('student', 3084)
+            windows.stop('student', 3082)
             run.assert_not_called()
         self.assertTrue((self.root / 'services/student.stopped').is_file())
 
@@ -86,7 +86,7 @@ class WindowsServices(unittest.TestCase):
         args[args.index('student')] = 'media'
         with patch.object(windows, 'inspect_process', return_value=process), \
              patch.object(windows, 'command_arguments', return_value=args):
-            self.assertIsNone(windows.managed_process('student', 3084))
+            self.assertIsNone(windows.managed_process('student', 3082))
 
     @unittest.skipUnless(sys.platform == 'win32', 'Windows process query')
     def test_native_query_reads_own_process_identity(self):
@@ -100,13 +100,13 @@ class WindowsServices(unittest.TestCase):
     def test_legacy_record_with_quoted_paths_is_adopted(self):
         process, _ = self.record()
         record = self.root / 'services/windows-student.json'
-        record.write_text(json.dumps({'pid': 1234, 'profile': 'student', 'port': 3084}), encoding='utf-8-sig')
+        record.write_text(json.dumps({'pid': 1234, 'profile': 'student', 'port': 3082}), encoding='utf-8-sig')
         with patch.object(windows, 'inspect_process', return_value=process):
-            self.assertEqual(windows.managed_process('student', 3084)['pid'], 1234)
+            self.assertEqual(windows.managed_process('student', 3082)['pid'], 1234)
 
     def test_start_is_idempotent(self):
         with patch.object(windows, 'managed_process', return_value={'pid': 1234}), patch('subprocess.Popen') as spawn:
-            windows.start('student', 3084)
+            windows.start('student', 3082)
             spawn.assert_not_called()
 
     def test_missing_profile_is_not_created_by_start(self):
@@ -125,7 +125,7 @@ class WindowsServices(unittest.TestCase):
              patch('subprocess.Popen') as spawn:
             sock.return_value.__enter__.return_value.connect_ex.return_value = 0
             with self.assertRaisesRegex(OSError, 'already accepting connections'):
-                windows.start('student', 3084)
+                windows.start('student', 3082)
             spawn.assert_not_called()
         self.assertEqual(log.read_text(), 'preserved')
 
@@ -135,7 +135,7 @@ class WindowsServices(unittest.TestCase):
              patch.object(windows, 'inspect_process', return_value={'pid': 1234, 'created': 'now'}), \
              patch('subprocess.Popen', return_value=SimpleNamespace(pid=1234)) as spawn:
             sock.return_value.__enter__.return_value.connect_ex.return_value = 10061
-            windows.start('student', 3084)
+            windows.start('student', 3082)
             args, kwargs = spawn.call_args
             self.assertEqual(args[0][1], str(self.cli))
             self.assertEqual(kwargs['cwd'], self.repository)
@@ -149,10 +149,24 @@ class WindowsServices(unittest.TestCase):
         with patch('sys.platform', 'win32'), patch('urllib.request.build_opener', return_value=opener):
             return load('service_test', SOURCE / 'dsh-service')
 
+    def test_service_ports_match_sre_on_all_platforms(self):
+        expected = {'web': 3080, 'student': 3082, 'superagent': 3088}
+        for name in ('web', 'superagent'):
+            profile = self.root / 'profiles' / name
+            profile.mkdir()
+            (profile / 'package.json').write_text('{}')
+        for platform in ('win32', 'linux', 'darwin'):
+            with self.subTest(platform=platform), patch('sys.platform', platform),                  patch('pathlib.Path.home', return_value=self.home):
+                sre = load('sre_ports', SOURCE / 'dsh-sre')
+                with patch('urllib.request.build_opener'):
+                    service = load('service_ports', SOURCE / 'dsh-service')
+                self.assertEqual({name: sre.SERVICES[name][1] for name in expected}, expected)
+                self.assertEqual({name: service.PORTS[name] for name in expected}, expected)
+
     def test_superagent_reports_pending_setup(self):
         service = self.service()
         from io import StringIO
-        with patch.object(windows, 'status', return_value={'pids': [1], 'url': 'http://127.0.0.1:3082/?token=x',
+        with patch.object(windows, 'status', return_value={'pids': [1], 'url': 'http://127.0.0.1:3088/?token=x',
                                                          'errors': [], 'log': 'test.log'}), \
              patch.object(service, 'reachable', return_value=True), patch.object(service.HTTP, 'open') as request:
             request.return_value.__enter__.return_value = StringIO(json.dumps({'setup': {'problem': {'detail': 'Missing source'}}}))
@@ -268,8 +282,6 @@ class PosixDailyProfiles(unittest.TestCase):
                 with patch('sys.platform', platform), patch('pathlib.Path.home', return_value=home):
                     sre = load('posix_sre_test', SOURCE / 'dsh-sre')
                 self.assertIsNone(sre.daily_profiles())
-                ports = [sre.SERVICES[name][1] for name in ('student', 'superagent')]
-                self.assertEqual(ports, [3082, 3088] if platform == 'darwin' else [3084, 3082])
                 config.write_text(json.dumps({'dailyProfiles': ['web', 'student']}))
                 for action, target, expected in [('start', 'all', ['web', 'student']),
                                                  ('restart', 'all', ['web', 'student']),

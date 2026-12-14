@@ -6,9 +6,11 @@
 
 - `dsh-sre` 安装在 `~/.local/bin/`，用于查看各 profile 状态并统一启停。Windows 在此目录和 `~/.dsh/bin/` 生成 `.cmd` 入口；用户 PATH 中缺少 `~/.local/bin/` 时需补上。
 - 使用 Node.js `24.22.3`，可用 `node -v` 核对。macOS 从 `~/.nvm/versions/node/v24.22.3/bin` 加载 Node.js 和 DSH。
-- 各平台使用 `dsh-web`（即 `dsh-webctl`）管理合并后的 Web 服务。安装器备份并移除 Story、Media、Writer、Antfarm 的独立命令，保留历史数据。macOS 上 Web、Student、Superagent 的端口分别为 3080、3082、3088。
+- 各平台使用 `dsh-web`（即 `dsh-webctl`）管理合并后的 Web 服务。安装器备份并移除 Story、Media、Writer、Antfarm 的独立命令，保留历史数据。各平台 Web、Student、Superagent 的端口分别为 3080、3082、3088。
 - Windows、Linux 和 WSL 共用 `dsh-service`，端口见 [HANDOFF](../../HANDOFF.md#independent-service-profiles)。
 - Windows 在当前检出包含博客构建产物和 Vite 依赖时另提供端口 4173 的 `dsh-blog`；日常组未另行选择服务时，`dsh-sre` 将它纳入 `all`。
+
+从旧端口升级时，先用旧命令停止 Student 和 Superagent，避免两个服务争用 3082。Linux／WSL 还需同步修改 systemd 用户服务的监听端口。
 
 在仓库根目录安装，需 Python 3。Windows 需原生 Node.js 和全局安装的 DSH CLI；macOS 和 Linux 需 `lsof`，Linux 还需可用的 systemd 用户服务：
 

@@ -12,12 +12,11 @@ import sys
 HOME = Path.home()
 DSH_HOME = HOME / '.dsh'
 WINDOWS = sys.platform == 'win32'
-MACOS = sys.platform == 'darwin'
 MERGED = {'story', 'media', 'writer', 'antfarm'}
 SERVICES = {
     'web': ('dsh-webctl', 3080),
-    'student': ('dsh-student', 3082 if MACOS else 3084),
-    'superagent': ('dsh-superagent', 3088 if MACOS else 3082),
+    'student': ('dsh-student', 3082),
+    'superagent': ('dsh-superagent', 3088),
 }
 if WINDOWS:
     sys.path.insert(0, str(Path(__file__).resolve().parent))

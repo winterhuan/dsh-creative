@@ -119,9 +119,9 @@ Antfarm（`@winterhuan/dsh-antfarm`）已于 2026-12-11 废弃并移出父仓库
 
 Windows、macOS、Linux 与 WSL 的统一入口为 `dsh-sre`，安装及原生控制器在 [ops/dsh-sre](ops/dsh-sre/README.zh.md) 维护。安装、更新和启停均针对所属 profile。
 
-Windows 日常保留两个入口：`web:3080` 集中 Oh Story、Media Desk 和已有通用工具（Antfarm 已废弃移除），`student`（3084）保留独立学习模式，Superagent 按需启动；macOS 日常运行三个入口：`web:3080`、`student:3082` 与 `superagent:3088`（均经 LaunchAgent 登录自启）。Windows 的 `~/.dsh/services/windows-config.json` 设置 `dailyProfiles: ["web", "student"]`，macOS 的 `~/.dsh/services/config.json` 设置 `dailyProfiles: ["web", "student", "superagent"]`，省略目标的状态和显式 `all` 操作各自日常组；Windows 博客独立使用 `dsh-blog`。Web 与 Student 使用 Student 页面配置的 `me` provider，凭据通过同一个 DSH home 解析。
+各平台统一使用 `web:3080`、`student:3082` 和 `superagent:3088`。Windows 日常运行 Web 和 Student，Superagent 按需启动。macOS 三个服务均经 LaunchAgent 登录自启。Windows 的 `~/.dsh/services/windows-config.json` 设置 `dailyProfiles: ["web", "student"]`，macOS 的 `~/.dsh/services/config.json` 设置 `dailyProfiles: ["web", "student", "superagent"]`，省略目标的状态和显式 `all` 操作各自日常组；Windows 博客独立使用 `dsh-blog`。Web 与 Student 使用 Student 页面配置的 `me` provider，凭据通过同一个 DSH home 解析。
 
-各平台统一使用 `dsh-web` 管理创作服务。Story、Media、Writer 和 Antfarm 的独立入口已移除。Web 会话与工作区登记位于 `~/.dsh/profiles/web/data/`，原项目文件继续使用原路径。Linux／WSL 使用 Web（3080）、Student（3084）和 Superagent（3082）。旧 systemd 用户服务和历史数据由远端自行清理。
+各平台统一使用 `dsh-web` 管理创作服务。Story、Media、Writer 和 Antfarm 的独立入口已移除。Web 会话与工作区登记位于 `~/.dsh/profiles/web/data/`，原项目文件继续使用原路径。旧 systemd 用户服务和历史数据由远端自行清理。
 
 各服务脚本均支持 `start`、`stop`、`restart` 和 `status`；登录启动尊重手动停止。更新后使用对应服务脚本重启，再硬刷新该端口的浏览器页面。
 

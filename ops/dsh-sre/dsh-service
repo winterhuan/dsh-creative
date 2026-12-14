@@ -12,7 +12,7 @@ import urllib.error
 import urllib.request
 
 ROOT = Path.home() / '.dsh'
-PORTS = {'web': 3080, 'superagent': 3082, 'student': 3084}
+PORTS = {'web': 3080, 'student': 3082, 'superagent': 3088}
 HTTP = urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 WINDOWS = sys.platform == 'win32'
 if WINDOWS:

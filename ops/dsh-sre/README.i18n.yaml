@@ -3,5 +3,5 @@
 # After editing either side, bring the other along and re-record with:
 #   pnpm run verify-translation-pairing --write ops/dsh-sre/README.md
 /dsh-sre-local-service-commands:
-  en: 6dde0b6c887bca85
-  zh: c6bc63f119de8be0
+  en: 7c035f2778f4ab73
+  zh: e7414584308c9f08
