@@ -1,6 +1,6 @@
 # dsh-creative 开发交接
 
-最后更新：2026-12-14。
+最后更新：2026-12-15。
 
 本仓库统一管理 9 个独立 DSH 插件仓库、开发检查和交接文档，均已有发布包；Superagent 保留研究原型定位。插件源码仅在 `plugins/` 下的 Git 子模块中维护，父仓库记录各子模块的固定提交；本机 DSH 继续安装 GitHub 远程发布包。
 
@@ -27,7 +27,7 @@ Study 默认复用 DSH 本地 SenseVoice 生成音频分句草稿，WAV／MP3／
 
 Study 支持最近学习回看与听读草稿恢复、待核对的语音分句草稿、教材关联建议与错题分组练习，见[学习接续发布记录](HANDOFF-changelog.md#study-learning-continuity)。教具真实作答、逐句听辨与跟读音频提交，以及错题提示和同类题练习见[作答发布记录](HANDOFF-changelog.md#study-tutoring-answers)。在当前 DSH 会话用 OpenMAIC 学课文、听读英语和重做错题，见[对话辅导发布记录](HANDOFF-changelog.md#study-openmaic-tutoring)。关联课页的原页注音默认折叠。支持按课文收录示范音频、原音播放、变速与循环，生成本课时默认选入并随教材上传，详情见[音频发布记录](HANDOFF-changelog.md#study-lesson-audio)；以学科书架展示已收录错题，按需预览原题并支持多区域与完整原图查看；核对与课本关联分步完成，连续核对后进入收尾；提供空录入清理并阻止未核对候选被提前结束，课本可修正学科；让错题书架按需加载并复用已校验目录，离开标签后暂停刷新，数据库变化使读取缓存失效；将同次录入的试卷照片按顺序合并识别，跨页题保留全部来源，失败保留原图和候选、人工修改不被覆盖；让停用教材同时从课本书架和「我的课本」隐藏，选择保存在电脑工作区并随 Phone 同步，配对设备列表每 3 秒自动更新；修复知识库加载时重复解析处理记录，并补齐 B 版课本书架、错题书架与课本管理的布局、真实统计及校对进度；自动整理课页顺序并选择完整清晰照片，排除项保留原图且可恢复；支持配置 Jev 接口与密钥，保留齐页课本自动审核、独立视觉复核、有限次修正与确认；奖励贴和模糊手写可省略，印刷教材仍须完整，临时失败持久化重试；上传与解析请求一并持久化，电脑最多并发解析 3 页，解析与整本处理分开运行；导入会话集中到独立后台项目，课本与错题页复用原有会话页面查看；电脑知识库分为「课本书架 → 错题书架 → 课本管理」三个同级标签，按科目整理错题并关联课本；手机统一在课本管理配对。发布与保留校验见 [Study 发布记录](HANDOFF-changelog.md#study-mistake-notebooks)。Phone `0.1.14` 提供学科列表、两步核对、固定底部操作与原图预览，第一张照片保存后才创建录入，取消拍摄不留空记录，支持空录入清理；先传齐试卷照片再提交一次整卷识别，保留拍摄顺序；同步电脑下架状态并区分连接与传输提示；对同一证书和工作区重复配对复用设备身份，随上传提交固定解析请求，断线重试不重复解析，包含课本正文同步与误报断线修复，保留分科错题本、整卷与单题录入、人工确认及课本关联，沿用 `0.1.6` 签名；原笔记库 GitHub 自动续期功能保留。
 
-8 个现役插件仓库包含 9 个源码包（`dsh-antfarm` 已废弃并移出子模块，不再维护）。Study `0.5.48`、Shadow Mind `0.2.5`、Project Default Mode `0.1.11`、Model Options `0.1.11`、Skill Viewer `0.1.11`、Media Desk `2.7.0-winter.23` 与 Superagent `0.1.3` 均已更新为 DSH `0.3.0-rc.1`（带上游参考的仓库指向 `dsh-v0.3.0-rc.1`）；`oh-story-dsh` fork 为 `0.1.33`（`@winterhuan/oh-story-dsh`），兼容范围扩展至 `>=0.3.0-rc.1 <0.3.1-0`。技能查看器的 Host 与 Client 在一个仓库共同维护，随一个组合包安装。安装者使用[插件市场](https://winterhuan.github.io/dsh-creative/index.json)或各子模块 README 中的固定 Git 安装地址；开发者在下面的子模块目录修改源码。
+8 个现役插件仓库包含 9 个源码包（`dsh-antfarm` 已废弃并移出子模块，不再维护）。Study `0.5.49`、Shadow Mind `0.2.5`、Project Default Mode `0.1.11`、Model Options `0.1.11`、Skill Viewer `0.1.11`、Media Desk `2.7.0-winter.23` 与 Superagent `0.1.3` 均已更新为 DSH `0.3.0-rc.1`（带上游参考的仓库指向 `dsh-v0.3.0-rc.1`）；`oh-story-dsh` fork 为 `0.1.33`（`@winterhuan/oh-story-dsh`），兼容范围扩展至 `>=0.3.0-rc.1 <0.3.1-0`。技能查看器的 Host 与 Client 在一个仓库共同维护，随一个组合包安装。安装者使用[插件市场](https://winterhuan.github.io/dsh-creative/index.json)或各子模块 README 中的固定 Git 安装地址；开发者在下面的子模块目录修改源码。
 
 ## 2. 仓库结构
 
@@ -129,7 +129,7 @@ macOS 日常 Web 与 Student profile 已运行在 DSH `0.3.0-rc.1`（Node `24.22
 
 macOS 日常 Student 安装 `@winterhuan/dsh-study@0.5.48`，固定至提交 `b5f6948936e22cd678574c781b5d5cbadca38332`，由 Node `24.22.3` 运行，Jev 接口与密钥、OpenMAIC 授权在「插件 → 内置插件配置 → Study」填写。教材选页后，学习会话展示按教材编排的场景、台词、孩子的动作和作答反馈。用户确认完整要求后，插件上传所选正文和页图并提交制课。课程列表可打开原课堂、读取官方结果和媒体警告；「聊聊这课」与「讲讲这题」将上下文追加到输入框，用户发送后开始辅导。教学卡片、互动工具和幻灯片显示在回复下方。琪琪工作区保留已确认档案和四本教材，首次切换已清理旧学习记录与 Student 学习备份。换包保留原 preset、配置、凭据和记录路径，发布与保留校验见 [Study 发布记录](HANDOFF-changelog.md#study-mistake-notebooks)。管理网页保持 `127.0.0.1:3082`，同一进程在 `192.168.1.5:3082` 提供手机课本 HTTPS 接口；配对、Markdown 校对与原图保存见 [Student 包说明](plugins/dsh-study/README.zh.md)。
 
-本机 Study 本地验收使用 `~/.dsh/profiles/student-preview/start-preview.sh`（3084）；该入口设置独立 `DSH_HOME`，会话副本位于该 profile 的 `data/`，学习记录副本位于 `runtime/student-records/`。预览数据不能链接到日常 profile；隔离修复与验收见[问题记录](HANDOFF-problems.md#study-preview-isolation)。
+Windows 日常 Student 从远程标签安装 Study `0.5.49`，见[升级与验收记录](#study-v0549)。本机尚未配置 `student-preview`。已有预览环境使用 `~/.dsh/profiles/student-preview/start-preview.sh`（3084），设置独立 `DSH_HOME`，会话副本位于该 profile 的 `data/`，学习记录副本位于 `runtime/student-records/`。预览数据不能链接到日常 profile，见[预览隔离问题记录](HANDOFF-problems.md#study-preview-isolation)。
 
 WSL 日常 Antfarm 已更新至 `0.3.5`，使用固定 Git 发布包；运行库、人设工作区和工作流配置位于 `~/.dsh/profiles/antfarm/data/antfarm/`。迁移保留日常项目的原会话，记录见 [Antfarm profile 拆分](HANDOFF-changelog.md#antfarm-profile-migration)。
 
@@ -280,6 +280,13 @@ tmp=$(mktemp -d) && git -C upstream archive dsh-v0.2.2-rc.1 .agents/skills | tar
 | Jev 审核或独立 Node 探测返回 451 | 先按[本机网络排障](HANDOFF-problems.md#问题-14本机环境问题)核对 HTTP 代理；独立 Node 用 `--use-env-proxy` 复测，勿直接改换审核模型 |
 
 ## 12. 本机环境变更记录
+
+<a id="study-v0549"></a>
+
+2026-12-15：Study [0.5.49](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.49) 已合并至 `main`（`369f57e`），市场与 Windows 日常 `student:3082` 已同步。重新打开线上作答时可恢复已查看的提示。浏览器按工作区和作答编号保存草稿，记录修订不匹配时丢弃旧草稿。听读整段提交回执与逐句进度分开保存，听写题按所选积累本来源关联知识点。
+
+- 类型检查、构建、文档与规范检查通过，81 个测试文件中 645 项通过、1 项跳过。首次启动时 DeepSeek 模型目录请求超时，服务回退到内置目录，随后 HTTP 就绪。真实客户端硬刷新后学习工作台与考试入口加载正常。日常档案未写入模拟作答，恢复行为由自动化测试覆盖。
+- 升级前备份位于 `~/.dsh/backups/study-release-0.5.49-20261215-0859/`。6 个会话数据文件、3 个 SQLite 文件及 `cordis.yml`、`cordis.patch.yml` 的 SHA-256 均与备份一致。
 
 WSL 当前全局 DSH 为 `0.2.2-rc.5`，9 个插件的发布与日常服务验收见[rc.5 升级记录](HANDOFF-changelog.md#dsh-rc5-all-plugins)。Study、Shadow Mind、Project Default Mode 与 Model Options 的 alpha4 开发迁移尚未更改日常服务。历次发布、远程安装与环境变更见 [HANDOFF-changelog.md](HANDOFF-changelog.md)。记录中的 `~/dsh-plugins` 是历史位置；其发布材料与旧仓库副本已移至 `~/.dsh/backups/submodule-migration-20261107-220104/publication-workspace/`，原 monorepo 源码在同级 `monorepo-working-copy/`，另有源码压缩包和迁移前 Git diff。市场检出现位于 `.worktrees/market-site/`。
 
