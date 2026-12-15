@@ -16,7 +16,7 @@
 - 浏览器操作与真实 DSH 客户端验收使用 `ego-browser`；先运行 `ego-browser skill` 读取当前指南，实际验证后再报告结果。
 - Story 工作台与创作行为跟随 `zenstory-ai/oh-story-dsh`；fork 仅保留官方 Ego 技能接入和预构建固定 Git 包发布所需的适配，范围见[创作集成](docs/subsystems/writer.zh.md)。
 - 不修改根目录或子模块内 `upstream/` 的源码；它们只作参考与客户端测试来源。
-- DSH 依赖按插件精确固定：Study、Shadow Mind、Project Default Mode、Model Options、Media Desk、Skill Viewer 与 Superagent 使用 `0.3.0-rc.1`／`dsh-v0.3.0-rc.1`，Oh Story 扩展兼容 `>=0.3.0-rc.1 <0.3.1-0`，清单见[依赖策略](HANDOFF.md#6-依赖策略)。升级时同步核对包、锁文件、补丁、标签与 Node 要求。
+- DSH 依赖按插件精确固定：Study、Shadow Mind、Project Default Mode、Model Options、Media Desk、Skill Viewer 与 Superagent 使用 `0.3.0-rc.2`／`dsh-v0.3.0-rc.2`，Oh Story 扩展兼容 `>=0.3.0-rc.1 <0.3.1-0`，清单见[依赖策略](HANDOFF.md#6-依赖策略)。升级时同步核对包、锁文件、补丁、标签与 Node 要求。
 - 新用到 `ctx.remote.<命名空间>` 时，将提供它的 DSH 包加入对应包的 `devDependencies`，并写 `import type {} from '<包>/remote'`。
 - 修改首行标记 `Copied from deepseek-harness` 的脚本或类型副本后，更新 HANDOFF 第 8 节的改动表。
 - 客户端行为需在真实 DSH 验证。日常 profile 使用远程发布包；本地调试使用独立 profile，构建后重启开发进程并硬刷新。勿用裸 npm 包名的 `plugin-update` 覆盖 Git 安装。
