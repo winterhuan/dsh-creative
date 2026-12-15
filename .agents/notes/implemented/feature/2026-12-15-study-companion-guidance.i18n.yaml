@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-12-15-study-companion-guidance.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-12-15-study-companion-guidance.md
+/agent-note-study-companion-presentation-and-learning-guidance:
+  en: 766917d9da1490fa
+  zh: e735d41abf5a0365
+/agent-note-study-companion-presentation-and-learning-guidance/problem:
+  en: 360000965dbb6c48
+  zh: 8464ff04fce3bf12
+/agent-note-study-companion-presentation-and-learning-guidance/decision:
+  en: bfc55c635ef82825
+  zh: d4dbf038e47e7b22
+/agent-note-study-companion-presentation-and-learning-guidance/alternatives-considered:
+  en: e78e25779f7c6201
+  zh: a71d5ecd486ff90b
+/agent-note-study-companion-presentation-and-learning-guidance/consequences:
+  en: 331f4fd717ddd98f
+  zh: 3cb3e66ffb5a3644
