@@ -1,8 +1,12 @@
 # dsh-creative 本机环境变更记录
 
-本文件按时间记录DSH安装、profile与验收结果；平台差异见各条记录，当前配置与操作约定见[HANDOFF.md](HANDOFF.md)。
+当前配置见[HANDOFF.md](HANDOFF.md)。
 
-2026 年 9–10 月记录见[历史日志](archive/docs/HANDOFF-changelog-2026-09-10.md)，11 月 6—7 日记录见[月初日志](archive/docs/HANDOFF-changelog-2026-11-06-07.md)。
+2026年9–10月见[历史日志](archive/docs/HANDOFF-changelog-2026-09-10.md)，11月6—7日见[月初日志](archive/docs/HANDOFF-changelog-2026-11-06-07.md)。
+
+## 2026-12-15 DSH 0.3.0-rc.2
+
+市场新增[八个插件版本](HANDOFF.md#1-现状速览)。
 
 <a id="study-v0540-node-upgrade"></a>
 
