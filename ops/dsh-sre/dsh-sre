@@ -95,7 +95,7 @@ def show_status(profile):
     state = 'running' if pids and result.returncode == 0 else ('unhealthy' if pids else 'stopped')
     print(f'  status: {details.get("state", state)}')
     print(f'  pids: {", ".join(map(str, pids)) or "-"}')
-    base_url = f'http://127.0.0.1:{port}'
+    base_url = (details.get('baseUrl') or 'unavailable') if WINDOWS else f'http://127.0.0.1:{port}'
     url = details.get('url') if pids else None
     if WINDOWS and pids and details.get('log'):
         print(f'  log: {details["log"]}')

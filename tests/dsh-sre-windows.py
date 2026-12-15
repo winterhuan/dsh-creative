@@ -57,6 +57,75 @@ class WindowsServices(unittest.TestCase):
         (self.root / 'services/windows-student.json').write_text(json.dumps(record), encoding='utf-8')
         return process, args
 
+    def test_lan_uses_tls_only_for_selected_profile(self):
+        path = self.root / 'services/windows-lan.json'
+        path.write_text(json.dumps({'student': '192.168.1.9', 'superagent': '192.168.1.10'}))
+        self.assertEqual(windows.service_host('web'), '127.0.0.1')
+        self.assertEqual(windows.service_host('superagent'), '127.0.0.1')
+        args, _ = windows.launch_arguments('student', 3082, self.config)
+        self.assertEqual(args[args.index('--host') + 1], '192.168.1.9')
+        folder = self.root / 'services/tls/192.168.1.9'
+        self.assertEqual(args[-4:], ['--tls-cert', str(folder / 'cert.pem'), '--tls-key', str(folder / 'key.pem')])
+        for invalid in ('0.0.0.0', '203.0.113.1', '127.0.0.1', 3232235785, None):
+            with self.subTest(address=invalid):
+                path.write_text(json.dumps({'student': invalid}))
+                with self.assertRaises(ValueError):
+                    windows.service_host('student')
+
+    def test_changed_lan_does_not_lose_live_process_or_use_pending_url(self):
+        path = self.root / 'services/windows-lan.json'
+        path.write_text(json.dumps({'student': '192.168.1.9'}))
+        process, args = self.record()
+        path.write_text(json.dumps({'student': '192.168.1.10'}))
+        logs = self.root / 'logs'
+        logs.mkdir()
+        url = 'https://192.168.1.9:3082/?token=current'
+        (logs / 'windows-student.log').write_text(url + '\nhttp://192.168.1.9:3082/?token=old\nhttps://192.168.1.10:3082/?token=wrong')
+        with patch.object(windows, 'inspect_process', return_value=process), \
+             patch.object(windows, 'command_arguments', return_value=args), \
+             patch.object(windows, 'check_local_address') as check, \
+             patch.object(subprocess, 'CREATE_NO_WINDOW', 0, create=True), patch('subprocess.run') as kill:
+            self.assertEqual(windows.status('student', 3082)['url'], url)
+            check.assert_called_once_with('192.168.1.9')
+            check.side_effect = OSError('address no longer local')
+            status = windows.status('student', 3082)
+            self.assertEqual(status['pids'], [1234])
+            self.assertEqual(status['baseUrl'], 'https://192.168.1.9:3082/')
+            self.assertIsNone(status['url'])
+            self.assertTrue(status['errors'])
+            path.write_text('{')
+            windows.stop('student', 3082)
+            self.assertEqual(kill.call_args.args[0], ['taskkill.exe', '/PID', '1234', '/T', '/F'])
+        self.assertFalse((self.root / 'services/windows-student.json').exists())
+
+    def test_existing_http_lan_record_can_migrate_to_https(self):
+        path = self.root / 'services/windows-lan.json'
+        path.write_text(json.dumps({'student': '192.168.1.9'}))
+        process, args = self.record()
+        args = args[:args.index('--tls-cert')]
+        process['commandLine'] = subprocess.list2cmdline(args)
+        record = self.root / 'services/windows-student.json'
+        record.write_text(json.dumps(dict(process, profile='student', port=3082)))
+        path.unlink()
+        with patch.object(windows, 'inspect_process', return_value=process), \
+             patch.object(windows, 'command_arguments', return_value=args):
+            self.assertEqual(windows.managed_process('student', 3082)['scheme'], 'http')
+            process['commandLine'] += ' --other'
+            self.assertIsNone(windows.managed_process('student', 3082))
+
+    def test_restart_checks_local_address_and_certificate_before_stop(self):
+        (self.root / 'services/windows-lan.json').write_text(json.dumps({'student': '192.168.1.9'}))
+        with patch.object(windows, 'stop') as stop, patch('subprocess.Popen') as spawn, \
+             patch.object(windows, 'check_local_address') as check:
+            check.side_effect = OSError('unavailable')
+            with self.assertRaisesRegex(OSError, 'unavailable'):
+                windows.start('student', 3082, restart=True)
+            check.side_effect = None
+            with self.assertRaises(FileNotFoundError):
+                windows.start('student', 3082, restart=True)
+            stop.assert_not_called()
+            spawn.assert_not_called()
+
     def test_stale_log_does_not_supply_login_url(self):
         logs = self.root / 'logs'
         logs.mkdir()
@@ -69,7 +138,7 @@ class WindowsServices(unittest.TestCase):
         logs.mkdir()
         (logs / 'windows-student.log').write_text(
             'http://127.0.0.1:3082/?token=old\nhttp://127.0.0.1:3082/?token=current')
-        with patch.object(windows, 'managed_process', return_value={'pid': 1234}):
+        with patch.object(windows, 'managed_process', return_value={'pid': 1234, 'host': '127.0.0.1', 'scheme': 'http'}):
             self.assertEqual(windows.status('student', 3082)['url'], 'http://127.0.0.1:3082/?token=current')
 
     def test_reused_pid_is_not_stopped(self):
