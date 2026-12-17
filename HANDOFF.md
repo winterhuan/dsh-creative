@@ -27,7 +27,7 @@ Study 默认复用 DSH 本地 SenseVoice 生成音频分句草稿，WAV／MP3／
 
 Study 支持最近学习回看与听读草稿恢复、待核对的语音分句草稿、教材关联建议与错题分组练习，见[学习接续发布记录](HANDOFF-changelog.md#study-learning-continuity)。教具真实作答、逐句听辨与跟读音频提交，以及错题提示和同类题练习见[作答发布记录](HANDOFF-changelog.md#study-tutoring-answers)。在当前 DSH 会话用 OpenMAIC 学课文、听读英语和重做错题，见[对话辅导发布记录](HANDOFF-changelog.md#study-openmaic-tutoring)。关联课页的原页注音默认折叠。支持按课文收录示范音频、原音播放、变速与循环，生成本课时默认选入并随教材上传，详情见[音频发布记录](HANDOFF-changelog.md#study-lesson-audio)；以学科书架展示已收录错题，按需预览原题并支持多区域与完整原图查看；核对与课本关联分步完成，连续核对后进入收尾；提供空录入清理并阻止未核对候选被提前结束，课本可修正学科；让错题书架按需加载并复用已校验目录，离开标签后暂停刷新，数据库变化使读取缓存失效；将同次录入的试卷照片按顺序合并识别，跨页题保留全部来源，失败保留原图和候选、人工修改不被覆盖；让停用教材同时从课本书架和「我的课本」隐藏，选择保存在电脑工作区并随 Phone 同步，配对设备列表每 3 秒自动更新；修复知识库加载时重复解析处理记录，并补齐 B 版课本书架、错题书架与课本管理的布局、真实统计及校对进度；自动整理课页顺序并选择完整清晰照片，排除项保留原图且可恢复；支持配置 Jev 接口与密钥，保留齐页课本自动审核、独立视觉复核、有限次修正与确认；奖励贴和模糊手写可省略，印刷教材仍须完整，临时失败持久化重试；上传与解析请求一并持久化，电脑最多并发解析 3 页，解析与整本处理分开运行；导入会话集中到独立后台项目，课本与错题页复用原有会话页面查看；电脑知识库分为「课本书架 → 错题书架 → 课本管理」三个同级标签，按科目整理错题并关联课本；手机统一在课本管理配对。发布与保留校验见 [Study 发布记录](HANDOFF-changelog.md#study-mistake-notebooks)。Phone `0.1.14` 提供学科列表、两步核对、固定底部操作与原图预览，第一张照片保存后才创建录入，取消拍摄不留空记录，支持空录入清理；先传齐试卷照片再提交一次整卷识别，保留拍摄顺序；同步电脑下架状态并区分连接与传输提示；对同一证书和工作区重复配对复用设备身份，随上传提交固定解析请求，断线重试不重复解析，包含课本正文同步与误报断线修复，保留分科错题本、整卷与单题录入、人工确认及课本关联，沿用 `0.1.6` 签名；原笔记库 GitHub 自动续期功能保留。
 
-8 个现役插件仓库包含 9 个源码包（`dsh-antfarm` 已废弃并移出子模块，不再维护）。Study `0.5.55`、Shadow Mind `0.2.6`、Project Default Mode `0.1.12`、Model Options `0.1.12`、Skill Viewer `0.1.12`、Media Desk `2.7.0-winter.24` 与 Superagent `0.1.4` 均已更新为 DSH `0.3.0-rc.2`（带上游参考的仓库指向 `dsh-v0.3.0-rc.2`）；`oh-story-dsh` fork 为 `0.1.34`（`@winterhuan/oh-story-dsh`），兼容范围包含 `>=0.3.0-rc.1 <0.3.1-0`。技能查看器的 Host 与 Client 在一个仓库共同维护，随一个组合包安装。安装者使用[插件市场](https://winterhuan.github.io/dsh-creative/index.json)或各子模块 README 中的固定 Git 安装地址；开发者在下面的子模块目录修改源码。
+8 个现役插件仓库包含 9 个源码包（`dsh-antfarm` 已废弃并移出子模块，不再维护）。Study `0.5.56`、Shadow Mind `0.2.6`、Project Default Mode `0.1.12`、Model Options `0.1.12`、Skill Viewer `0.1.12`、Media Desk `2.7.0-winter.24` 与 Superagent `0.1.4` 均已更新为 DSH `0.3.0-rc.2`（带上游参考的仓库指向 `dsh-v0.3.0-rc.2`）；`oh-story-dsh` fork 为 `0.1.34`（`@winterhuan/oh-story-dsh`），兼容范围包含 `>=0.3.0-rc.1 <0.3.1-0`。技能查看器的 Host 与 Client 在一个仓库共同维护，随一个组合包安装。安装者使用[插件市场](https://winterhuan.github.io/dsh-creative/index.json)或各子模块 README 中的固定 Git 安装地址；开发者在下面的子模块目录修改源码。
 
 ## 2. 仓库结构
 
@@ -71,7 +71,7 @@ dsh-creative/
 1. 在目标子模块内修改源码、测试和配套文档。开始时核对该仓库的 remote、分支与未提交改动；新克隆的子模块可能处于 detached HEAD，开发前切换到工作分支。
 2. 各插件独立安装依赖、构建和测试；父仓库批量命令依次调用各插件脚本，任何失败都会停止。技能查看器只编辑两个源码包，由构建生成 `plugin/`，不直接修改生成目录。
 3. 先在子模块提交并推送改动，再在父仓库提交该子模块路径的指针更新。父仓库提交不会包含子模块内未提交的文件；其他机器应能从远程获取所记录的提交。不要在存在未保存改动时强制更新或重置子模块。
-4. Study `0.5.55` 与项目默认模式 `0.1.12` 单独发布；Oh Story fork 保留自身发布流程和版本；其余原有仓库在统一升级时保持版本一致，核对包清单、锁文件、预构建安装内容和 Release。已发布标签不覆盖；市场插件仓库保留 `dsh-plugin` topic。先发布插件，再按[官方市场文档](https://deepseek-harness.github.io/deepseek-harness/guide/plugin-market)更新 `gh-pages` 索引中的版本、固定提交、安装路径和兼容声明；验证远程安装及详情页后更新日常 profile。
+4. Study `0.5.56` 与项目默认模式 `0.1.12` 单独发布；Oh Story fork 保留自身发布流程和版本；其余原有仓库在统一升级时保持版本一致，核对包清单、锁文件、预构建安装内容和 Release。已发布标签不覆盖；市场插件仓库保留 `dsh-plugin` topic。先发布插件，再按[官方市场文档](https://deepseek-harness.github.io/deepseek-harness/guide/plugin-market)更新 `gh-pages` 索引中的版本、固定提交、安装路径和兼容声明；验证远程安装及详情页后更新日常 profile。
 
 Media Desk fork 在 `winterhuan/dsh-media-desk` 维护，包名为 `@winterhuan/dsh-media-desk`，发布版本为 `2.7.0-winter.24`。双语使用指南随包提供；固定 Git 包包含浏览器产物，安装不运行构建。包的 `typecheck` 为 JavaScript 语法检查，JSX 由构建解析，不提供静态类型检查；开发和验证边界见[包说明](plugins/dsh-media-desk/README.zh.md)。
 
@@ -127,7 +127,7 @@ Windows、macOS、Linux 与 WSL 的统一入口为 `dsh-sre`，安装及原生�
 
 macOS 日常 Web 与 Student profile 已运行在 DSH `0.3.0-rc.1`（Node `24.22.3`），各自安装对应固定远程提交的 `0.3.0-rc.1` 兼容插件（升级前备份位于 `~/.dsh/backups/dsh-0.3.0-rc.1-upgrade-20261213-131956/`）。Web 默认 Standard，保留原 Story 的 `writer` 兼容模式以恢复旧会话；Student 默认学习模式。Web 合并了原全局、Story、Writer、Media 的会话和工作区登记，附件继续使用全局 `~/.dsh/attachments/`，书稿、Wiki 与学习档案沿用原项目路径。迁移备份和文件校验记录位于 `~/.dsh/backups/two-profiles-macos-20261126-225822/`。WSL 的 Story 仍使用独立 profile，配置、存储和备份见 [Story profile 迁移记录](HANDOFF-changelog.md#story-profile-wsl)。
 
-macOS 日常 Student 安装 `@winterhuan/dsh-study@0.5.55`，固定至提交 `58ac5e9eb390aef0a5a759b30fbfb9909f2066bc`（见[练习核验与教具安全加固发布记录](#study-v0555)），由 Node `24.22.3` 运行，Jev 接口与密钥、OpenMAIC 授权在「插件 → 内置插件配置 → Study」填写。教材选页后，学习会话展示按教材编排的场景、台词、孩子的动作和作答反馈。用户确认完整要求后，插件上传所选正文和页图并提交制课。课程列表可打开原课堂、读取官方结果和媒体警告；「聊聊这课」与「讲讲这题」将上下文追加到输入框，用户发送后开始辅导。教学卡片、互动工具和幻灯片显示在回复下方。琪琪工作区保留已确认档案和四本教材，首次切换已清理旧学习记录与 Student 学习备份。换包保留原 preset、配置、凭据和记录路径，发布与保留校验见 [Study 发布记录](HANDOFF-changelog.md#study-mistake-notebooks)。管理网页保持 `127.0.0.1:3082`，同一进程在 `192.168.1.5:3082` 提供手机课本 HTTPS 接口；配对、Markdown 校对与原图保存见 [Student 包说明](plugins/dsh-study/README.zh.md)。
+macOS 日常 Student 安装 `@winterhuan/dsh-study@0.5.56`，固定至提交 `6511bd703b88e379521701fb601f1350504792f6`（见[手机局域网故障隔离与动态 IP 回退发布记录](#study-v0556)），由 Node `24.22.3` 运行，Jev 接口与密钥、OpenMAIC 授权在「插件 → 内置插件配置 → Study」填写。教材选页后，学习会话展示按教材编排的场景、台词、孩子的动作和作答反馈。用户确认完整要求后，插件上传所选正文和页图并提交制课。课程列表可打开原课堂、读取官方结果和媒体警告；「聊聊这课」与「讲讲这题」将上下文追加到输入框，用户发送后开始辅导。教学卡片、互动工具和幻灯片显示在回复下方。琪琪工作区保留已确认档案和四本教材，首次切换已清理旧学习记录与 Student 学习备份。换包保留原 preset、配置、凭据和记录路径，发布与保留校验见 [Study 发布记录](HANDOFF-changelog.md#study-mistake-notebooks)。管理网页保持 `127.0.0.1:3082`，同一进程在 `192.168.1.5:3082` 提供手机课本 HTTPS 接口；配对、Markdown 校对与原图保存见 [Student 包说明](plugins/dsh-study/README.zh.md)。
 
 Windows 日常 Student 使用 Study `0.5.51`，见[智能伙伴发布记录](#study-v0551)。本机尚未配置 `student-preview`。已有预览环境使用 `~/.dsh/profiles/student-preview/start-preview.sh`（3084），设置独立 `DSH_HOME`，会话副本位于该 profile 的 `data/`，学习记录副本位于 `runtime/student-records/`。预览数据不能链接到日常 profile，见[预览隔离问题记录](HANDOFF-problems.md#study-preview-isolation)。
 
@@ -280,6 +280,13 @@ tmp=$(mktemp -d) && git -C upstream archive dsh-v0.2.2-rc.1 .agents/skills | tar
 | Jev 审核或独立 Node 探测返回 451 | 先按[本机网络排障](HANDOFF-problems.md#问题-14本机环境问题)核对 HTTP 代理；独立 Node 用 `--use-env-proxy` 复测，勿直接改换审核模型 |
 
 ## 12. 本机环境变更记录
+
+<a id="study-v0556"></a>
+
+2026-12-17，Study [0.5.56](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.56) 已合并至 `main`（`6511bd7`）。`StudentTextbooks` 局域网 HTTPS 监听与 `student` 主插件启动解耦：当 `textbooks.host` 因 DHCP 租约变化不在本机网卡上时，优先回退到 TLS 证书 SAN 覆盖的当前私有局域网 IPv4（同时支持 `textbooks.host: "auto"`）；若均不匹配，仅停用手机监听并记录告警，不阻断本地学习工作台与辅导功能激活，点击手机配对时返回明确的当前 IP 差异提示。
+
+- Study 干净构建、类型检查与 `workbooks-phone.spec.ts`、`textbook-queue.spec.ts` 12 项测试通过，父仓库 16 项文档检查与 3 项规范检查全部通过。
+- 公开市场索引与 macOS 日常 `student:3082` 已同步；升级前备份位于 `~/.dsh/backups/study-release-0.5.56-20261217/`，`cordis.yml` 未变且 `dsh-sre restart student` 重启后 `student` 插件正常激活、无激活失败告警，`127.0.0.1:3082` 正常运行。
 
 <a id="study-v0555"></a>
 
