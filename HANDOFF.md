@@ -71,7 +71,7 @@ dsh-creative/
 1. 在目标子模块内修改源码、测试和配套文档。开始时核对该仓库的 remote、分支与未提交改动；新克隆的子模块可能处于 detached HEAD，开发前切换到工作分支。
 2. 各插件独立安装依赖、构建和测试；父仓库批量命令依次调用各插件脚本，任何失败都会停止。技能查看器只编辑两个源码包，由构建生成 `plugin/`，不直接修改生成目录。
 3. 先在子模块提交并推送改动，再在父仓库提交该子模块路径的指针更新。父仓库提交不会包含子模块内未提交的文件；其他机器应能从远程获取所记录的提交。不要在存在未保存改动时强制更新或重置子模块。
-4. Study `0.5.60` 与项目默认模式 `0.1.12` 单独发布；Oh Story fork 保留自身发布流程和版本；其余原有仓库在统一升级时保持版本一致，核对包清单、锁文件、预构建安装内容和 Release。已发布标签不覆盖；市场插件仓库保留 `dsh-plugin` topic。先发布插件，再按[官方市场文档](https://deepseek-harness.github.io/deepseek-harness/guide/plugin-market)更新 `gh-pages` 索引中的版本、固定提交、安装路径和兼容声明；验证远程安装及详情页后更新日常 profile。
+4. Study `0.5.61` 与项目默认模式 `0.1.12` 单独发布；Oh Story fork 保留自身发布流程和版本；其余原有仓库在统一升级时保持版本一致，核对包清单、锁文件、预构建安装内容和 Release。已发布标签不覆盖；市场插件仓库保留 `dsh-plugin` topic。先发布插件，再按[官方市场文档](https://deepseek-harness.github.io/deepseek-harness/guide/plugin-market)更新 `gh-pages` 索引中的版本、固定提交、安装路径和兼容声明；验证远程安装及详情页后更新日常 profile。
 
 Media Desk fork 在 `winterhuan/dsh-media-desk` 维护，包名为 `@winterhuan/dsh-media-desk`，发布版本为 `2.7.0-winter.24`。双语使用指南随包提供；固定 Git 包包含浏览器产物，安装不运行构建。包的 `typecheck` 为 JavaScript 语法检查，JSX 由构建解析，不提供静态类型检查；开发和验证边界见[包说明](plugins/dsh-media-desk/README.zh.md)。
 
@@ -127,7 +127,7 @@ Windows、macOS、Linux 与 WSL 的统一入口为 `dsh-sre`，安装及原生�
 
 macOS 日常 Web 与 Student profile 已运行在 DSH `0.3.0-rc.1`（Node `24.22.3`），各自安装对应固定远程提交的 `0.3.0-rc.1` 兼容插件（升级前备份位于 `~/.dsh/backups/dsh-0.3.0-rc.1-upgrade-20261213-131956/`）。Web 默认 Standard，保留原 Story 的 `writer` 兼容模式以恢复旧会话；Student 默认学习模式。Web 合并了原全局、Story、Writer、Media 的会话和工作区登记，附件继续使用全局 `~/.dsh/attachments/`，书稿、Wiki 与学习档案沿用原项目路径。迁移备份和文件校验记录位于 `~/.dsh/backups/two-profiles-macos-20261126-225822/`。WSL 的 Story 仍使用独立 profile，配置、存储和备份见 [Story profile 迁移记录](HANDOFF-changelog.md#story-profile-wsl)。
 
-macOS 日常 Student 安装 `@winterhuan/dsh-study@0.5.60`，固定至提交 `b852f5061ae5941a56d4a4d2403817f6ee0a2a54`（见[数学等式与单位判题修复发布记录](#study-v0560)），由 Node `24.22.3` 运行，Jev 接口与密钥、OpenMAIC 授权在「插件 → 内置插件配置 → Study」填写。教材选页后，学习会话展示按教材编排的场景、台词、孩子的动作和作答反馈。用户确认完整要求后，插件上传所选正文和页图并提交制课。课程列表可打开原课堂、读取官方结果和媒体警告；「聊聊这课」与「讲讲这题」将上下文追加到输入框，用户发送后开始辅导。教学卡片、互动工具和幻灯片显示在回复下方。琪琪工作区保留已确认档案和四本教材，首次切换已清理旧学习记录与 Student 学习备份。换包保留原 preset、配置、凭据和记录路径，发布与保留校验见 [Study 发布记录](HANDOFF-changelog.md#study-mistake-notebooks)。管理网页保持 `127.0.0.1:3082`，同一进程通过 `textbooks.host: auto` 自动监听当前私有局域网 IPv4 的 `3082` 端口并广播 `_dsh-student._tcp` mDNS 服务（子网 SAN 证书 `~/.dsh/student-textbook-tls/cert-192.168.1.0-24-20261217.pem`）；配对、Markdown 校对与原图保存见 [Student 包说明](plugins/dsh-study/README.zh.md)。
+macOS 日常 Student 安装 `@winterhuan/dsh-study@0.5.61`，固定至提交 `f7cea1f782021ad82d0f27a084863ff820c77307`（见[三科节奏追踪与课外阅读库发布记录](#study-v0561)），由 Node `24.22.3` 运行，Jev 接口与密钥、OpenMAIC 授权在「插件 → 内置插件配置 → Study」填写。教材选页后，学习会话展示按教材编排的场景、台词、孩子的动作和作答反馈。用户确认完整要求后，插件上传所选正文和页图并提交制课。课程列表可打开原课堂、读取官方结果和媒体警告；「聊聊这课」与「讲讲这题」将上下文追加到输入框，用户发送后开始辅导。教学卡片、互动工具和幻灯片显示在回复下方。琪琪工作区保留已确认档案和四本教材，首次切换已清理旧学习记录与 Student 学习备份。换包保留原 preset、配置、凭据和记录路径，发布与保留校验见 [Study 发布记录](HANDOFF-changelog.md#study-mistake-notebooks)。管理网页保持 `127.0.0.1:3082`，同一进程通过 `textbooks.host: auto` 自动监听当前私有局域网 IPv4 的 `3082` 端口并广播 `_dsh-student._tcp` mDNS 服务（子网 SAN 证书 `~/.dsh/student-textbook-tls/cert-192.168.1.0-24-20261217.pem`）；配对、Markdown 校对与原图保存见 [Student 包说明](plugins/dsh-study/README.zh.md)。
 
 Windows 日常 Student 使用 Study `0.5.51`，见[智能伙伴发布记录](#study-v0551)。本机尚未配置 `student-preview`。已有预览环境使用 `~/.dsh/profiles/student-preview/start-preview.sh`（3084），设置独立 `DSH_HOME`，会话副本位于该 profile 的 `data/`，学习记录副本位于 `runtime/student-records/`。预览数据不能链接到日常 profile，见[预览隔离问题记录](HANDOFF-problems.md#study-preview-isolation)。
 
@@ -280,6 +280,13 @@ tmp=$(mktemp -d) && git -C upstream archive dsh-v0.2.2-rc.1 .agents/skills | tar
 | Jev 审核或独立 Node 探测返回 451 | 先按[本机网络排障](HANDOFF-problems.md#问题-14本机环境问题)核对 HTTP 代理；独立 Node 用 `--use-env-proxy` 复测，勿直接改换审核模型 |
 
 ## 12. 本机环境变更记录
+
+<a id="study-v0561"></a>
+
+2026-12-19，Study [0.5.61](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.61)（`f7cea1f`）已合并至 `main` 并发布。新增三科节奏追踪（「数学 · 透」4 阶段变式吃透漏斗与一键数学变式卷、「英语 · 勤」近 7 天不断线打卡与 5 分钟磨耳朵保底、「语文 · 堆」阅读量统计与练习册 62 篇拓展短文汇总），并在知识库新增「课外阅读」标签页：内置整本实体书在读书架与《快乐读书吧》分级书单、支持 `.md`/`.txt` 多文件批量导入与多故事自动拆分的私家短文库、复用 `ChineseRubyText` 拼音显隐／朗读／划词入字词本的沉浸阅读器，以及 5 大体裁均衡分析与按年级分层的「聊书 2 分钟」。
+
+- Study 干净构建（`lib/client.js` 为 `1.38 MB`、`reading-library` 独立懒加载 chunk）、类型检查与 97 个测试文件 717 项测试全部通过，父仓库 16 项文档检查与 3 项规范检查全部通过；隔离 `student-preview` 亮色／暗色双主题端到端验收与日常 `student:3082` 只读真实浏览器验收通过。
+- 公开市场索引与 macOS 日常 `student:3082` 已同步；升级前备份位于 `~/.dsh/backups/study-release-0.5.61-20261219/`，换包后 `cordis.yml` 与 `cordis.patch.yml` 与备份逐字节一致，`dsh-sre restart student` 重启后同时监听 `127.0.0.1:3082` 与 `192.168.1.3:3082`，启动日志无异常。
 
 <a id="study-v0560"></a>
 
