@@ -1,6 +1,6 @@
 # dsh-creative 开发交接
 
-最后更新：2026-12-17。
+最后更新：2026-12-20。
 
 本仓库统一管理 9 个独立 DSH 插件仓库、开发检查和交接文档，均已有发布包；Superagent 保留研究原型定位。插件源码仅在 `plugins/` 下的 Git 子模块中维护，父仓库记录各子模块的固定提交；本机 DSH 继续安装 GitHub 远程发布包。
 
@@ -71,7 +71,7 @@ dsh-creative/
 1. 在目标子模块内修改源码、测试和配套文档。开始时核对该仓库的 remote、分支与未提交改动；新克隆的子模块可能处于 detached HEAD，开发前切换到工作分支。
 2. 各插件独立安装依赖、构建和测试；父仓库批量命令依次调用各插件脚本，任何失败都会停止。技能查看器只编辑两个源码包，由构建生成 `plugin/`，不直接修改生成目录。
 3. 先在子模块提交并推送改动，再在父仓库提交该子模块路径的指针更新。父仓库提交不会包含子模块内未提交的文件；其他机器应能从远程获取所记录的提交。不要在存在未保存改动时强制更新或重置子模块。
-4. Study `0.5.63` 与项目默认模式 `0.1.12` 单独发布；Oh Story fork 保留自身发布流程和版本；其余原有仓库在统一升级时保持版本一致，核对包清单、锁文件、预构建安装内容和 Release。已发布标签不覆盖；市场插件仓库保留 `dsh-plugin` topic。先发布插件，再按[官方市场文档](https://deepseek-harness.github.io/deepseek-harness/guide/plugin-market)更新 `gh-pages` 索引中的版本、固定提交、安装路径和兼容声明；验证远程安装及详情页后更新日常 profile。
+4. Study `0.5.64` 与项目默认模式 `0.1.12` 单独发布；Oh Story fork 保留自身发布流程和版本；其余原有仓库在统一升级时保持版本一致，核对包清单、锁文件、预构建安装内容和 Release。已发布标签不覆盖；市场插件仓库保留 `dsh-plugin` topic。先发布插件，再按[官方市场文档](https://deepseek-harness.github.io/deepseek-harness/guide/plugin-market)更新 `gh-pages` 索引中的版本、固定提交、安装路径和兼容声明；验证远程安装及详情页后更新日常 profile。
 
 Media Desk fork 在 `winterhuan/dsh-media-desk` 维护，包名为 `@winterhuan/dsh-media-desk`，发布版本为 `2.7.0-winter.24`。双语使用指南随包提供；固定 Git 包包含浏览器产物，安装不运行构建。包的 `typecheck` 为 JavaScript 语法检查，JSX 由构建解析，不提供静态类型检查；开发和验证边界见[包说明](plugins/dsh-media-desk/README.zh.md)。
 
@@ -127,7 +127,7 @@ Windows、macOS、Linux 与 WSL 的统一入口为 `dsh-sre`，安装及原生�
 
 macOS 日常 Web 与 Student profile 已运行在 DSH `0.3.0-rc.1`（Node `24.22.3`），各自安装对应固定远程提交的 `0.3.0-rc.1` 兼容插件（升级前备份位于 `~/.dsh/backups/dsh-0.3.0-rc.1-upgrade-20261213-131956/`）。Web 默认 Standard，保留原 Story 的 `writer` 兼容模式以恢复旧会话；Student 默认学习模式。Web 合并了原全局、Story、Writer、Media 的会话和工作区登记，附件继续使用全局 `~/.dsh/attachments/`，书稿、Wiki 与学习档案沿用原项目路径。迁移备份和文件校验记录位于 `~/.dsh/backups/two-profiles-macos-20261126-225822/`。WSL 的 Story 仍使用独立 profile，配置、存储和备份见 [Story profile 迁移记录](HANDOFF-changelog.md#story-profile-wsl)。
 
-macOS 日常 Student 安装 `@winterhuan/dsh-study@0.5.63`，固定至提交 `ca558bfe2bc5f85c121eb6398b5b281ea878bb59`（见[动画微课与本地 MP4 导出发布记录](#study-v0563)），由 Node `24.22.3` 运行，Jev 接口与密钥、OpenMAIC 授权在「插件 → 内置插件配置 → Study」填写。教材选页后，学习会话展示按教材编排的场景、台词、孩子的动作和作答反馈。用户确认完整要求后，插件上传所选正文和页图并提交制课。课程列表可打开原课堂、读取官方结果和媒体警告；「聊聊这课」与「讲讲这题」将上下文追加到输入框，用户发送后开始辅导。教学卡片、互动工具和幻灯片显示在回复下方。琪琪工作区保留已确认档案和四本教材，首次切换已清理旧学习记录与 Student 学习备份。换包保留原 preset、配置、凭据和记录路径，发布与保留校验见 [Study 发布记录](HANDOFF-changelog.md#study-mistake-notebooks)。管理网页保持 `127.0.0.1:3082`，同一进程通过 `textbooks.host: auto` 自动监听当前私有局域网 IPv4 的 `3082` 端口并广播 `_dsh-student._tcp` mDNS 服务（子网 SAN 证书 `~/.dsh/student-textbook-tls/cert-192.168.1.0-24-20261217.pem`）；配对、Markdown 校对与原图保存见 [Student 包说明](plugins/dsh-study/README.zh.md)。
+macOS 日常 Student 安装 `@winterhuan/dsh-study@0.5.64`，固定至提交 `fe557d18a0c0d1695444309cd63276560761f8b4`（见[3D 互动教具与成长生态箱发布记录](#study-v0564)），由 Node `24.22.3` 运行，Jev 接口与密钥、OpenMAIC 授权在「插件 → 内置插件配置 → Study」填写。教材选页后，学习会话展示按教材编排的场景、台词、孩子的动作和作答反馈。用户确认完整要求后，插件上传所选正文和页图并提交制课。课程列表可打开原课堂、读取官方结果和媒体警告；「聊聊这课」与「讲讲这题」将上下文追加到输入框，用户发送后开始辅导。教学卡片、互动工具和幻灯片显示在回复下方。琪琪工作区保留已确认档案和四本教材，首次切换已清理旧学习记录与 Student 学习备份。换包保留原 preset、配置、凭据和记录路径，发布与保留校验见 [Study 发布记录](HANDOFF-changelog.md#study-mistake-notebooks)。管理网页保持 `127.0.0.1:3082`，同一进程通过 `textbooks.host: auto` 自动监听当前私有局域网 IPv4 的 `3082` 端口并广播 `_dsh-student._tcp` mDNS 服务（子网 SAN 证书 `~/.dsh/student-textbook-tls/cert-192.168.1.0-24-20261217.pem`）；配对、Markdown 校对与原图保存见 [Student 包说明](plugins/dsh-study/README.zh.md)。
 
 Windows 日常 Student 使用 Study `0.5.51`，见[智能伙伴发布记录](#study-v0551)。本机尚未配置 `student-preview`。已有预览环境使用 `~/.dsh/profiles/student-preview/start-preview.sh`（3084），设置独立 `DSH_HOME`，会话副本位于该 profile 的 `data/`，学习记录副本位于 `runtime/student-records/`。预览数据不能链接到日常 profile，见[预览隔离问题记录](HANDOFF-problems.md#study-preview-isolation)。
 
@@ -280,6 +280,13 @@ tmp=$(mktemp -d) && git -C upstream archive dsh-v0.2.2-rc.1 .agents/skills | tar
 | Jev 审核或独立 Node 探测返回 451 | 先按[本机网络排障](HANDOFF-problems.md#问题-14本机环境问题)核对 HTTP 代理；独立 Node 用 `--use-env-proxy` 复测，勿直接改换审核模型 |
 
 ## 12. 本机环境变更记录
+
+<a id="study-v0564"></a>
+
+2026-12-20，Study [0.5.64](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.64)（`fe557d1`）已合并至 `main` 并发布，完整落地三期 3D 互动教具与成长生态箱体系（规格见[3D 互动教具与成长生态箱规格](plugins/dsh-study/docs/interactive-3d-spec.zh.md)）：新增确定性 `study_3d_lab` 工具覆盖五类程序化 Three.js 引擎（`cube-net` 正方体展开折叠、`voxel-views` 三视图搭积木、`balance-scale` 3D 物理天平与简易方程、`volume-container` 体积铺块与等底等高圆锥倒水、`scene-diorama` 英语情境寻宝与语文古诗意象点亮），由 Host 从会话调用重建权威规格完成防泄底确定性判题并写入 `practice_attempts`，全量提供等价 2D 无障碍降级；新增共享 3D 渲染底座与双通道 `WebGLSlotManager`（全页活跃 WebGL 上下文 ≤ 2，卡片抢占自动捕获 PNG 静帧快照）；右侧 `LearningRewards` 升级为懒加载 3D 成长生态箱（3 套主题、12 件收藏、伴学角色入驻、8 槽位摆放持久化与 `revision` 乐观锁、三科地标快捷入口、亲子约定纪念旗帜及本机 PNG 快照捕获）；本地练习器 `PracticeRunner` 新增懒加载「5 分钟微探险」载具装配舞台与零 Three.js 的英语自然拼读音节轨、语文偏旁木块拼装工坊（默认折叠，展开诚实记为 `assisted`）；每周回顾小电影新增零虚构「本周成长生态箱」定格场景。
+
+- Study 干净构建（`lib/client.js` 为 `1.47 MB`，Three.js 与 3D 场景均在独立懒加载分包）、类型检查与 109 个测试文件 827 项测试全部通过，父仓库 16 项文档检查与 3 项规范检查全部通过；三阶段隔离真实 DSH + `ego-browser` 端到端实测（含 390px 窄屏、WebGL 槽位抢占与 `webglcontextlost` 降级）及日常 `student:3082` 只读浏览器验收通过。
+- 公开市场索引与 macOS 日常 `student:3082` 已同步；升级前备份位于 `~/.dsh/backups/study-release-0.5.64-20261220/`，换包后 `cordis.yml` 与 `cordis.patch.yml` 与备份逐字节一致，`dsh-sre restart student` 重启后监听 `127.0.0.1:3082`，启动日志无异常，日常学习数据与森林漫游 3D 生态箱及三科地标正常渲染。
 
 <a id="study-v0563"></a>
 
