@@ -218,6 +218,7 @@ async function cmdLaunch(flags) {
 
   const dshHome = resolve(runDir, 'dsh-home')
   const documentsDir = resolve(runDir, 'documents')
+  const wikiDir = resolve(runDir, 'wiki')
   const patchPath = resolve(runDir, 'override.patch.yml')
   const logPath = resolve(runDir, 'dsh.log')
   const loginUrlFile = resolve(runDir, 'login-url.txt')
@@ -225,10 +226,11 @@ async function cmdLaunch(flags) {
 
   mkdirSync(dshHome, { recursive: true })
   mkdirSync(documentsDir, { recursive: true })
+  mkdirSync(wikiDir, { recursive: true })
   mkdirSync(evidenceDir, { recursive: true })
 
   const seedWorkspaceDir = seedWorkspace(documentsDir)
-  const env = { ...process.env, DSH_HOME: dshHome }
+  const env = { ...process.env, DSH_HOME: dshHome, WIKI_PATH: wikiDir }
 
   execFileSync('dsh', ['--profile', 'verify', '--from-default-profile', 'web', '--dump-config'], {
     env,
@@ -243,12 +245,20 @@ async function cmdLaunch(flags) {
     })
   }
 
-  writeFileSync(patchPath, [
+  const patchLines = [
     '- id: workspace-controller',
     '  config:',
     `    documentsDirectory: ${JSON.stringify(documentsDir)}`,
-    '',
-  ].join('\n'))
+  ]
+  if (flags['default-preset']) {
+    patchLines.push(
+      '- id: agent-preset-registry',
+      '  config:',
+      `    default: ${JSON.stringify(flags['default-preset'])}`,
+    )
+  }
+  patchLines.push('')
+  writeFileSync(patchPath, patchLines.join('\n'))
 
   const logFd = openSync(logPath, 'w')
   const child = spawn('dsh', [
@@ -302,6 +312,7 @@ async function cmdLaunch(flags) {
     evidenceDir,
     dshHome,
     documentsDir,
+    wikiDir,
     seedWorkspaceDir,
     patchPath,
     logPath,
