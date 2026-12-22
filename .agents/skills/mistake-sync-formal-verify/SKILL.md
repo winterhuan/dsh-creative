@@ -13,10 +13,10 @@ A change touches verified code if it edits any of the following files or functio
 
 | File | Covered functions | Synced SHA-256 |
 |---|---|---|
-| `plugins/dsh-study/src/student/mistakes/store.ts` | `MistakeStore.{write, recognitionCandidates, endIntake, completeRecognition, upload, cleanup, recover}` | `6d145b7278ee1881500b7e98b9342516b70cc47b4ab74af5dfb3e3736d8bccdc` |
+| `plugins/dsh-study/src/student/mistakes/store.ts` | `MistakeStore.{write, recognitionCandidates, endIntake, completeRecognition, upload, cleanup, recover}` | `82dd7bb1505ecde5b89b3eac14a0f5b95f00314140c4a58d0d7ba55009458b11` |
 | `plugins/dsh-study/src/student/mistakes/service.ts` | `StudentMistakes.{command, parse, upload}` | `5654a3cc9fb87aa4ec25215fb260bfe4a213f3b561d3bccf18c3bb9f2594006d` |
 
-- **Last confirmed baseline:** `dsh-study` release `v0.5.64` (verified against the SHA-256 fingerprints above; `run-formal-verify.mjs` prints current SHA-256 values on every run so drift is immediately visible).
+- **Last confirmed baseline:** `dsh-study` `main` after `MistakeStore.upload` concurrency hardening (verified against the SHA-256 fingerprints above; `run-formal-verify.mjs` prints current SHA-256 values on every run so drift is immediately visible).
 - Advance the baseline release tag and SHA-256 fingerprints in this table **only after** you confirm both `spec/MistakeSyncProtocol.tla` and `scripts/check-real-code.ts` still accurately describe the modified code and pass cleanly.
 
 ## Verified properties (plain language)
@@ -62,7 +62,7 @@ What is verified:
 
 Key assumptions and exclusions (not covered by a pass):
 
-- **Workspace serialization assumption:** Both layers assume every mutating entry point runs inside `StudentRecords.run(workspace, ...)` (`plugins/dsh-study/src/student/records/service.ts`). If future code calls `MistakeStore.upload()` concurrently without `StudentRecords.run()`, `store.ts` re-reads `this.row('batch/' + batchId)!.revision` after `await this.storePhoto(...)` and writes back the pre-await `batch` snapshot, which can silently drop a concurrent page or overwrite a concurrent close.
+- **Workspace serialization & concurrent upload hardening:** `StudentMistakes` serializes mutating commands through `StudentRecords.run(workspace, ...)`, and `MistakeStore.upload()` now re-reads the latest `batch` inside its post-`storePhoto` write transaction so even unserialized concurrent `upload()` calls cannot drop pages, clear `running` state, or reopen a closed batch (verified by `verifyConcurrentUploadInvariants()` in `scripts/check-real-code.ts`).
 - **Not covered:** Phone Android offline queue persistence (`phone/`), OCR model extraction accuracy (`parser.ts`), multi-batch cross-entity queries, filesystem symlink races outside `MistakeStore`, and multi-process access to the same SQLite file.
 
 ## Real bug vs. modeling drift

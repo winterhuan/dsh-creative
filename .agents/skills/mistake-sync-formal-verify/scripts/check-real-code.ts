@@ -590,6 +590,9 @@ async function main() {
     if (res.ok) validTransitions++
   }
 
+  // Verify unserialized concurrent MistakeStore.upload() interleavings against real SQLite
+  await verifyConcurrentUploadInvariants()
+
   const elapsedMs = Date.now() - startMs
   console.log(JSON.stringify({
     ok: true,
@@ -601,6 +604,51 @@ async function main() {
     invariantsChecked: ['I1', 'I2', 'I3', 'I4', 'I5', 'I6'],
     elapsedMs,
   }, null, 2))
+}
+
+async function verifyConcurrentUploadInvariants(): Promise<void> {
+  const workspace = mkdtempSync(join(tmpdir(), 'dsh-mistake-fv-conc-'))
+  const db = new DatabaseSync(':memory:')
+  try {
+    const store = new MistakeStore(db, workspace)
+    const b1 = captureSchema.parse({ id: 'b-conc', title: 'Concurrent', subject: 'math', date: '2026-12-22', closed: false, pages: [] })
+    store.write('batch/b-conc', 0, 'create-conc', b1, () => b1)
+
+    // 1. Two concurrent uploads of distinct pages must preserve both pages
+    await Promise.all([store.upload('b-conc', 'p1', PNG_P1), store.upload('b-conc', 'p2', PNG_P2)])
+    const ids = store.batch('b-conc').pages.map(p => p.id).sort()
+    if (ids.join(',') !== 'p1,p2') {
+      failWithTrace([], 'I6 (ConcurrentUploadNoLostPage)', `expected pages p1,p2 after concurrent uploads, got ${ids.join(',')}`)
+    }
+
+    // 2. Concurrent upload while recognition starts mid-flight must reject without clearing running state
+    const runUpload = store.upload('b-conc', 'p3', PNG_P1)
+    const runRow = store.row('batch/b-conc')!, runBatch = store.batch('b-conc')
+    store.write(runRow.key, runRow.revision, 'rec-conc', {}, () => ({
+      ...runBatch,
+      pages: runBatch.pages.map(p => ({ ...p, state: 'running' as const, requestId: 'rec-conc' })),
+    }))
+    let acceptedDuringRun = false
+    try { await runUpload; acceptedDuringRun = true } catch {}
+    if (acceptedDuringRun || !store.batch('b-conc').pages.every(p => p.state === 'running')) {
+      failWithTrace([], 'I6 (ConcurrentUploadDuringRun)', 'concurrent upload succeeded or cleared running state')
+    }
+
+    // 3. Concurrent upload while batch finishes mid-flight must reject without reopening closed/tombstoned batch
+    const b2 = captureSchema.parse({ id: 'b-fin', title: 'FinishRace', subject: 'math', date: '2026-12-22', closed: false, pages: [] })
+    store.write('batch/b-fin', 0, 'create-fin', b2, () => b2)
+    const closeUpload = store.upload('b-fin', 'p1', PNG_P1)
+    const finRow = store.row('batch/b-fin')!
+    store.endIntake({ action: 'finish', id: 'b-fin', revision: finRow.revision, operationId: 'finish-fin' })
+    let acceptedAfterClose = false
+    try { await closeUpload; acceptedAfterClose = true } catch {}
+    if (acceptedAfterClose || store.row('batch/b-fin')?.value !== null) {
+      failWithTrace([], 'I3 (ConcurrentUploadDuringFinish)', 'concurrent upload succeeded or resurrected finished empty batch')
+    }
+  } finally {
+    db.close()
+    rmSync(workspace, { recursive: true, force: true })
+  }
 }
 
 main().catch(error => {
