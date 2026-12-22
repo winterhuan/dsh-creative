@@ -22,4 +22,4 @@ Status: implemented
 
 ## Consequences
 
-建议顺序新增 `prerequisite-gap` 一档（位于到期错题之后、直接教学之前），前置目标补完自动回落；复习排期对反复答错更保守，巩固卷对复发错因先换情境。三科 347 条前置关系全部可用，跨年级范围不受影响。学习顺序与建议规则仍归[知识地图决策](../feature/2026-10-12-student-knowledge-map.zh.md)；仓库与真实 DSH 验证归 [HANDOFF.md](../../../../HANDOFF.md) 所有。
+建议顺序新增 `prerequisite-gap` 一档（位于到期错题之后、直接教学之前），前置目标补完自动回落；复习排期对反复答错更保守，巩固卷对复发错因先换情境。三科 347 条前置关系全部可用，跨年级范围不受影响。学习顺序与建议规则仍归[知识地图决策](../feature/2026-10-12-student-knowledge-map.zh.md)；仓库与真实 DSH 验证归 [工作区与开发参考](../../../../docs/developer/workspace.zh.md#verification) 所有。

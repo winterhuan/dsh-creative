@@ -28,4 +28,4 @@ The read path is layered by cost: `studyStore` caches the parsed, validated, rep
 
 On a synthetic state of 3000 attempts and 200 mistakes, a full dashboard with a cross-grade scope costs about 17 ms while an unchanged poll costs about 0.1 ms of server work and no longer ships the whole knowledge map (previously 60–80 KB every three seconds). Cross-grade check-ins no longer schedule re-probes for weak objectives, matching the recommendation rule that teaching stays on the goal. The conditional response is invisible to the model tools; `study_status` output is unchanged.
 
-The HTML worksheet and single figure source are recorded in the [worksheet note](2026-10-25-student-worksheet-html.md); repository and real-DSH verification belong to [HANDOFF.md](../../../../HANDOFF.md).
+The HTML worksheet and single figure source are recorded in the [worksheet note](2026-10-25-student-worksheet-html.md); repository and real-DSH verification belong to the [workspace verification reference](../../../../docs/developer/workspace.md#verification).

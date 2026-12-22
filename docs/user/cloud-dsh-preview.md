@@ -39,7 +39,7 @@ The preview uses the following independent cloud installation. Its plugin links 
 | DSH service | `winter` user systemd, `dsh-preview.service` |
 | Proxy | System Nginx, `127.0.0.1:3080` → DSH `127.0.0.1:3081` |
 
-The machine was created with `--no-vault`. No Mac provider keys, browser logins or daily documents were imported. Plugin source and installation directories remain owned by the [HANDOFF source map](../../HANDOFF.md#开发目录与源码归属).
+The machine was created with `--no-vault`. No Mac provider keys, browser logins or daily documents were imported. Plugin source and installation directories remain owned by the [workspace source map](../developer/workspace.md#source-map).
 
 <a id="operations"></a>
 ## Operations and authenticated entry

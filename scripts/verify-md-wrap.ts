@@ -16,7 +16,7 @@ import { isUpstreamManagedPluginPath } from './plugin-workspaces.ts'
 
 const root = resolve(import.meta.dirname, '..')
 
-/** Files to check: doc-typecheck's scope, system-prompt expected outputs, the AGENTS.md pair, and HANDOFF.md. */
+/** Files to check: doc-typecheck's scope, system-prompt expected outputs, and the AGENTS.md pair. */
 const PATTERNS = [
   'README.md',
   'README.zh.md',
@@ -30,7 +30,6 @@ const PATTERNS = [
   'AGENTS.md',
   'plugins/AGENTS.md',
   'snapshots/AGENTS.md',
-  'HANDOFF.md',
 ]
 
 /** A located hard-wrap: a prose paragraph spanning more than one source line. */

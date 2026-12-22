@@ -24,4 +24,4 @@ Status: implemented
 
 ## Consequences
 
-纯重构，129 项测试数量与内容不变地重分布到 11 个文件并通过；客户端 bundle 体积基本不变（4.61 MB）。读路径缓存与掌握度统一的决策见[读路径决策](2026-10-25-student-read-path.zh.md)，练习单网页化见[同名决策](2026-10-25-student-worksheet-html.zh.md)；仓库与真实 DSH 验证归 [HANDOFF.md](../../../../HANDOFF.md) 所有。
+纯重构，129 项测试数量与内容不变地重分布到 11 个文件并通过；客户端 bundle 体积基本不变（4.61 MB）。读路径缓存与掌握度统一的决策见[读路径决策](2026-10-25-student-read-path.zh.md)，练习单网页化见[同名决策](2026-10-25-student-worksheet-html.zh.md)；仓库与真实 DSH 验证归 [工作区与开发参考](../../../../docs/developer/workspace.zh.md#verification) 所有。

@@ -23,7 +23,7 @@ description: "在 Linux 检查 dsh-creative，通过云端 DSH 验证插件，�
 <a id="prepare"></a>
 ## 准备检出
 
-准备可通过 SSH 访问的 Instabox 账号，以及[预览参考](../user/cloud-dsh-preview.zh.md#environment)中的工具链。除标明在 Mac 执行的命令外，以下命令均在云端 shell 运行。修改插件源码前先读 [HANDOFF.md](../../HANDOFF.md)。
+准备可通过 SSH 访问的 Instabox 账号，以及[预览参考](../user/cloud-dsh-preview.zh.md#environment)中的工具链。除标明在 Mac 执行的命令外，以下命令均在云端 shell 运行。修改插件源码前先查[工作区与开发参考](workspace.zh.md)。
 
 在 Mac 进入现有机器。若它由人工暂停，先恢复机器。
 
@@ -51,7 +51,7 @@ git submodule status --recursive
 git -c url.https://github.com/.insteadOf=git@github.com: submodule update --init --recursive --depth 1 --filter=blob:none
 ```
 
-现有验收脚本只检查 `/data/workspace/dsh-creative`，不会拉取或切换提交。验收其他检出时，在对应目录安装依赖并运行根命令，再按 [HANDOFF 第 5 节](../../HANDOFF.md#5-在-dsh-中安装调试和移除)将预览指向该检出构建的包。预览仍加载其他检出时，不能验收新版本。
+现有验收脚本只检查 `/data/workspace/dsh-creative`，不会拉取或切换提交。验收其他检出时，在对应目录安装依赖并运行根命令，再按[本地安装与隔离验证](workspace.zh.md#verification)将预览指向该检出构建的包。预览仍加载其他检出时，不能验收新版本。
 
 <a id="checks"></a>
 ## 运行 Linux 检查
@@ -63,7 +63,7 @@ git -c url.https://github.com/.insteadOf=git@github.com: submodule update --init
 cat /data/workspace/acceptance/results.tsv
 ```
 
-脚本按以下顺序使用冻结锁文件运行，首个失败会终止执行。根命令调用该检出中注册的每个插件仓库，并检查父仓库工具；验收前需解决的集成失败见 [HANDOFF](../../HANDOFF.md#4-开发命令与构建流程)。
+脚本按以下顺序使用冻结锁文件运行，首个失败会终止执行。根命令调用该检出中注册的每个插件仓库，并检查父仓库工具；验收前需解决的集成失败见[开发命令与构建流程](workspace.zh.md#commands)。
 
 ```sh
 pnpm install --frozen-lockfile

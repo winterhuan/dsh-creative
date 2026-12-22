@@ -24,4 +24,4 @@ Status: implemented
 
 ## Consequences
 
-家长核对从逐题降为「一次批量＋少数抽查」；状态文件不再携带派生字段，读路径重放成为唯一事实源；学期切换在同一工作区内闭环，证据导出可长期留存。真实使用中的批量确认与归档操作需家长各走一遍验证（HANDOFF 记录归属）。批改与归档边界见本记录；练习单与读路径见[同名决策](../simplification/2026-10-25-student-worksheet-html.zh.md)与[读路径决策](../simplification/2026-10-25-student-read-path.zh.md)；仓库与真实 DSH 验证归 [HANDOFF.md](../../../../HANDOFF.md) 所有。
+家长核对从逐题降为「一次批量＋少数抽查」；状态文件不再携带派生字段，读路径重放成为唯一事实源；学期切换在同一工作区内闭环，证据导出可长期留存。真实使用中的批量确认与归档操作需家长各走一遍验证（验证流程见工作区参考）。批改与归档边界见本记录；练习单与读路径见[同名决策](../simplification/2026-10-25-student-worksheet-html.zh.md)与[读路径决策](../simplification/2026-10-25-student-read-path.zh.md)；仓库与真实 DSH 验证归 [工作区与开发参考](../../../../docs/developer/workspace.zh.md#verification) 所有。

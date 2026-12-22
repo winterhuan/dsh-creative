@@ -20,9 +20,8 @@ Each fact has one home: the tier whose job it is; elsewhere, link there.
 |---|---|---|
 | Root `AGENTS.md` | Standing orders: rules an agent needs in context in every session, one to three lines each, linking its home | Stories, worked examples, situational procedures, anything restated from a linked home |
 | Subtree `AGENTS.md` (`docs/`, `.agents/notes/`) | Orders specific to that subtree | Repo-wide rules the root file already carries |
-| [HANDOFF.md](../HANDOFF.md) | Parent and plugin submodule layout, command dispatch, DSH integration, and the upgrade checklist | Decision rationale (→ Agent Notes), per-package contracts (→ package READMEs), upstream behavior (→ the `upstream/` submodule's documentation) |
-| [HANDOFF-problems.md](../HANDOFF-problems.md) | Worked problems: symptom, cause, fix | Current state (→ HANDOFF.md) |
-| [HANDOFF-changelog.md](../HANDOFF-changelog.md) | Dated local environment changes | Standing procedure (→ HANDOFF.md) |
+| [developer/workspace.md](developer/workspace.md) | Parent and plugin submodule layout, command dispatch, isolated verification, dependency policy, upstream copy tracking, and troubleshooting | Dated release history (→ Git tags and GitHub Releases), decision rationale (→ Agent Notes), per-package contracts (→ package READMEs), upstream behavior (→ `upstream/`) |
+| [ops/dsh-sre/README.md](../ops/dsh-sre/README.md) | Cross-platform daily DSH service commands, ports, LAN TLS setup, and local profile data locations | Plugin source rules (→ `developer/workspace.md`) |
 | [Agent Notes](../.agents/notes/README.md) | Active decision records: the why, what-was-given-up, and required verification; `implemented/` notes describe shipped reality in present tense | Migration plans, acceptance-task checklists, fixture walkthroughs, and spec-speak ("should…") once the decision has shipped; archived notes are frozen history, never current authority |
 | [subsystems/](subsystems/README.md) | One reference page per subsystem: the seams a subsystem owns and their trust boundaries | Behavior narration, per-package detail (→ package READMEs) |
 | [Persistence changes](persistence-changes/2026-09-19-creative-source-kind.md) | Type-change acknowledgements for persisted Creative data | Behavior-only changes; current runtime contracts |
@@ -30,7 +29,7 @@ Each fact has one home: the tier whose job it is; elsewhere, link there.
 | Skills (`.agents/skills/`) | Reusable workflows and specialized decision standards | Product and runtime contracts (→ docs or source) |
 | The `upstream/` submodule | DSH's own architecture, subsystem, testing and cookbook documentation at the pinned version; link there instead of restating it | Anything about this repository |
 
-Placement: rationale → Agent Notes; repository state and procedures → `HANDOFF.md`; subsystem seams → subsystems; package contracts → READMEs; standing orders → root `AGENTS.md` with a rationale link.
+Placement: rationale → Agent Notes; repository layout and build procedures → `docs/developer/workspace.md`; daily service operations → `ops/dsh-sre/README.md`; subsystem seams → subsystems; package contracts → READMEs; standing orders → root `AGENTS.md` with a rationale link.
 
 ## Writing rules
 
@@ -54,7 +53,7 @@ When the gate goes red:
 
 Ceilings are guardrails, not reduction targets. At or below target, retain at least 5% headroom; above target, freeze the ceiling until relocation or condensation brings the document under target. Lower a ceiling only when the document still has room. Review governs unbudgeted tiers.
 
-The count is `wc -w`, so it measures whitespace-delimited tokens. A Chinese document writes most of a sentence without spaces, so its count runs several times below the English count of the same content: the ceilings for the Chinese root `AGENTS.md` and `HANDOFF.md` are calibrated against their own measured size, not against an English tier target.
+The count is `wc -w`, so it measures whitespace-delimited tokens. A Chinese document writes most of a sentence without spaces, so its count runs several times below the English count of the same content: the ceiling for the Chinese root `AGENTS.md` is calibrated against its own measured size, not against an English tier target.
 
 ## The slop checklist
 

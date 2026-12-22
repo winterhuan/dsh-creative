@@ -24,4 +24,4 @@ Status: implemented
 
 ## Consequences
 
-地图目标行与详情卡可见 n/3 进度，家长页多一张本周小结卡；非地图标签的载荷不再携带整册地图，切换标签的全量拉取显著变轻。周报数字描述证据、不评价能力，与既有边界一致。可见性与载荷决策见本记录；读路径缓存见[读路径决策](../simplification/2026-10-25-student-read-path.zh.md)；仓库与真实 DSH 验证归 [HANDOFF.md](../../../../HANDOFF.md) 所有。
+地图目标行与详情卡可见 n/3 进度，家长页多一张本周小结卡；非地图标签的载荷不再携带整册地图，切换标签的全量拉取显著变轻。周报数字描述证据、不评价能力，与既有边界一致。可见性与载荷决策见本记录；读路径缓存见[读路径决策](../simplification/2026-10-25-student-read-path.zh.md)；仓库与真实 DSH 验证归 [工作区与开发参考](../../../../docs/developer/workspace.zh.md#verification) 所有。

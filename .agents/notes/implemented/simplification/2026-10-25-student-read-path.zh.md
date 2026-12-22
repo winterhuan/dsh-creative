@@ -28,4 +28,4 @@ Status: implemented
 
 3000 条作答、200 条错题的合成状态下，带跨年级范围的完整 dashboard 约 17ms，未变化轮询的服务端开销约 0.1ms 且不再携带整份知识地图载荷（此前每 3 秒约 60–80KB）。跨年级摸底对薄弱目标不再排复测样本，与今日建议的「需要教学就停在目标上」一致。条件响应对模型工具不可见；`study_status` 的返回不变。
 
-练习单网页化与图形单源见[同名决策](2026-10-25-student-worksheet-html.zh.md)；仓库与真实 DSH 验证归 [HANDOFF.md](../../../../HANDOFF.md) 所有。
+练习单网页化与图形单源见[同名决策](2026-10-25-student-worksheet-html.zh.md)；仓库与真实 DSH 验证归 [工作区与开发参考](../../../../docs/developer/workspace.zh.md#verification) 所有。

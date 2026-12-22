@@ -29,7 +29,6 @@ const PATTERNS = [
   'plugins/*/packages/*/*/*.md',
   'AGENTS.md',
   '.agents/skills/**/*.md',
-  'HANDOFF.md',
 ]
 
 /**

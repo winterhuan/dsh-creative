@@ -24,4 +24,4 @@ Panel permissions are declarative: `src/actions.ts` declares `Record<Command['ac
 
 ## Consequences
 
-A pure refactor: 129 tests pass unchanged, redistributed across 11 files, and the client bundle stays effectively the same size (4.61 MB). The cached read path and one mastery rule are recorded in the [read-path note](2026-10-25-student-read-path.md) and the HTML worksheet in the [worksheet note](2026-10-25-student-worksheet-html.md); repository and real-DSH verification belong to [HANDOFF.md](../../../../HANDOFF.md).
+A pure refactor: 129 tests pass unchanged, redistributed across 11 files, and the client bundle stays effectively the same size (4.61 MB). The cached read path and one mastery rule are recorded in the [read-path note](2026-10-25-student-read-path.md) and the HTML worksheet in the [worksheet note](2026-10-25-student-worksheet-html.md); repository and real-DSH verification belong to the [workspace verification reference](../../../../docs/developer/workspace.md#verification).

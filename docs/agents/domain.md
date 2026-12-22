@@ -16,7 +16,7 @@ Use a single context for the parent repository. Read its domain vocabulary and e
 
 ## Read before exploring
 
-Start with [HANDOFF.md](../../HANDOFF.md) to locate the owning plugin. Read the root `GLOSSARY.md` if present; inside a plugin repository, also read its instructions and relevant domain docs. Missing glossaries are skipped silently and created only when a term is actually resolved.
+Start with the [workspace reference](../developer/workspace.md#source-map) to locate the owning plugin. Read the root `GLOSSARY.md` if present; inside a plugin repository, also read its instructions and relevant domain docs. Missing glossaries are skipped silently and created only when a term is actually resolved.
 
 Read relevant active decisions and proposals under `.agents/notes/` using the [Agent Note rules](../../.agents/notes/README.md). Implemented notes describe shipped decisions; proposed notes describe intended work. Archived notes are frozen history, not current authority.
 

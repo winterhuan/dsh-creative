@@ -1,0 +1,34 @@
+# Bilingual-pair consistency record for workspace.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/developer/workspace.md
+/:
+  en: e13df9e4ff5a866e
+  zh: 4edbca2f52ac0b2d
+/workspace-and-developer-reference:
+  en: 2aa9484eeadf7d57
+  zh: 5e5ce32f4830a7be
+/workspace-and-developer-reference/summary:
+  en: 9636c03423432276
+  zh: 98870488be034892
+/workspace-and-developer-reference/table-of-contents:
+  en: e918e90dc6e318c9
+  zh: 33fca388bfc996ad
+/workspace-and-developer-reference/submodules-and-source-ownership:
+  en: f19fee41855e7765
+  zh: e1a8a8789d298bfb
+/workspace-and-developer-reference/build-commands-and-development-workflow:
+  en: 5017fdb669e0ba92
+  zh: 9ff3728b1b05c257
+/workspace-and-developer-reference/local-dsh-installation-and-isolated-verification:
+  en: 73dcf08dbbb2aa9d
+  zh: d2c3b618436f9c95
+/workspace-and-developer-reference/dependency-policy-and-upgrade-checklist:
+  en: 3290221f6b6d2ca0
+  zh: bb5141d5ab69c481
+/workspace-and-developer-reference/upstream-copies-and-local-modifications:
+  en: a94640a876d0c2e5
+  zh: 3ed2f10a3cb28529
+/workspace-and-developer-reference/local-troubleshooting:
+  en: 24d57055f1c10b82
+  zh: 8d434807a0d974ec

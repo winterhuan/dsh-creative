@@ -20,4 +20,4 @@ Status: implemented
 
 ## Consequences
 
-工具定义常驻上下文明显缩短（`change` 描述约 1300 → 330 字符），模型行为规则单点维护于 study 技能。提示质量依赖真实模型按阶梯执行，需要一次真实学习会话抽查（HANDOFF 记录验证归属）；单测覆盖阶梯推导与 elements 输出。教学规则决策仍归[学习系统决策](../feature/2026-10-05-student-learning.zh.md)；仓库与真实 DSH 验证归 [HANDOFF.md](../../../../HANDOFF.md) 所有。
+工具定义常驻上下文明显缩短（`change` 描述约 1300 → 330 字符），模型行为规则单点维护于 study 技能。提示质量依赖真实模型按阶梯执行，需要一次真实学习会话抽查（验证流程见工作区参考）；单测覆盖阶梯推导与 elements 输出。教学规则决策仍归[学习系统决策](../feature/2026-10-05-student-learning.zh.md)；仓库与真实 DSH 验证归 [工作区与开发参考](../../../../docs/developer/workspace.zh.md#verification) 所有。

@@ -23,7 +23,7 @@ Check a fixed `dsh-creative` checkout on Linux, then verify its built plugins in
 <a id="prepare"></a>
 ## Prepare the checkout
 
-Use an Instabox account with SSH access and the toolchain listed in the [preview reference](../user/cloud-dsh-preview.md#environment). All commands below run in the cloud shell unless marked as Mac commands. Read [HANDOFF.md](../../HANDOFF.md) before changing plugin source.
+Use an Instabox account with SSH access and the toolchain listed in the [preview reference](../user/cloud-dsh-preview.md#environment). All commands below run in the cloud shell unless marked as Mac commands. Read the [workspace reference](workspace.md) before changing plugin source.
 
 From the Mac, enter the existing machine. If it was manually suspended, resume it first.
 
@@ -51,7 +51,7 @@ Initialize missing submodules through HTTPS; the parent upstream URL uses SSH by
 git -c url.https://github.com/.insteadOf=git@github.com: submodule update --init --recursive --depth 1 --filter=blob:none
 ```
 
-The existing acceptance script checks only `/data/workspace/dsh-creative`; it does not fetch or switch commits. For another checkout, initialize dependencies and run the root commands there, then point the preview at that checkout's built packages using [HANDOFF section 5](../../HANDOFF.md#5-在-dsh-中安装调试和移除). Do not accept a new revision while the preview still loads another checkout.
+The existing acceptance script checks only `/data/workspace/dsh-creative`; it does not fetch or switch commits. For another checkout, initialize dependencies and run the root commands there, then point the preview at that checkout's built packages using the [local verification steps](workspace.md#verification). Do not accept a new revision while the preview still loads another checkout.
 
 <a id="checks"></a>
 ## Run Linux checks
@@ -63,7 +63,7 @@ Archive previous evidence outside `/data/workspace/acceptance` before reusing th
 cat /data/workspace/acceptance/results.tsv
 ```
 
-The script runs the following sequence with a frozen lockfile and stops on the first failure. The root commands dispatch into every plugin repository registered in the checkout and include the parent tools; use [HANDOFF](../../HANDOFF.md#4-开发命令与构建流程) to identify integration failures that need resolution before acceptance.
+The script runs the following sequence with a frozen lockfile and stops on the first failure. The root commands dispatch into every plugin repository registered in the checkout and include the parent tools; use the [build workflow reference](workspace.md#commands) to identify integration failures that need resolution before acceptance.
 
 ```sh
 pnpm install --frozen-lockfile

@@ -23,12 +23,12 @@ A plugin path change affects `.gitmodules`, parent documentation and check disco
 | Package source or tests | the owning Vitest file, then `pnpm test` when a shared contract changed |
 | Host source that Client source imports | `pnpm run typecheck` — the Client face compiles against the Host face's generated declarations |
 | A `@Remote` method, `TypertRemoteService`, or `bindTypertRemote` | `pnpm run build:host`, which regenerates the typert artifacts the Client face consumes |
-| Client browser code | `pnpm run build`, then load the plugin in a real dsh (HANDOFF.md section 5) — unit tests do not cover browser behavior |
+| Client browser code | `pnpm run build`, then load the plugin in a real dsh (`docs/developer/workspace.md#verification`) — unit tests do not cover browser behavior |
 | `package.json`, `exports`, `cordis.patch.yml`, or build configuration | `pnpm run build`, then install into a profile and check the synthesized configuration |
 | Markdown, Agent Notes, or README contracts | `pnpm run doc-sync` |
 | Client UI copy, exported JSDoc, or a new type assertion | `pnpm run hygiene` |
 | Repository scripts under `scripts/` | `pnpm run typecheck`, which includes `tsconfig.scripts.json` |
-| A DSH dependency version | the full sequence plus a real-dsh install (HANDOFF.md section 9) |
+| A DSH dependency version | the full sequence plus a real-dsh install (`docs/developer/workspace.md#dependency-policy`) |
 
 Pass Vitest file and name filters directly after the script name; do not insert a standalone `--`, which reaches Vitest and can disable `-t` filtering:
 

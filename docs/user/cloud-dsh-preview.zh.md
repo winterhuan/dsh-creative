@@ -39,7 +39,7 @@ description: "查找和操作现有 Instabox DSH 预览，核对 HTTPS 代理配
 | DSH 服务 | `winter` 的用户 systemd，`dsh-preview.service` |
 | 代理 | 系统 Nginx，`127.0.0.1:3080` → DSH `127.0.0.1:3081` |
 
-机器创建时使用了 `--no-vault`，未导入 Mac 的提供商密钥、浏览器登录态或日常文稿。插件源码与安装目录以 [HANDOFF 源码映射](../../HANDOFF.md#开发目录与源码归属)为准。
+机器创建时使用了 `--no-vault`，未导入 Mac 的提供商密钥、浏览器登录态或日常文稿。插件源码与安装目录以[工作区源码归属](../developer/workspace.zh.md#source-map)为准。
 
 <a id="operations"></a>
 ## 操作与登录入口

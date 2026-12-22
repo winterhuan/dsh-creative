@@ -16,7 +16,7 @@
 
 ## 探索前读取
 
-先读 [HANDOFF.md](../../HANDOFF.md)，定位所属插件。根目录存在 `GLOSSARY.md` 时读取它；进入插件仓库后，同时读取该仓库的指令及相关领域文档。缺少词汇表时静默跳过，只有确实确定了术语才创建。
+先查[工作区与开发参考](../developer/workspace.zh.md#source-map)定位所属插件。根目录存在 `GLOSSARY.md` 时读取它；进入插件仓库后，同时读取该仓库的指令及相关领域文档。缺少词汇表时静默跳过，只有确实确定了术语才创建。
 
 按 [Agent Note 规则](../../.agents/notes/README.zh.md)读取 `.agents/notes/` 中相关的现役决策与提案。implemented 笔记描述已交付决策；proposed 笔记描述计划中的工作。archived 笔记是冻结历史，不作为当前权威。
 

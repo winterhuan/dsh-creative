@@ -14,7 +14,7 @@ Community DSH plugins cover parts of this workflow. Hypit supplies an executable
 
 Build an independent DSH short-drama plugin. It owns authored drama content, episode canvases, production intentions and user selections; DSH supplies native chat and agent execution; a narrow Hypit adapter supplies media execution, timing, composition and saved Results. Use the user's local NewAPI as the initial model gateway after verifying each media protocol. This is a proposal for a local workbench; no plugin or Hypit integration has been implemented or validated by this research.
 
-Keep the initial implementation to one Host and one Client in a new plugin repository under `plugins/`, following the [repository ownership and dependency policy](../../../../HANDOFF.md). Keep DSH dependencies at `0.2.2-rc.1`. Separate content operations, Hypit adaptation and Client presentation into modules; split packages only when an independently used API requires it.
+Keep the initial implementation to one Host and one Client in a new plugin repository under `plugins/`, following the [repository ownership and dependency policy](../../../../docs/developer/workspace.md#dependency-policy). Keep DSH dependencies at `0.2.2-rc.1`. Separate content operations, Hypit adaptation and Client presentation into modules; split packages only when an independently used API requires it.
 
 The first complete deliverable is one real 30–60 second vertical episode with reusable character references, several shots, dialogue, subtitles, preview and MP4 export. First validate the interface, media protocols and one-shot revision cycle in the acceptance order below. Expand to more providers, episodes and automation only after the episode proves the ownership and recovery rules.
 

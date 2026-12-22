@@ -7,7 +7,7 @@
 - `dsh-sre` 安装在 `~/.local/bin/`，用于查看各 profile 状态并统一启停。Windows 在此目录和 `~/.dsh/bin/` 生成 `.cmd` 入口；用户 PATH 中缺少 `~/.local/bin/` 时需补上。
 - 使用 Node.js `24.22.3`，可用 `node -v` 核对。macOS 从 `~/.nvm/versions/node/v24.22.3/bin` 加载 Node.js 和 DSH。
 - 各平台使用 `dsh-web`（即 `dsh-webctl`）管理合并后的 Web 服务。安装器备份并移除 Story、Media、Writer、Antfarm 的独立命令，保留历史数据。各平台 Web、Student、Superagent 的端口分别为 3080、3082、3088。
-- Windows、Linux 和 WSL 共用 `dsh-service`，端口见 [HANDOFF](../../HANDOFF.md#independent-service-profiles)。
+- Windows、Linux 和 WSL 共用 `dsh-service`，统一对应 `web:3080`、`student:3082`、`superagent:3088`。
 - Windows 在当前检出包含博客构建产物和 Vite 依赖时另提供端口 4173 的 `dsh-blog`；日常组未另行选择服务时，`dsh-sre` 将它纳入 `all`。
 
 从旧端口升级时，先用旧命令停止 Student 和 Superagent，避免两个服务争用 3082。Linux／WSL 还需同步修改 systemd 用户服务的监听端口。
@@ -37,3 +37,12 @@ Windows 的 Web 和 Student 默认使用本机回环地址和 HTTP。需要局�
 可选的 `dailyProfiles` 数组将默认状态和所有显式 `all` 操作限制到日常组，例如 `["web", "student"]`。Windows 读取 `~/.dsh/services/windows-config.json`，默认 `url` 也使用该组；macOS 和 Linux 读取 `~/.dsh/services/config.json`。每个名称必须指向已安装的受管 profile，且不能重复。未设置时保留原有的全部服务范围。`list` 标明受管入口为日常或按需；按需服务可指定名称操作，例如 `dsh-sre start superagent`。重新安装命令会保留日常组。此配置不改变登录自启动，其他 profile 的 launchd 或 systemd 自启动需单独关闭。
 
 Windows 在 `~/.dsh/services/windows-config.json` 记录已安装的 Node 可执行文件、DSH CLI 和仓库检出。安装器默认自动发现这些路径，位置不同时可传入 `--node`、`--dsh-cli` 或 `--repository`；更换 Node 安装后需重新安装命令。运行记录 `windows-<profile>.json` 在状态查询或停止前核对可执行文件、参数和进程创建时间；临时控制器的旧记录仅在可执行文件和参数匹配时接受。重复启动已有受管进程不会另启进程，端口被占用时在替换日志前失败。Windows 停止受管进程树，日志写入 `~/.dsh/logs/` 下的 `windows-<profile>.log` 和 `windows-<profile>.error.log`；已停止的服务不会从旧日志返回登录令牌。服务手动启动，安装器不创建登录任务或 Windows 服务。
+
+<a id="independent-service-profiles"></a>
+## 日常 profile 数据与证书位置
+
+- **日常服务组**：Windows 日常运行 `web`（`3080`）与 `student`（`3082`）（`~/.dsh/services/windows-config.json`）；macOS 经 LaunchAgent 登录自启 `web`（`3080`）、`student`（`3082`）与 `superagent`（`3088`）（`~/.dsh/services/config.json`）。重启会轮换令牌，更新后硬刷新浏览器。
+- **Web（`3080`）**：会话与工作区登记位于 `~/.dsh/profiles/web/data/`，公共附件位于 `~/.dsh/attachments/`，Media Desk 元数据位于 `~/.dsh/media-desk/`，作品目录位于 `~/wiki/notes/`。
+- **Student（`3082`）**：会话位于 `~/.dsh/profiles/student/data/`，macOS 学习档案位于 `/Users/winter/workspace/qiqiStudy/.study/`，`textbooks.host: auto`（`_dsh-student._tcp`）局域网 HTTPS 证书位于 `~/.dsh/student-textbook-tls/`。
+- **Superagent（`3088`）**：业务库与工单工作目录位于 `~/.dsh/state/superagent/`。
+- **代理与升级备份**：launchd 不继承终端代理环境变量，按 [DSH 代理指南](../../upstream/docs/user/guide/network-proxy.md)在 `~/.dsh/.env` 中配置 HTTP 代理。更新日常 profile 前先将 `package.json`、`pnpm-lock.yaml`、`cordis.yml` 与 `cordis.patch.yml` 备份到 `~/.dsh/backups/`。
