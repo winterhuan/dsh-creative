@@ -281,6 +281,10 @@ tmp=$(mktemp -d) && git -C upstream archive dsh-v0.2.2-rc.1 .agents/skills | tar
 
 ## 12. 本机环境变更记录
 
+<a id="phone-v0118"></a>
+
+2026-12-22，Student Phone [0.1.18](https://github.com/winterhuan/dsh-student-phone/releases/tag/v0.1.18)（`5a6748a`，`versionCode 19`）已合并至 `main` 并发布 APK（`student-phone-0.1.18.apk`，沿用官方调试签名 `8a686e24db476b6be80c47a0839cf353a692f4ab998db6d3194bd4d60d3492ad`，支持覆盖安装）：根治电脑局域网 DHCP IP 变化后的自动重连失败问题——修复 Android 14+ `NsdManager.ServiceInfoCallback.onServiceUpdated` 在首个增量回调过早注销的缺陷；新增多网卡同 `/24` 网段优先挑选（过滤 `169.254.x.x` 与虚拟隧道地址）；Android 13+ mDNS 显式绑定物理 Wi-Fi 网络；mDNS 不可达时自动回退基于严格 64 位 SHA-256 证书指纹与 SAN 校验的同 `/24` 子网并发 TLS 探活（邻近与低位 DHCP 地址优先），同时支持活跃 VPN 拦截局域网时回退物理 Wi-Fi 连接以及电脑证书更新时的明确「重新配对」提示。全量 86 项 JVM 单元测试（含真实本地 TLS Socket 证书校验用例）、`lintDebug`（0 错误）与 `compileDebugAndroidTestKotlin` 全部通过。
+
 <a id="study-v0565"></a>
 
 2026-12-22，Study [0.5.65](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.65)（`51ad169`）已合并至 `main` 并发布。落地 Issue #66 右侧学习工作台重构与 `MistakeStore.upload` 异步并发写加固：
