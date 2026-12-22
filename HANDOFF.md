@@ -281,6 +281,13 @@ tmp=$(mktemp -d) && git -C upstream archive dsh-v0.2.2-rc.1 .agents/skills | tar
 
 ## 12. 本机环境变更记录
 
+<a id="study-v0565"></a>
+
+2026-12-22，Study [0.5.65](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.65)（`51ad169`）已合并至 `main` 并发布。落地 Issue #66 右侧学习工作台重构与 `MistakeStore.upload` 异步并发写加固：
+- 右侧学习工作台采用纯状态机 `workbench-nav.ts` 拆分为学生模式 3 栏主导航（`今天`、`积累本`、`探险册`）与独立 `家长` 模式（保留 `parentReturnSnapshot` 返回栈），内置统一浮层栈、`CadenceStrip` 紧凑节奏条、跨页签 `LazyPracticeRunner` 草稿保护与切换确认，以及 `LearningRewards` WebGL 生命周期严格管控。
+- 加固 `MistakeStore.upload` 在异步 `storePhoto` 后重新读取最新批次并复核终态守卫（`assertUploadAllowed`），修复并发删除或终态切换下的陈旧快照写回竞态；配套 `/mistake-sync-formal-verify` 与 `/textbook-pipeline-formal-verify` 形式化验证全部通过。
+- Study 干净构建（`lib/client.js` 为 `1.48 MB`）、类型检查与 110 个测试文件 833 项测试全部通过；公开市场索引（`gh-pages` `f4edb5f`）与 macOS 日常 `student:3082` 已同步，升级前备份位于 `~/.dsh/backups/study-release-0.5.65-20261222-201051/`，换包后 `cordis.yml` 与 `cordis.patch.yml` 与备份逐字节一致，`dsh-sre restart student` 重启后监听 `127.0.0.1:3082` 且启动日志无异常，`ego-browser` 只读遍历 `今天 / 积累本 / 探险册 / 家长` 四视图均 0px 水平溢出、日常学习档案数据完整渲染。
+
 <a id="study-v0564"></a>
 
 2026-12-20，Study [0.5.64](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.64)（`fe557d1`）已合并至 `main` 并发布，完整落地三期 3D 互动教具与成长生态箱体系（规格见[3D 互动教具与成长生态箱规格](plugins/dsh-study/docs/interactive-3d-spec.zh.md)）：新增确定性 `study_3d_lab` 工具覆盖五类程序化 Three.js 引擎（`cube-net` 正方体展开折叠、`voxel-views` 三视图搭积木、`balance-scale` 3D 物理天平与简易方程、`volume-container` 体积铺块与等底等高圆锥倒水、`scene-diorama` 英语情境寻宝与语文古诗意象点亮），由 Host 从会话调用重建权威规格完成防泄底确定性判题并写入 `practice_attempts`，全量提供等价 2D 无障碍降级；新增共享 3D 渲染底座与双通道 `WebGLSlotManager`（全页活跃 WebGL 上下文 ≤ 2，卡片抢占自动捕获 PNG 静帧快照）；右侧 `LearningRewards` 升级为懒加载 3D 成长生态箱（3 套主题、12 件收藏、伴学角色入驻、8 槽位摆放持久化与 `revision` 乐观锁、三科地标快捷入口、亲子约定纪念旗帜及本机 PNG 快照捕获）；本地练习器 `PracticeRunner` 新增懒加载「5 分钟微探险」载具装配舞台与零 Three.js 的英语自然拼读音节轨、语文偏旁木块拼装工坊（默认折叠，展开诚实记为 `assisted`）；每周回顾小电影新增零虚构「本周成长生态箱」定格场景。
