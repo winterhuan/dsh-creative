@@ -290,7 +290,7 @@ tmp=$(mktemp -d) && git -C upstream archive dsh-v0.2.2-rc.1 .agents/skills | tar
 2026-12-22，Study [0.5.65](https://github.com/winterhuan/dsh-study/releases/tag/v0.5.65)（`51ad169`）已合并至 `main` 并发布。落地 Issue #66 右侧学习工作台重构与 `MistakeStore.upload` 异步并发写加固：
 - 右侧学习工作台采用纯状态机 `workbench-nav.ts` 拆分为学生模式 3 栏主导航（`今天`、`积累本`、`探险册`）与独立 `家长` 模式（保留 `parentReturnSnapshot` 返回栈），内置统一浮层栈、`CadenceStrip` 紧凑节奏条、跨页签 `LazyPracticeRunner` 草稿保护与切换确认，以及 `LearningRewards` WebGL 生命周期严格管控。
 - 加固 `MistakeStore.upload` 在异步 `storePhoto` 后重新读取最新批次并复核终态守卫（`assertUploadAllowed`），修复并发删除或终态切换下的陈旧快照写回竞态；配套 `/mistake-sync-formal-verify` 与 `/textbook-pipeline-formal-verify` 形式化验证全部通过。
-- Study 干净构建（`lib/client.js` 为 `1.48 MB`）、类型检查与 110 个测试文件 833 项测试全部通过；公开市场索引（`gh-pages` `f4edb5f`）与 macOS 日常 `student:3082` 已同步，升级前备份位于 `~/.dsh/backups/study-release-0.5.65-20261222-201051/`，换包后 `cordis.yml` 与 `cordis.patch.yml` 与备份逐字节一致，`dsh-sre restart student` 重启后监听 `127.0.0.1:3082` 且启动日志无异常，`ego-browser` 只读遍历 `今天 / 积累本 / 探险册 / 家长` 四视图均 0px 水平溢出、日常学习档案数据完整渲染。
+- Study 干净构建（`lib/client.js` 为 `1.48 MB`）、类型检查与 110 个测试文件 833 项测试全部通过；公开市场索引（`gh-pages`）与 macOS 日常 `student:3082` 已同步，升级前备份位于 `~/.dsh/backups/study-release-0.5.65-20261222-201051/`，换包后 `cordis.yml` 与 `cordis.patch.yml` 与备份逐字节一致，`dsh-sre restart student` 重启后监听 `127.0.0.1:3082` 且启动日志无异常，`ego-browser` 只读遍历 `今天 / 积累本 / 探险册 / 家长` 四视图均 0px 水平溢出、日常学习档案数据完整渲染。
 
 <a id="study-v0564"></a>
 
