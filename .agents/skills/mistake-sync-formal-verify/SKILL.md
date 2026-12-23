@@ -14,7 +14,7 @@ A change touches verified code if it edits any of the following files or functio
 | File | Covered functions | Synced SHA-256 |
 |---|---|---|
 | `plugins/dsh-study/src/student/mistakes/store.ts` | `MistakeStore.{write, recognitionCandidates, endIntake, completeRecognition, upload, cleanup, recover}` | `8933002129b567e58966d161f703bd18664255e5233832d72b1f3a2cd6b29d1b` |
-| `plugins/dsh-study/src/student/mistakes/service.ts` | `StudentMistakes.{command, parse, upload}` | `ad36c3ea1e1bfa290106c4b35f75565bda016a6622221639570e5ac2af22bffc` |
+| `plugins/dsh-study/src/student/mistakes/service.ts` | `StudentMistakes.{command, parse, upload}` | `b5c5f089b6ea6cc9d5b2952399c3e744e0b2fb46ff325b985b641cab9d3d3d42` |
 
 - **Last confirmed baseline:** `dsh-study` `main` after `MistakeStore` list-loading and recovery performance optimization (verified against the SHA-256 fingerprints above; `run-formal-verify.mjs` prints current SHA-256 values on every run so drift is immediately visible).
 - Advance the baseline release tag and SHA-256 fingerprints in this table **only after** you confirm both `spec/MistakeSyncProtocol.tla` and `scripts/check-real-code.ts` still accurately describe the modified code and pass cleanly.

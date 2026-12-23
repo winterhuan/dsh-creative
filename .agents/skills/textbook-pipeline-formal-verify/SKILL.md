@@ -15,7 +15,7 @@ A change touches verified code if it edits any of the following files or functio
 |---|---|---|
 | `plugins/dsh-study/src/student/textbooks/store.ts` | `TextbookStore.{upload, parsed, command, savePage, updateBook}` | `c9952777e33957c37415347f3b6225c689e641566ca62129830319461b8a690a` |
 | `plugins/dsh-study/src/student/textbooks/processing.ts` | `processTextbook`, `textbookSnapshot` | `1c361862a7c0d7838dbc3f599bc6c20edddd95ca2f614a5c87fef9efe9162d73` |
-| `plugins/dsh-study/src/student/textbooks/service.ts` | `StudentTextbooks.{drain, processBooks, wake, wakeBooks}` | `de5c1c08e13dcb2f422d6a112b7a5a21ad9810c83835d1fd4952b1fc5533594e` |
+| `plugins/dsh-study/src/student/textbooks/service.ts` | `StudentTextbooks.{drain, processBooks, wake, wakeBooks}` | `9760192ed7379b2208723a06a7206e44af8b20b069d150b4ba4c638716590c07` |
 
 - **Last confirmed baseline:** `dsh-study` `main` (verified against the SHA-256 fingerprints above; `run-formal-verify.mjs` prints current SHA-256 values on every run so drift is immediately visible).
 - Advance the baseline and SHA-256 fingerprints in this table **only after** confirming both `spec/TextbookPipelineProtocol.tla` and `scripts/check-real-code.ts` still accurately describe the modified code and pass cleanly.
