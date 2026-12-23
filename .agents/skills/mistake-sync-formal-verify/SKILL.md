@@ -13,10 +13,10 @@ A change touches verified code if it edits any of the following files or functio
 
 | File | Covered functions | Synced SHA-256 |
 |---|---|---|
-| `plugins/dsh-study/src/student/mistakes/store.ts` | `MistakeStore.{write, recognitionCandidates, endIntake, completeRecognition, upload, cleanup, recover}` | `82dd7bb1505ecde5b89b3eac14a0f5b95f00314140c4a58d0d7ba55009458b11` |
-| `plugins/dsh-study/src/student/mistakes/service.ts` | `StudentMistakes.{command, parse, upload}` | `5654a3cc9fb87aa4ec25215fb260bfe4a213f3b561d3bccf18c3bb9f2594006d` |
+| `plugins/dsh-study/src/student/mistakes/store.ts` | `MistakeStore.{write, recognitionCandidates, endIntake, completeRecognition, upload, cleanup, recover}` | `8933002129b567e58966d161f703bd18664255e5233832d72b1f3a2cd6b29d1b` |
+| `plugins/dsh-study/src/student/mistakes/service.ts` | `StudentMistakes.{command, parse, upload}` | `8a2595d3e86676ba6cd8be470b8816aa5c7fcb17b65cddfc6099b79fc6260319` |
 
-- **Last confirmed baseline:** `dsh-study` `main` after `MistakeStore.upload` concurrency hardening (verified against the SHA-256 fingerprints above; `run-formal-verify.mjs` prints current SHA-256 values on every run so drift is immediately visible).
+- **Last confirmed baseline:** `dsh-study` `main` after `MistakeStore` list-loading and recovery performance optimization (verified against the SHA-256 fingerprints above; `run-formal-verify.mjs` prints current SHA-256 values on every run so drift is immediately visible).
 - Advance the baseline release tag and SHA-256 fingerprints in this table **only after** you confirm both `spec/MistakeSyncProtocol.tla` and `scripts/check-real-code.ts` still accurately describe the modified code and pass cleanly.
 
 ## Verified properties (plain language)
