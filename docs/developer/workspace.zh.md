@@ -47,13 +47,12 @@ dsh-creative/
 ├── tests/
 ├── docs/
 ├── .agents/
-├── archive/
 ├── upstream/
 ├── .worktrees/market-site/
 └── .gitmodules
 ```
 
-`plugins/` 包含 8 个独立 DSH 插件子模块，`phone/` 为 Gradle Android 应用，`sites/personal-blog/` 为静态博客，`ops/dsh-sre/` 为跨平台服务控制器，`scripts/` 与 `tests/` 维护根调度与门禁检查，`docs/` 与 `.agents/` 维护跨插件文档、技能与 Agent Notes，`archive/` 保存冻结历史快照，`upstream/` 为只读 DSH 参考子模块，`.worktrees/market-site/` 为本机 Git 忽略的 `gh-pages` 检出。
+`plugins/` 包含 8 个独立 DSH 插件子模块，`phone/` 为 Gradle Android 应用，`sites/personal-blog/` 为静态博客，`ops/dsh-sre/` 为跨平台服务控制器，`scripts/` 与 `tests/` 维护根调度与门禁检查，`docs/` 与 `.agents/` 维护跨插件文档、技能与 Agent Notes，`upstream/` 为只读 DSH 参考子模块，`.worktrees/market-site/` 为本机 Git 忽略的 `gh-pages` 检出。
 
 每个插件子模块维护各自的 `package.json`、锁文件和构建配置；带嵌套 `upstream/` 的插件各自维护只读参考。改动先在子模块提交并推送，再在父仓库提交对应子模块指针。`.worktrees/market-site` 是本仓库 `gh-pages` 分支的本地检出，用于维护[插件市场](https://winterhuan.github.io/dsh-creative/index.json)的 `index.json` 和 `plugins.txt`。
 

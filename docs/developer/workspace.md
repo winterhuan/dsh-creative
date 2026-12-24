@@ -47,13 +47,12 @@ dsh-creative/
 ├── tests/
 ├── docs/
 ├── .agents/
-├── archive/
 ├── upstream/
 ├── .worktrees/market-site/
 └── .gitmodules
 ```
 
-`plugins/` holds 8 independent DSH plugin submodules, `phone/` holds the Gradle Android app, `sites/personal-blog/` holds the static blog, `ops/dsh-sre/` holds cross-platform service controllers, `scripts/` and `tests/` hold root dispatch and verification gates, `docs/` and `.agents/` hold cross-plugin documentation, skills, and Agent Notes, `archive/` holds frozen historical snapshots, `upstream/` is the read-only DSH reference submodule, and `.worktrees/market-site/` is the local git-ignored `gh-pages` checkout.
+`plugins/` holds 8 independent DSH plugin submodules, `phone/` holds the Gradle Android app, `sites/personal-blog/` holds the static blog, `ops/dsh-sre/` holds cross-platform service controllers, `scripts/` and `tests/` hold root dispatch and verification gates, `docs/` and `.agents/` hold cross-plugin documentation, skills, and Agent Notes, `upstream/` is the read-only DSH reference submodule, and `.worktrees/market-site/` is the local git-ignored `gh-pages` checkout.
 
 Each plugin submodule maintains its own `package.json`, lockfile, and build toolchain; plugins with a nested `upstream/` maintain their own read-only reference. Commit and push inside the submodule first, then commit the updated submodule pointer in the parent repository. `.worktrees/market-site` is a local checkout of this repository's `gh-pages` branch holding `index.json` and `plugins.txt` for the [plugin market](https://winterhuan.github.io/dsh-creative/index.json).
 

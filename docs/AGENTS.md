@@ -24,7 +24,6 @@ Each fact has one home: the tier whose job it is; elsewhere, link there.
 | [ops/dsh-sre/README.md](../ops/dsh-sre/README.md) | Cross-platform daily DSH service commands, ports, LAN TLS setup, and local profile data locations | Plugin source rules (→ `developer/workspace.md`) |
 | [Agent Notes](../.agents/notes/README.md) | Active decision records: the why, what-was-given-up, and required verification; `implemented/` notes describe shipped reality in present tense | Migration plans, acceptance-task checklists, fixture walkthroughs, and spec-speak ("should…") once the decision has shipped; archived notes are frozen history, never current authority |
 | [subsystems/](subsystems/README.md) | One reference page per subsystem: the seams a subsystem owns and their trust boundaries | Behavior narration, per-package detail (→ package READMEs) |
-| [Persistence changes](persistence-changes/2026-09-19-creative-source-kind.md) | Type-change acknowledgements for persisted Creative data | Behavior-only changes; current runtime contracts |
 | Package README | The per-package contract: config, semantics, limitations, extension points, and Model Experience | JSDoc restatement, other packages' concerns |
 | Skills (`.agents/skills/`) | Reusable workflows and specialized decision standards | Product and runtime contracts (→ docs or source) |
 | The `upstream/` submodule | DSH's own architecture, subsystem, testing and cookbook documentation at the pinned version; link there instead of restating it | Anything about this repository |

@@ -8,7 +8,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-Find the reference that owns each plugin’s responsibilities and trust boundaries. The package map includes maintained bundles and supporting clients. Archived creative-domain packages and references live under `archive/`.
+Find the reference that owns each plugin’s responsibilities and trust boundaries. The package map includes maintained bundles and supporting clients.
 
 ## Table of Contents
 
@@ -41,4 +41,4 @@ Use the [workspace reference](../developer/workspace.md) for repository layout, 
 <a id="dev-note"></a>
 ## Dev Note
 
-The archived creative-domain references (story, short drama, video recap, novel to game, production settings) moved to `archive/docs/subsystems/` together with their packages under `archive/`; they are frozen snapshots and no longer maintained.
+Retired creative-domain packages and their old subsystem docs were removed from the tree after migration to independent plugin submodules and remain recoverable from Git history.
