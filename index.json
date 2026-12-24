@@ -948,7 +948,9 @@
             "dsh": "0.2.2-rc.5"
           }
         }
-      ]
+      ],
+      "version": "0.5.72",
+      "spec": "github:winterhuan/dsh-study#e9c71054a61443b58516a74db4d2167ab9fb9c8c"
     },
     {
       "name": "@winterhuan/dsh-student",
@@ -2007,5 +2009,6 @@
         }
       ]
     }
-  ]
+  ],
+  "generatedAt": "2026-12-24T03:50:11.697Z"
 }
