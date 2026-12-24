@@ -121,6 +121,18 @@
       },
       "versions": [
         {
+          "version": "0.5.78",
+          "publishTimestamp": 1798153560,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/winterhuan/dsh-study",
+            "commit": "b3c5be251d63815ed326f338d5911bc5c56f6ff0"
+          },
+          "engines": {
+            "dsh": "0.3.0-rc.2"
+          }
+        },
+        {
           "version": "0.5.77",
           "publishTimestamp": 1798151358,
           "source": {
@@ -961,8 +973,8 @@
           }
         }
       ],
-      "version": "0.5.77",
-      "spec": "github:winterhuan/dsh-study#8fe2d3a12564ed958346b76ebac9eaada080a105"
+      "version": "0.5.78",
+      "spec": "github:winterhuan/dsh-study#b3c5be251d63815ed326f338d5911bc5c56f6ff0"
     },
     {
       "name": "@winterhuan/dsh-student",
