@@ -949,8 +949,8 @@
           }
         }
       ],
-      "version": "0.5.72",
-      "spec": "github:winterhuan/dsh-study#e9c71054a61443b58516a74db4d2167ab9fb9c8c"
+      "version": "0.5.73",
+      "spec": "github:winterhuan/dsh-study#5a09e008507541c35de8e8a4c384fd53192d1302"
     },
     {
       "name": "@winterhuan/dsh-student",
@@ -2010,5 +2010,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-24T03:50:11.697Z"
+  "generatedAt": "2026-12-24T05:05:03.177Z"
 }
