@@ -28,3 +28,7 @@
 [submodule "plugins/dsh-study"]
 	path = plugins/dsh-study
 	url = https://github.com/winterhuan/dsh-study.git
+[submodule "plugins/dsh-agent-loop-paseo"]
+	path = plugins/dsh-agent-loop-paseo
+	url = git@github.com:winterhuan/dsh-agent-loop-paseo.git
+	branch = main
