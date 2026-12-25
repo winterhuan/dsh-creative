@@ -2,7 +2,7 @@
 
 import { execFileSync, spawn } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
-import { chmodSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import { dirname, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -35,6 +35,12 @@ const PLUGINS = {
     artifactCheck: 'plugins/dsh-study/lib/client.js',
     buildHint: 'pnpm --dir plugins/dsh-study run build',
   },
+  paseo: {
+    packageName: '@winterhuan/dsh-agent-loop-paseo',
+    installDir: 'plugins/dsh-agent-loop-paseo',
+    artifactCheck: 'plugins/dsh-agent-loop-paseo/lib/index.js',
+    buildHint: 'pnpm --dir plugins/dsh-agent-loop-paseo run build',
+  },
   'shadow-mind': {
     packageName: '@winterhuan/dsh-shadow-mind',
     installDir: 'plugins/dsh-shadow-mind',
@@ -66,7 +72,7 @@ const DEFAULT_PLUGINS = ['skill-viewer', 'project-default-mode', 'model-options'
 function usage() {
   console.error([
     'Usage:',
-    '  dsh-verify.mjs launch [--plugins <csv|all>] [--run-id <id>] [--run-dir <dir>] [--evidence-dir <dir>] [--timeout <ms>]',
+    '  dsh-verify.mjs launch [--plugins <csv|all>] [--paseo-home <temporary-daemon-home>] [--run-id <id>] [--run-dir <dir>] [--evidence-dir <dir>] [--timeout <ms>]',
     '  dsh-verify.mjs doctor (--run-id <id> | --run-dir <dir>)',
     '  dsh-verify.mjs cleanup (--run-id <id> | --run-dir <dir>)',
     '',
@@ -123,7 +129,8 @@ function processCommand(pid) {
 
 function resolvePlugins(raw) {
   if (!raw) return [...DEFAULT_PLUGINS]
-  if (raw === 'all') return Object.keys(PLUGINS)
+  // Replacing the agent loop and connecting to a daemon requires explicit opt-in.
+  if (raw === 'all') return Object.keys(PLUGINS).filter(key => key !== 'paseo')
   const items = raw.split(',').map(item => item.trim()).filter(Boolean)
   if (items.length === 0) throw new Error('At least one plugin name is required')
   for (const name of items) {
@@ -132,6 +139,23 @@ function resolvePlugins(raw) {
     }
   }
   return [...new Set(items)]
+}
+
+function isolatedPaseoHome(path) {
+  if (!path) throw new Error('The paseo plugin requires --paseo-home pointing to a running temporary daemon')
+  const home = realpathSync(path)
+  if (!isInside(home, realpathSync(tmpdir()))) throw new Error('The verification Paseo home must be under the temporary directory')
+  const pidFile = resolve(home, 'paseo.pid')
+  if (!isInside(realpathSync(pidFile), home)) throw new Error('Expected a local test paseo.pid')
+  const pid = JSON.parse(readFileSync(pidFile, 'utf8'))
+  const status = JSON.parse(execFileSync('paseo', ['daemon', 'status', '--home', home, '--json'], {
+    encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
+  }))
+  if (status.desktopManaged !== false || status.connectedDaemon !== 'reachable' || realpathSync(status.home) !== home ||
+      !pid.serverId || status.serverId !== pid.serverId || status.listen !== pid.listen || !/^127[.]0[.]0[.]1:[0-9]+$/.test(pid.listen)) {
+    throw new Error('Expected a running standalone Paseo test daemon on loopback')
+  }
+  return home
 }
 
 function writeDemoSkill(skillsRootDir) {
@@ -196,6 +220,7 @@ async function fetchHttpStatus(url) {
 
 async function cmdLaunch(flags) {
   const plugins = resolvePlugins(flags.plugins)
+  const paseoHome = plugins.includes('paseo') ? isolatedPaseoHome(flags['paseo-home']) : undefined
   const runId = flags['run-id'] ?? `${new Date().toISOString().replace(/[:.]/g, '-')}-${randomBytes(3).toString('hex')}`
   const runDir = resolve(flags['run-dir'] ?? resolve(tmpdir(), `dsh-creative-verify-${runId}`))
   const evidenceDir = resolve(flags['evidence-dir'] ?? resolve(REPO_ROOT, 'output/verify', runId))
@@ -250,6 +275,9 @@ async function cmdLaunch(flags) {
     '  config:',
     `    documentsDirectory: ${JSON.stringify(documentsDir)}`,
   ]
+  if (paseoHome) {
+    patchLines.push('- id: agent-loop-paseo', '  config:', '    paseoHome: ' + JSON.stringify(paseoHome))
+  }
   if (flags['default-preset']) {
     patchLines.push(
       '- id: agent-preset-registry',
@@ -311,6 +339,7 @@ async function cmdLaunch(flags) {
     runDir,
     evidenceDir,
     dshHome,
+    paseoHome,
     documentsDir,
     wikiDir,
     seedWorkspaceDir,
@@ -359,7 +388,8 @@ async function cmdDoctor(flags) {
       .map(p => p.packageName)
       .filter(pkg => !dumped.includes(pkg))
     documentsDirConfigured = dumped.includes(state.documentsDir)
-    configOk = missingPlugins.length === 0 && documentsDirConfigured
+    const paseoOk = !state.plugins.some(p => p.key === 'paseo') || dumped.includes(isolatedPaseoHome(state.paseoHome))
+    configOk = missingPlugins.length === 0 && documentsDirConfigured && paseoOk
   } catch {
     configOk = false
   }

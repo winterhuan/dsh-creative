@@ -19,7 +19,9 @@ Build the plugin(s) you changed first if their artifacts are stale (`pnpm --dir 
   --run-id "$RUN_ID"
 ```
 
-Supported `--plugins` values (comma-separated, or `all`): `skill-viewer`, `project-default-mode`, `model-options`, `study`, `shadow-mind`, `media-desk`, `oh-story`, `superagent`.
+`--plugins all` includes `skill-viewer`, `project-default-mode`, `model-options`, `study`, `shadow-mind`, `media-desk`, `oh-story` and `superagent`. Select a subset with a comma-separated list.
+
+For Paseo tests, explicitly select `--plugins study,paseo --paseo-home "$PASEO_TEST_HOME"`. Start a standalone test daemon in a fresh system temporary directory with a separate loopback port, relay disabled and the required test provider. The helper checks this daemon at launch and in `doctor`. An isolated DSH profile alone still connects to the daily Paseo daemon by default. After DSH cleanup, stop only the test daemon and remove its temporary home.
 
 What `launch` guarantees from an empty data dir:
 
