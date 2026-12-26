@@ -121,6 +121,18 @@
       },
       "versions": [
         {
+          "version": "0.5.83",
+          "publishTimestamp": 1798279396,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/winterhuan/dsh-study",
+            "commit": "115d3bd12be49f1cf3f29d1922381c4f2e76b205"
+          },
+          "engines": {
+            "dsh": "0.3.0-rc.2"
+          }
+        },
+        {
           "version": "0.5.82",
           "publishTimestamp": 1798269433,
           "source": {
