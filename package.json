@@ -38,7 +38,8 @@
     "verify-client-ui-i18n": "tsx scripts/verify-client-ui-i18n.ts",
     "verify-no-unknown-casts": "tsx scripts/verify-no-unknown-casts.ts",
     "verify-export-jsdoc": "tsx scripts/verify-export-jsdoc.ts",
-    "plugins:install": "tsx scripts/run-plugins.ts install"
+    "plugins:install": "tsx scripts/run-plugins.ts install",
+    "providers:refresh-models": "node scripts/refresh-provider-models.mjs"
   },
   "devDependencies": {
     "@types/js-yaml": "^4.0.9",

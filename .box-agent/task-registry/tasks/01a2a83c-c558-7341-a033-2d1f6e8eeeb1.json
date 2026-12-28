@@ -1,0 +1,242 @@
+{
+  "artifacts": [
+    {
+      "artifact_id": "artifact_b739aaebe41391fd755791f6",
+      "current_revision_id": "revision_618b9e1bbf90be7e955c5aa2",
+      "filename": "library.tsx",
+      "kind": "code",
+      "mime": "application/octet-stream",
+      "rel_path": "plugins/dsh-study/src/student/client/knowledge/library.tsx",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_f40d71a4cf013f684733d0a0",
+          "produced_at": "2026-12-24T21:34:13+08:00",
+          "sha256": "e23a14bbab1bc3bbdc587487b512635deddf10a5255b59a8ae48f1e32e35d05a",
+          "size": 59432,
+          "turn_id": "01a2a83c-c65d-76f1-8536-f2f3d9518d93"
+        },
+        {
+          "artifact_revision_id": "revision_ca8fc2fb2a49cbee4d1c768a",
+          "produced_at": "2026-12-24T21:34:25+08:00",
+          "sha256": "ac8f3183ef8a5e56d57282c64cc5c7b70edc05c19fae34429f579277b5e72ddf",
+          "size": 59378,
+          "turn_id": "01a2a83c-c65d-76f1-8536-f2f3d9518d93"
+        },
+        {
+          "artifact_revision_id": "revision_0a78d46b22eef7a918fd40f6",
+          "produced_at": "2026-12-24T21:34:31+08:00",
+          "sha256": "be6b2a56b3caf615e00a2bbc3ceca167ba5670a80595a034374d0168343657dd",
+          "size": 59416,
+          "turn_id": "01a2a83c-c65d-76f1-8536-f2f3d9518d93"
+        },
+        {
+          "artifact_revision_id": "revision_e64f8a3188ff901223e763a1",
+          "produced_at": "2026-12-24T22:05:24+08:00",
+          "sha256": "150949c2f6f9f17ec31c6cf9a5c468e534facc8cdc43889a6f2b715a72a732e2",
+          "size": 59458,
+          "turn_id": "01a2a83c-c65d-76f1-8536-f2f3d9518d93"
+        },
+        {
+          "artifact_revision_id": "revision_60ac18da0b391cf61a1e1828",
+          "produced_at": "2026-12-24T22:05:33+08:00",
+          "sha256": "48ecd6292f41fad6b9077c30a52fa37f33fd3299e50cf312caa5215cfb3a681f",
+          "size": 59585,
+          "turn_id": "01a2a83c-c65d-76f1-8536-f2f3d9518d93"
+        },
+        {
+          "artifact_revision_id": "revision_618b9e1bbf90be7e955c5aa2",
+          "produced_at": "2026-12-24T22:05:50+08:00",
+          "sha256": "a89ab4ff383cdf990af1a92650ca6443795d137b92b7abee49b27d1530f93c4f",
+          "size": 59629,
+          "turn_id": "01a2a83c-c65d-76f1-8536-f2f3d9518d93"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_f87c34b317be76f92c9743ab",
+      "current_revision_id": "revision_9c4bdde9c3f0b4ada3859606",
+      "filename": "schema.ts",
+      "kind": "video",
+      "mime": "video/mp2t",
+      "rel_path": "plugins/dsh-study/src/student/exams/schema.ts",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_049540bc1d65e789ba2c9566",
+          "produced_at": "2026-12-24T21:34:53+08:00",
+          "sha256": "8f29438400709bfae6fd94b2f40d2455cfd656476381730edd38afb3ed8234c8",
+          "size": 27917,
+          "turn_id": "01a2a83c-c65d-76f1-8536-f2f3d9518d93"
+        },
+        {
+          "artifact_revision_id": "revision_574f4b6b482f47f4723eb078",
+          "produced_at": "2026-12-24T21:35:06+08:00",
+          "sha256": "c11fe781e08daab5e07b283effc6b43a639a0a960f5d749d52711479e0db0473",
+          "size": 27964,
+          "turn_id": "01a2a83c-c65d-76f1-8536-f2f3d9518d93"
+        },
+        {
+          "artifact_revision_id": "revision_f1bc086ebf0ddca97d850995",
+          "produced_at": "2026-12-24T21:35:20+08:00",
+          "sha256": "0fa5c8ab7fae5849ce8e1d56d02e37630c133e497b7a9cd14b21de290a83e4e2",
+          "size": 28910,
+          "turn_id": "01a2a83c-c65d-76f1-8536-f2f3d9518d93"
+        },
+        {
+          "artifact_revision_id": "revision_6053b0e6e46d5c499af86d00",
+          "produced_at": "2026-12-24T22:25:34+08:00",
+          "sha256": "95bc767d56a19af3bb81f0c6f1fbcd3c42c8d8751949417890385269129fed7f",
+          "size": 28916,
+          "turn_id": "01a2a86c-3603-7ca0-9311-420ccc655781"
+        },
+        {
+          "artifact_revision_id": "revision_9c4bdde9c3f0b4ada3859606",
+          "produced_at": "2026-12-24T22:25:43+08:00",
+          "sha256": "6de730826cbba5505a5544dee9e2e0c111413bcc0f8cbd5867c855c55cc52548",
+          "size": 28922,
+          "turn_id": "01a2a86c-3603-7ca0-9311-420ccc655781"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_6b94d72a2ae60d8835a7c135",
+      "current_revision_id": "revision_d7a2436c1fcc7855b8ce9289",
+      "filename": "types.ts",
+      "kind": "video",
+      "mime": "video/mp2t",
+      "rel_path": "plugins/dsh-study/src/student/types.ts",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_d7a2436c1fcc7855b8ce9289",
+          "produced_at": "2026-12-24T21:35:30+08:00",
+          "sha256": "0e9815f72f8d4f2772e88531f28ae856327ce2abeff5c494f40f4a7b3687ce6b",
+          "size": 6501,
+          "turn_id": "01a2a83c-c65d-76f1-8536-f2f3d9518d93"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_5a8fb0e1f0f94725fe5d24fd",
+      "current_revision_id": "revision_09614730425dd362ec98234d",
+      "filename": "workbook-paper.ts",
+      "kind": "video",
+      "mime": "video/mp2t",
+      "rel_path": "plugins/dsh-study/src/student/exams/workbook-paper.ts",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_a4b43dcfa62d75e291c0a993",
+          "produced_at": "2026-12-24T21:35:59+08:00",
+          "sha256": "5dae09d5c72bf4c0a8109776176142498421e489a9542a7bf9f79b0388ccab00",
+          "size": 7212,
+          "turn_id": "01a2a83c-c65d-76f1-8536-f2f3d9518d93"
+        },
+        {
+          "artifact_revision_id": "revision_b1cb14b02ab407ce0b4c9308",
+          "produced_at": "2026-12-24T21:36:10+08:00",
+          "sha256": "cd676211bf2fd9ed492945ec5415a4a08add600956f00f702dad3cd490bff919",
+          "size": 7107,
+          "turn_id": "01a2a83c-c65d-76f1-8536-f2f3d9518d93"
+        },
+        {
+          "artifact_revision_id": "revision_6eb3e91ef62233e134a7c8c6",
+          "produced_at": "2026-12-24T21:36:21+08:00",
+          "sha256": "7ebe57cb649d052b6d19d23aa7578d1cdaf6aeec3bd0e8e091c691bdf4f9354a",
+          "size": 7248,
+          "turn_id": "01a2a83c-c65d-76f1-8536-f2f3d9518d93"
+        },
+        {
+          "artifact_revision_id": "revision_ba37d7b1926338e4b2977d44",
+          "produced_at": "2026-12-24T21:36:33+08:00",
+          "sha256": "8eed320d451a05317fd6382e08024b7c2b523f8d11411e7be14b0194c0d13cc7",
+          "size": 7230,
+          "turn_id": "01a2a83c-c65d-76f1-8536-f2f3d9518d93"
+        },
+        {
+          "artifact_revision_id": "revision_4729a6b6491e55349743482b",
+          "produced_at": "2026-12-24T21:36:51+08:00",
+          "sha256": "6c921fcdd10d51680e7e7030cb6fc583a086c6173647f670c1eb57f659cf6c25",
+          "size": 7120,
+          "turn_id": "01a2a83c-c65d-76f1-8536-f2f3d9518d93"
+        },
+        {
+          "artifact_revision_id": "revision_09614730425dd362ec98234d",
+          "produced_at": "2026-12-24T21:37:11+08:00",
+          "sha256": "57e0d0f7367be5f322b2d6c64d3f4bbc551d16f784294f94139b2edbc9773651",
+          "size": 7067,
+          "turn_id": "01a2a83c-c65d-76f1-8536-f2f3d9518d93"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_93a0611b78703c92dcc69f7e",
+      "current_revision_id": "revision_2cc9380fc289cad2a2e504a7",
+      "filename": "remote-service.ts",
+      "kind": "video",
+      "mime": "video/mp2t",
+      "rel_path": "plugins/dsh-study/src/student/remote-service.ts",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_6bc3737caef06ba5f22113c6",
+          "produced_at": "2026-12-24T21:37:33+08:00",
+          "sha256": "10061a1e09aafb8e66d33515373ab3be0a671586346bbf61503ea696294a3b87",
+          "size": 120121,
+          "turn_id": "01a2a83c-c65d-76f1-8536-f2f3d9518d93"
+        },
+        {
+          "artifact_revision_id": "revision_2cc9380fc289cad2a2e504a7",
+          "produced_at": "2026-12-24T21:38:06+08:00",
+          "sha256": "f1139d7bb1e88c87a49e7dd367d17a33875f2a71a44018f0af3b442f87df0b4c",
+          "size": 123176,
+          "turn_id": "01a2a83c-c65d-76f1-8536-f2f3d9518d93"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_a28ae86cda72e81d5aae9df3",
+      "current_revision_id": "revision_087d3ab2b4784c17eed84d65",
+      "filename": "sidebar.tsx",
+      "kind": "code",
+      "mime": "application/octet-stream",
+      "rel_path": "plugins/dsh-study/src/student/client/sidebar.tsx",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_172d6f22ea72ec99fbfd9938",
+          "produced_at": "2026-12-24T22:04:35+08:00",
+          "sha256": "2da09d98624363493201104e7ec01c1a1886a850e3481307a5e62d14c6e213f8",
+          "size": 28340,
+          "turn_id": "01a2a83c-c65d-76f1-8536-f2f3d9518d93"
+        },
+        {
+          "artifact_revision_id": "revision_087d3ab2b4784c17eed84d65",
+          "produced_at": "2026-12-24T22:05:01+08:00",
+          "sha256": "af3bdd24df6ed85db36d55b05bd6ba71460bc6dffa2f3d108b9a8671716f7454",
+          "size": 28715,
+          "turn_id": "01a2a83c-c65d-76f1-8536-f2f3d9518d93"
+        }
+      ]
+    },
+    {
+      "artifact_id": "artifact_2257064d98a2e0d241967618",
+      "current_revision_id": "revision_ef2b5015dfc40cb085626039",
+      "filename": "workbook-paper.spec.ts",
+      "kind": "video",
+      "mime": "video/mp2t",
+      "rel_path": "plugins/dsh-study/tests/student/workbook-paper.spec.ts",
+      "revisions": [
+        {
+          "artifact_revision_id": "revision_ef2b5015dfc40cb085626039",
+          "produced_at": "2026-12-24T22:12:05+08:00",
+          "sha256": "a4846e6e6a03ea6b5c2de8f70ba9f71a09cadccbf7df0e98562852ce4115b357",
+          "size": 7743,
+          "turn_id": "01a2a83c-c65d-76f1-8536-f2f3d9518d93"
+        }
+      ]
+    }
+  ],
+  "created_at": "2026-12-24T13:28:04.986813+00:00",
+  "current_turn_id": "01a2a86c-3603-7ca0-9311-420ccc655781",
+  "execution_status": "completed",
+  "schema_version": 3,
+  "session_id": "01a2a83c-c558-7341-a033-2d1f6e8eeeb1",
+  "task_id": "01a2a83c-c558-7341-a033-2d1f6e8eeeb1",
+  "updated_at": "2026-12-24T14:31:20.879919+00:00"
+}

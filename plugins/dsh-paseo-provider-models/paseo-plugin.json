@@ -1,0 +1,9 @@
+{
+  "id": "provider-model-catalog",
+  "name": "Provider Model Catalog",
+  "description": "Refresh Paseo provider model catalogs and inspect recent call availability.",
+  "media": [],
+  "requirements": {
+    "paseo": ">=0.22.4"
+  }
+}
