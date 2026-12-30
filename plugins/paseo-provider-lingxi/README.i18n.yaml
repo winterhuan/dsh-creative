@@ -1,0 +1,22 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write README.md
+/wps-lingxi-smoke-test:
+  en: 58cd64c118cd548f
+  zh: 3ac2e93e7c8e30c6
+/wps-lingxi-smoke-test/desktop-experiment:
+  en: 52bb675f276baa51
+  zh: 9dd72b5f84bc69e0
+/wps-lingxi-smoke-test/desktop-experiment/background-counting-test:
+  en: 51d58838c85e3165
+  zh: 402ddef3579f15b8
+/wps-lingxi-smoke-test/desktop-experiment/two-task-routing-experiment:
+  en: 8d255b83e350a51a
+  zh: 1e9c7967febdd20e
+/wps-lingxi-smoke-test/workspace-file-experiment:
+  en: 4f4f62ce5d7141af
+  zh: 9cf53bfb2d8230cb
+/wps-lingxi-smoke-test/independent-process:
+  en: 11b4d2bec1487c60
+  zh: e3a1fe0412c704e8
