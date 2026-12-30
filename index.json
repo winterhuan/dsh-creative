@@ -111,8 +111,8 @@
         "zh": "Study 教材互动课程"
       },
       "description": {
-        "en": "Learn from textbooks with English read-aloud, vocabulary, phonics and role-play, versioned exams, focused tutoring, and interactive classrooms.",
-        "zh": "围绕教材开展英语跟读、生词复习、自然拼读与角色对话，使用固定版本试卷，并进行针对辅导和互动课堂学习。"
+        "en": "Learn from textbooks with English read-aloud, vocabulary, phonics and role-play, editable exams, focused tutoring, and interactive classrooms.",
+        "zh": "围绕教材开展英语跟读、生词复习、自然拼读与角色对话，创建可编辑试卷，并进行针对辅导和互动课堂学习。"
       },
       "author": "winterhuan",
       "homepage": "https://github.com/winterhuan/dsh-study#readme",
@@ -120,6 +120,18 @@
         "url": "https://github.com/winterhuan/dsh-study"
       },
       "versions": [
+        {
+          "version": "0.5.91",
+          "publishTimestamp": 1798589680,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/winterhuan/dsh-study",
+            "commit": "30ca7ccccc5b3d0830802012b58553fb431f39cb"
+          },
+          "engines": {
+            "dsh": "0.3.0-rc.2"
+          }
+        },
         {
           "version": "0.5.90",
           "publishTimestamp": 1798412407,
