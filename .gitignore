@@ -7,7 +7,8 @@ lib/
 /output/
 /tmp/
 coverage/
-packages/**/__pycache__/
+__pycache__/
+*.py[cod]
 .venv/
 .DS_Store
 .dsh-build/
@@ -15,3 +16,6 @@ packages/**/__pycache__/
 .env
 # Local migration backup of the former dsh-writer submodule; kept out of git.
 archive/dsh-writer/
+# Retired archive cache and one-off local proxy install helper.
+archive/webnovel-writer/
+.tmp-raccoon-install/
