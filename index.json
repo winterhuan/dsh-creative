@@ -1367,6 +1367,19 @@
       },
       "versions": [
         {
+          "version": "0.1.13",
+          "publishTimestamp": 1798613027,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/winterhuan/dsh-skills-viewer",
+            "commit": "3d1c75653c01f79564a499e984572683ed049621",
+            "path": "plugin"
+          },
+          "engines": {
+            "dsh": "0.3.0-rc.2"
+          }
+        },
+        {
           "version": "0.1.12",
           "publishTimestamp": 1797330226,
           "source": {
