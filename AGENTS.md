@@ -52,3 +52,7 @@ pnpm run hygiene
 ### Domain docs
 
 父仓库采用 single-context，决策沿用 Agent Notes；探索领域或记录决策前查看 [domain docs](docs/agents/domain.md)。
+
+### Shared skills
+
+通用技能源码固定在 `tools/shared-agent-skills` 子模块；运行 `pnpm run skills:sync` 将清单中的共享技能同步到 `.agents/skills/`，`pnpm run skills:check` 验证同步副本。同步文件由共享仓库维护，不在本项目直接编辑；DSH 专用技能继续留在本项目。升级子模块指针后重新同步，并一起提交指针、锁文件和生成副本。

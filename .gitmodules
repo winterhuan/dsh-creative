@@ -32,3 +32,6 @@
 	path = plugins/dsh-agent-loop-paseo
 	url = git@github.com:winterhuan/dsh-agent-loop-paseo.git
 	branch = main
+[submodule "tools/shared-agent-skills"]
+	path = tools/shared-agent-skills
+	url = git@github.com:winterhuan/shared-agent-skills.git
