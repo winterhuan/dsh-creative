@@ -25,7 +25,7 @@ Select a textbook chapter or unit in the library, generate an interactive course
 | --- | --- |
 | Knowledge library | Retain confirmed textbooks, directories and sources; display subject notebooks and maintain textbook links, and submit selected lessons or units. |
 | Synchronized practice | Retain workbook pages, lesson links, learner attempts and reviewed outcomes; publish confirmed mistakes with their workbook source. |
-| Exams and quizzes | Create sealed Study paper versions, online and paper attempts, reviewed results and correction history. |
+| Exams and quizzes | Create editable Study papers, online and paper attempts, reviewed results and correction history. |
 | Phone | Retain textbook and mistake sources, offline edits and paper-attempt photos until the paired Host acknowledges synchronization. |
 | Student skill | Check admitted material and invoke course generation or retry the same record. |
 | Host | Validate current textbook sources and scoring rules, own paper and attempt mutations, authorize scoped Phone uploads, and save parent-confirmed results. |
@@ -48,7 +48,7 @@ The Host saves the request, selected text, page images and demonstration audio i
 
 Classroom results bind the original account, learner, term and course. Reads save questions, raw answers and official feedback by response identity. Ungraded answers and no submissions have separate displays. Repeated reads preserve original answers; temporary service failures can show saved results.
 
-Study papers use their own sealed versions and attempts. Online answers and paper transcriptions share the same scoring rules, but a parent must review every answer before confirmation. Confirmed Study results remain separate from OpenMAIC grades; corrections update the current attempt and its mistake links while preserving correction history. The [exams and quizzes specification](../../plugins/dsh-study/docs/exams-spec.md) defines the Phone return and review states.
+Study papers remain editable. Attempts retain their answer slots and maximum points; changed question revisions require parent review before automatic scoring. Online answers and paper transcriptions share the same scoring rules, but a parent must review every answer before confirmation. Confirmed Study results remain separate from OpenMAIC grades; corrections update the current attempt and its mistake links while preserving correction history. The [exams and quizzes specification](../../plugins/dsh-study/docs/exams-spec.md) defines the Phone return and review states.
 
 The learning profile tracks classrooms and textbook lessons separately. Ready classrooms appear on Today. Opening starts progress and completed classrooms remain available for review. The workbench uses unfinished tasks, textbook progress and review evidence for suggestions. The course list retains the original classroom and official results. Opening a classroom leaves completion unchanged. Synchronized practice includes lesson-based practice and imported workbook pages. Workbook recognition and organization produce editable material; a parent reviews the transcription and judgment before a completed attempt is saved. Unanswered items remain unattempted and do not become mistakes. Confirmed wrong workbook answers publish a mistake projection with a stable link to the workbook page and attempt. Mistake recognition for photo intakes also produces candidates for human confirmation. The mistake notebook aggregates confirmed records from these sources without replacing their source facts; textbook links do not generate courses or mastery results. See the [workbook workflow](../../plugins/dsh-study/docs/workbooks-spec.md) and [Study package reference](../../plugins/dsh-study/README.md) for product details.
 
@@ -65,14 +65,14 @@ Phone paper photos stay in its private offline queue until the paired Host ackno
 
 Mistakes retain only current content, necessary source photos and textbook links, without revision archives or a recycle bin. Pairing in textbook management grants access to both textbooks and mistakes in the selected workspace. Existing textbook pairings require a new grant for mistake access; see the [mistake reference](../../plugins/dsh-study/README.md).
 
-On first use, the Host retains imported textbooks, directories, text and page images, and removes old learning records and learning backups once. The cutover marker preserves new courses and results on later starts. Student offers no backup or restore entry; the package and storage guides define the exact scope.
+On first startup, cutover removes superseded `.study` work artifacts and the Student record-store backup directory. The Host migrates supported schema versions 2 through 5 to v6 in one transaction and retains supported learning records. Back up the database and workspace-owned textbook files before upgrading. Student has no in-app backup or restore flow; see the package and storage references for exact scope.
 
 <a id="related"></a>
 ## Related contracts
 
 See [interactive course delivery and acceptance](../../.agents/notes/implemented/architecture/2026-11-12-student-learning-flow-architecture.md#interactive-course) for the shipped workflow and its end-to-end verification.
 
-The [exams and quizzes specification](../../plugins/dsh-study/docs/exams-spec.md) defines paper versioning, online answers, Phone photo return, parent confirmation and the resulting mistake and learning evidence.
+The [exams and quizzes specification](../../plugins/dsh-study/docs/exams-spec.md) defines editable papers, online answers, Phone photo return, parent confirmation and the resulting mistake and learning evidence.
 
 The [course design](../../.agents/notes/implemented/architecture/2026-11-12-student-learning-flow-architecture.md) and [record integrity](../../.agents/notes/implemented/architecture/2026-12-02-student-record-integrity.md) record decisions and acceptance boundaries. [Skill Viewer](skill-viewer.md) displays installed skills and references.
 

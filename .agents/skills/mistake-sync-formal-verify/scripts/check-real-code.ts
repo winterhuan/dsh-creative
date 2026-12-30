@@ -12,6 +12,10 @@ import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { captureSchema, mistakeSchema, type Capture, type Mistake } from '../../../../plugins/dsh-study/src/student/mistakes/schema.ts'
+import { beginWorkspace, finishWorkspace } from '../../../../plugins/dsh-study/src/student/records/upgrade.ts'
+import { ensureDirectories } from '../../../../plugins/dsh-study/src/student/records/directory.ts'
+import { WorkbookStore } from '../../../../plugins/dsh-study/src/student/workbooks/store.ts'
+import { KnowledgePointCatalog } from '../../../../plugins/dsh-study/src/student/knowledge/catalog.ts'
 import { MistakeStore } from '../../../../plugins/dsh-study/src/student/mistakes/store.ts'
 
 // Two distinct valid 1x1 PNG buffers (different pixel colors -> different SHA-256 digests).
@@ -75,6 +79,15 @@ function makeQuestion(id: string, confirmed: boolean, pageId: string, stemSuffix
   })
 }
 
+function openMistakes(db: DatabaseSync, workspace: string) {
+  const { initialized } = beginWorkspace(db)
+  ensureDirectories(db)
+  WorkbookStore.openRows(db, new KnowledgePointCatalog(db))
+  const store = new MistakeStore(db, workspace)
+  finishWorkspace(db, initialized)
+  return store
+}
+
 function readClock(db: DatabaseSync): number {
   return Number(db.prepare('SELECT value FROM mistake_clock WHERE id=1').get()!.value)
 }
@@ -130,7 +143,7 @@ async function replayAndCheck(trace: Action[]): Promise<TraceResult> {
   const workspace = mkdtempSync(join(tmpdir(), 'dsh-mistake-fv-'))
   const db = new DatabaseSync(':memory:')
   try {
-    const store = new MistakeStore(db, workspace)
+    const store = openMistakes(db, workspace)
     const jobs: JobRecord[] = []
     const humanTouched = new Set<string>()
     const everConfirmed = new Set<string>()
@@ -610,7 +623,7 @@ async function verifyConcurrentUploadInvariants(): Promise<void> {
   const workspace = mkdtempSync(join(tmpdir(), 'dsh-mistake-fv-conc-'))
   const db = new DatabaseSync(':memory:')
   try {
-    const store = new MistakeStore(db, workspace)
+    const store = openMistakes(db, workspace)
     const b1 = captureSchema.parse({ id: 'b-conc', title: 'Concurrent', subject: 'math', date: '2026-12-22', closed: false, pages: [] })
     store.write('batch/b-conc', 0, 'create-conc', b1, () => b1)
 

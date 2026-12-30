@@ -1,5 +1,5 @@
 type ThinkingOption = { id: string; label: string; isDefault?: boolean };
-export type Model = { id: string; label: string; thinkingOptions?: ThinkingOption[] };
+export type Model = { id: string; label: string; thinkingOptions?: ThinkingOption[]; supportsImage?: boolean };
 export declare function bundledCodexModels(): Promise<Model[]>;
 export declare function thinkingOptionsFor(item: Record<string, unknown>): ThinkingOption[];
 export declare function fillThinkingOptions(models: Model[], source: Model[], codex: boolean): Model[];

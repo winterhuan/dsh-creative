@@ -5,6 +5,7 @@ import { homedir } from "node:os";
 import { isAbsolute, join, resolve } from "node:path";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { parse } from "smol-toml";
+import { managesVisionCatalog, refreshVisionCatalog } from "./vision.mjs";
 import type { CatalogSnapshot } from "../shared/catalog";
 import { appendVersionedPath, buildThinkingRegistry, bundledCodexModels, catalogPaths, classifyProviderFailure, fillThinkingOptionsFromRegistry, mergeModels, paseoModelsArgs, parseModelList, thinkingOptionsFor, type Model } from "./logic.mjs";
 
@@ -32,7 +33,7 @@ type Persisted = {
   quotas?: Record<string, CatalogSnapshot["providers"][number]["quota"]>;
   quotaVersion?: number;
 };
-type Target = { url: URL; headers: Record<string, string>; kind: "openai" | "anthropic" };
+type Target = { url: URL; headers: Record<string, string>; kind: "openai" | "anthropic"; visionHome?: string };
 const DEFAULT_PERSISTED: Persisted = { turns: [], refresh: null, recordedSince: null };
 const MAX_TURNS = 10_000;
 const RETENTION_MS = 90 * 24 * 60 * 60 * 1000;
@@ -80,7 +81,8 @@ async function codexTarget(provider: ProviderConfig): Promise<Target | null> {
   const configuredHome = provider.env?.CODEX_HOME;
   if (!configuredHome) return null;
   const codexHome = isAbsolute(configuredHome) ? configuredHome : resolve(homedir(), configuredHome);
-  const config = asObject(parse(await readFile(join(codexHome, "config.toml"), "utf8")));
+  const source = await readFile(join(codexHome, "config.toml"), "utf8");
+  const config = asObject(parse(source));
   const modelProvider = typeof config.model_provider === "string" ? config.model_provider : "openai";
   const modelProviders = asObject(config.model_providers);
   const selected = asObject(modelProviders[modelProvider]);
@@ -91,7 +93,10 @@ async function codexTarget(provider: ProviderConfig): Promise<Target | null> {
   const token = typeof asObject(auth.tokens).access_token === "string" ? asObject(auth.tokens).access_token as string : null;
   const key = directKey ?? token;
   if (!key) throw new Error("未找到 Codex API 凭据");
-  return { url: appendVersionedPath(base, "/v1/models"), headers: { authorization: `Bearer ${key}` }, kind: "openai" };
+  return {
+    url: appendVersionedPath(base, "/v1/models"), headers: { authorization: `Bearer ${key}` }, kind: "openai",
+    ...(managesVisionCatalog(source) ? { visionHome: codexHome } : {}),
+  };
 }
 
 async function targetFor(id: string, provider: ProviderConfig): Promise<Target | null> {
@@ -391,8 +396,7 @@ export function createCatalogService(options: { home?: string } = {}) {
 
     const pending = candidates.slice();
     const successful = new Map<string, Model[]>();
-    const needsCodexCapabilities = candidates.some(({ id, provider }) =>
-      (provider.extends ?? id) === "codex" && (provider.models ?? []).some((model) => !thinkingOptionsFor(model).length));
+    const needsCodexCapabilities = candidates.some(({ id, provider }) => (provider.extends ?? id) === "codex");
     const bundled = needsCodexCapabilities ? await bundledCodexModels() : [];
     const thinkingRegistry = buildThinkingRegistry(startConfig.agents?.providers ?? {}, bundled);
     const workers = Array.from({ length: 4 }, async () => {
@@ -411,6 +415,14 @@ export function createCatalogService(options: { home?: string } = {}) {
         try {
           const target = await targetFor(id, provider);
           let models = target ? await fetchModels(target) : await fetchPaseoModels(id, locations.home);
+          if (target?.visionHome) {
+            try {
+              await refreshVisionCatalog(target.visionHome, models.map((model) => model.id), bundled);
+            } catch {
+              await recordResult({ providerId: id, label, status: "failed", message: "Codex 图片输入目录刷新失败，已保留原目录", added: 0, removed: 0, modelCount: provider.models?.length ?? 0 });
+              continue;
+            }
+          }
           models = fillThinkingOptionsFromRegistry(models, thinkingRegistry);
           successful.set(id, models);
           const merged = mergeModels(models, provider.models);

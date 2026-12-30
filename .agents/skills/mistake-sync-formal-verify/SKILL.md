@@ -13,10 +13,10 @@ A change touches verified code if it edits any of the following files or functio
 
 | File | Covered functions | Synced SHA-256 |
 |---|---|---|
-| `plugins/dsh-study/src/student/mistakes/store.ts` | `MistakeStore.{write, recognitionCandidates, endIntake, completeRecognition, upload, cleanup, recover}` | `8933002129b567e58966d161f703bd18664255e5233832d72b1f3a2cd6b29d1b` |
-| `plugins/dsh-study/src/student/mistakes/service.ts` | `StudentMistakes.{command, parse, upload}` | `b5c5f089b6ea6cc9d5b2952399c3e744e0b2fb46ff325b985b641cab9d3d3d42` |
+| `plugins/dsh-study/src/student/mistakes/store.ts` | `MistakeStore.{write, recognitionCandidates, endIntake, completeRecognition, upload, cleanup, recover}` | `f29f861ba49463c6764e94d7ee2f4409c879517334bfb4914b40f230a2d23ee0` |
+| `plugins/dsh-study/src/student/mistakes/service.ts` | `StudentMistakes.{command, parse, upload}` | `a59388bae0e7e8fb7aeff1bd5e1fc7a20be8a7b27ba3b3a9daca6d3309a615f7` |
 
-- **Last confirmed baseline:** `dsh-study` `main` after `MistakeStore` list-loading and recovery performance optimization (verified against the SHA-256 fingerprints above; `run-formal-verify.mjs` prints current SHA-256 values on every run so drift is immediately visible).
+- **Last confirmed baseline:** `dsh-study` `v0.5.91`, after relational v6 migration and record-store initialization changes (verified against the SHA-256 fingerprints above; TLA+/TLC and the real-code SQLite explorer both pass, and `run-formal-verify.mjs` prints current SHA-256 values on every run so drift is immediately visible).
 - Advance the baseline release tag and SHA-256 fingerprints in this table **only after** you confirm both `spec/MistakeSyncProtocol.tla` and `scripts/check-real-code.ts` still accurately describe the modified code and pass cleanly.
 
 ## Verified properties (plain language)

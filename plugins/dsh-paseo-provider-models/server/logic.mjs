@@ -94,7 +94,8 @@ export function parseModelList(payload, kind) {
         : typeof item.name === "string" ? item.name
           : typeof item.model === "string" ? item.model : id;
     const thinkingOptions = thinkingOptionsFor(item);
-    return [{ id, label, ...(thinkingOptions.length ? { thinkingOptions } : {}) }];
+    const supportsImage = Array.isArray(item.input_modalities) && item.input_modalities.includes("image");
+    return [{ id, label, ...(thinkingOptions.length ? { thinkingOptions } : {}), ...(supportsImage ? { supportsImage } : {}) }];
   });
   if (!models.length) throw new Error("响应中没有可用的模型 ID");
   return models;
