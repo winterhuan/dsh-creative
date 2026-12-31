@@ -4,6 +4,7 @@ lib/
 *.tsbuildinfo
 .artifacts/
 # Local acceptance bundles and evidence, not maintained source.
+/.acceptance/
 /output/
 /tmp/
 coverage/

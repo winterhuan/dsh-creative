@@ -14,7 +14,7 @@ Read [the feature map](features/README.md) before driving a journey so you cover
 Build the plugin(s) you changed first if their artifacts are stale (`pnpm --dir plugins/<repo> run build`), then launch an isolated DSH Web instance with the shipped helper:
 
 ```sh
-.claude/skills/verify/scripts/dsh-verify.mjs launch \
+.agents/skills/verify/scripts/dsh-verify.mjs launch \
   --plugins skill-viewer,project-default-mode,model-options \
   --run-id "$RUN_ID"
 ```
@@ -39,7 +39,7 @@ Parallel runs are safe because each run gets its own `--run-id`, `DSH_HOME`, `do
 Run the read-only health check before driving the browser and whenever anything looks off:
 
 ```sh
-.claude/skills/verify/scripts/dsh-verify.mjs doctor --run-id "$RUN_ID"
+.agents/skills/verify/scripts/dsh-verify.mjs doctor --run-id "$RUN_ID"
 ```
 
 `doctor` exits `0` only when every check passes:
@@ -110,14 +110,14 @@ Proof standards:
 Tear down the isolated DSH process and scratch directory after closing the `ego-browser` task space (also run this after any failed attempt so no ports or processes are stranded):
 
 ```sh
-.claude/skills/verify/scripts/dsh-verify.mjs cleanup --run-id "$RUN_ID"
+.agents/skills/verify/scripts/dsh-verify.mjs cleanup --run-id "$RUN_ID"
 ```
 
 `cleanup` stops only the exact `pid` recorded in `<runDir>/state.json` (verified against `ps` before sending `SIGTERM`, falling back to `SIGKILL` after 5s — never `pkill`), deletes `<runDir>` (including `dsh-home`, `documents`, `dsh.log`, and `login-url.txt`), refuses to run if `evidenceDir` is inside `runDir`, and reports `evidenceExists` and `evidenceFileCount` so you can confirm proof survived teardown.
 
 ## Helpers
 
-- `.claude/skills/verify/scripts/dsh-verify.mjs` (executable Node ESM CLI):
+- `.agents/skills/verify/scripts/dsh-verify.mjs` (executable Node ESM CLI):
   - `launch [--plugins <csv|all>] [--run-id <id>] [--run-dir <dir>] [--evidence-dir <dir>] [--timeout <ms>]`
   - `doctor (--run-id <id> | --run-dir <dir>)`
   - `cleanup (--run-id <id> | --run-dir <dir>)`

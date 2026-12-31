@@ -53,7 +53,6 @@ The `session-persistence-jsonl` README pair ([English](../../../../upstream/pack
 Run the smallest focused checks while iterating, then the standing documentation checks:
 
 ```sh
-pnpm run test:docs
 pnpm run verify-translation-pairing --write <pair>
 pnpm run doc-sync
 git diff --check

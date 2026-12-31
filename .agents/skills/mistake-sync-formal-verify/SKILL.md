@@ -37,7 +37,7 @@ Prerequisites: Java 21+ (`java` on `PATH`), Node 24+ with `pnpm`, and pinned `tl
 Run both layers (TLA+/TLC exhaustive model check + real `MistakeStore` SQLite state-space explorer) with one command from the repository root:
 
 ```sh
-.claude/skills/mistake-sync-formal-verify/scripts/run-formal-verify.mjs
+.agents/skills/mistake-sync-formal-verify/scripts/run-formal-verify.mjs
 ```
 
 Useful flags:

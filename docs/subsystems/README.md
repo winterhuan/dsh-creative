@@ -38,6 +38,8 @@ This map assigns every active package to its subsystem. Installation and configu
 
 Use the [workspace reference](../developer/workspace.md) for repository layout, build procedures and local verification. The archived [four-domain decision](../../.agents/notes/archived/architecture/2026-09-30-creative-four-domain-plugins.md) records the creative plugins’ separation; the [documentation standard](../AGENTS.md) defines where contracts are maintained.
 
+Use [project goals](../project-goals.md) for cross-repository outcomes and their confirmation status.
+
 <a id="dev-note"></a>
 ## Dev Note
 

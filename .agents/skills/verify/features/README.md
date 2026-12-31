@@ -5,7 +5,7 @@ This directory is the maintained source for verifying user-facing plugin behavio
 ## Baseline preconditions
 
 - Build each target plugin before launching (`pnpm --dir plugins/<repo> run build`) so its installed artifacts reflect the working tree.
-- Launch an isolated DSH instance via `.claude/skills/verify/scripts/dsh-verify.mjs launch --plugins <csv> --run-id <id>`.
+- Launch an isolated DSH instance via `.agents/skills/verify/scripts/dsh-verify.mjs launch --plugins <csv> --run-id <id>`.
 - Confirm `dsh-verify.mjs doctor --run-id <id>` exits `0` with `isolatedHome: true`, `ownsProcess: true`, `authGateActive: true`, `documentsDirConfigured: true`, and `missingPlugins: []`.
 - Confirm `ego-browser` is available and run `ego-browser skill` in the current session before sending scripts.
 - Dismiss the first-run `预览版说明` dialog (`loc=role:button[name="继续"]`) on the fresh isolated `DSH_HOME`.

@@ -5,7 +5,7 @@ description: Use when writing, reviewing, restoring, trimming, or auditing prose
 
 # DeepSeek Harness Prose Standard
 
-Write enough to preserve the contract, then remove reasoning transcripts, repetition, and decoration. A contract is an obligation, invariant, precondition, postcondition, or compatibility promise that a caller, callee, implementer, producer, or consumer relies on. This skill owns editorial judgment and required prose coverage; use [dsh-doc](../dsh-doc/SKILL.md) for placement, budgets, bilingual pairs, and documentation gates, and [dsh-trim-cot-leakage](../dsh-trim-cot-leakage/SKILL.md) for hunting and fixing reasoning-transcript leakage. It is guidance, not a script.
+Write enough to preserve the contract, then remove reasoning transcripts, repetition, and decoration. A contract is an obligation, invariant, precondition, postcondition, or compatibility promise that a caller, callee, implementer, producer, or consumer relies on. This skill owns editorial judgment, required prose coverage, and reasoning-transcript cleanup; use [dsh-doc](../dsh-doc/SKILL.md) for placement, budgets, bilingual pairs, and documentation gates. It is guidance, not a script.
 
 Treat `contract`, `boundary`, `shape`, `surface`, `seam`, `gate`, and `vocabulary` as terms to check before use, not banned words. First ask whether the exact rule, API, field set, type, validation, timing point, component split, or failure states the fact better. Keep a term when it names the exact technical subject, including caller/callee contracts and security/process boundaries.
 
@@ -40,6 +40,14 @@ Remove adjectives, repetition, and narration only when every factual clause surv
 Keep a complete local contract at the point of use: behavior, failure, ownership, and consequence that a caller or maintainer needs there. Aggressively link to the owning document for architecture, rationale, algorithms, history, or extended examples. One explanation has one home; essential contract facts may repeat locally.
 
 Keep non-obvious rationale when omitting it could plausibly cause misuse or an incorrect simplification. Otherwise state the consequence and link the rationale home.
+
+## Reasoning-transcript leakage
+
+Use one test for every suspect passage: **could a reader at HEAD, without a session transcript, PR thread, or uncommitted draft, resolve every reference and verify every claim?** If not, restate surviving facts from the repository's current-state viewpoint and remove the transcript. A resolvable change story can still be inappropriate in a README, JSDoc, or current-state guide.
+
+Typical leakage includes dead decision or audit ordinals, draft section numbers, PR or stack vantage, change narration such as `used to` or `this cut`, review verdicts, reviewer-addressed defenses, control-flow narration, unmarked planning residue, and authoring-language slips. Keep issue references, merged-PR evidence in Agent Notes and postmortems, suppression justifications, measured bounds, runtime old/new states, external standard citations, and explicit hypothetical examples when they carry a current contract or evidence.
+
+Fix owner-first: update source prose before generated catalogs or snapshots, update both sides of a bilingual pair and re-record it, and do not alter model- or user-visible wording without the owning behavior evidence. Before deleting a passage, enumerate its propositions and preserve actor, condition, modality, exception, ownership, consequence, and evidence source. Delete narration only after those clauses survive.
 
 ## Required coverage by prose location
 

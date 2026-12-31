@@ -38,6 +38,8 @@ description: "本仓库所有插件的子系统索引、所属包与组合边界
 
 仓库布局、构建流程与本地验证见[工作区与开发参考](../developer/workspace.zh.md)。已归档的[四领域决策](../../.agents/notes/archived/architecture/2026-09-30-creative-four-domain-plugins.md)记录创作插件的拆分，[文档规范](../AGENTS.md)定义各类契约的维护位置。
 
+父仓库层面的预期结果及其确认状态见[项目目标](../project-goals.zh.md)。
+
 <a id="dev-note"></a>
 ## 开发备注
 

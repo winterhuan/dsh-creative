@@ -38,7 +38,7 @@ Prerequisites: Java 21+ (`java` on `PATH`), Node 24+ with `pnpm`, and pinned `tl
 Run all three layers (full-pipeline TLC model + 4-page concurrency-cap TLC model + real-code `TextbookStore`/`processTextbook` verifier) with one command from the repository root:
 
 ```sh
-.claude/skills/textbook-pipeline-formal-verify/scripts/run-formal-verify.mjs
+.agents/skills/textbook-pipeline-formal-verify/scripts/run-formal-verify.mjs
 ```
 
 Useful flags:

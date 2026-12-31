@@ -4,6 +4,7 @@
 
 ## 工作目录
 
+- 父仓库主线为 `develop`；插件子模块沿用各自所属仓库的主线。
 - 插件源码只在 `plugins/<仓库名>` 维护。父仓库不保留 `packages/winterhuan/` 副本，也不使用 `~/dsh-plugins`。
 - 先在子模块提交并推送，再在父仓库提交对应指针；父仓库提交不会保存子模块内未提交的改动。保留其他未提交工作，按路径暂存。
 - 交付 Phone APK 时，先在 `phone/` 子模块提交并合并到 `main`，从合并后的提交构建并打版本标签。沿用上一版签名，通过 GitHub Release 发布 APK 和 SHA-256 校验文件，向用户提供 Release 下载链接。
@@ -37,7 +38,7 @@ pnpm run doc-sync
 pnpm run hygiene
 ```
 
-根命令按子模块调用独立工具链；仅修改一个插件时，在该子模块执行对应检查。代码提交前至少完成 typecheck、build 和 test。
+根命令按子模块调用独立工具链。按改动范围选择能覆盖风险的最小充分检查；仅修改一个插件时，优先在该子模块执行对应检查。具体选择见[开发验证策略](docs/developer/workspace.zh.md#commands)。报告实际执行与未执行的检查；客户端行为仍须按上文要求进行真实 DSH 验收。
 
 ## Agent skills
 
@@ -56,3 +57,7 @@ pnpm run hygiene
 ### Shared skills
 
 通用技能源码固定在 `tools/shared-agent-skills` 子模块；运行 `pnpm run skills:sync` 将清单中的共享技能同步到 `.agents/skills/`，`pnpm run skills:check` 验证同步副本。同步文件由共享仓库维护，不在本项目直接编辑；DSH 专用技能继续留在本项目。升级子模块指针后重新同步，并一起提交指针、锁文件和生成副本。
+
+### Project goals
+
+产品、架构或跨插件工作先读相关[项目目标](docs/project-goals.zh.md)。需要取舍时用 `/design-principles`，关键未知可能改变重要决定时用 `/empirical-research`；用 `/project-goals` 维护目标。候选目标、优先级和阈值未经人确认前保持未确认；明确且低风险的修改不必做完整研究。

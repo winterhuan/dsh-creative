@@ -81,6 +81,8 @@ pnpm run hygiene
 
 `plugins:install` 在每个插件子模块中运行 `pnpm install --frozen-lockfile`。`doc-sync` 运行 16 项文档与结构检查，`hygiene` 检查客户端文案国际化、`unknown` 断言与导出 JSDoc。Oh Story 沿用自身 `pnpm verify` 流程与上游文档规则（见[创作子系统](../subsystems/writer.zh.md)）。Superagent 保留自身依赖与源码检查，父仓库仍运行其安装、类型检查、构建、测试和双语 README 检查。跨平台 Linux 验收按 [Linux 验收教程](linux-acceptance.zh.md)执行。
 
+按改动范围选择验证，不要每次提交都运行全部根门禁。先运行直接覆盖行为的聚焦测试或检查；仅修改一个插件时，优先在该子模块运行对应命令。改动跨插件或影响根级工具与契约时，再选择根检查：仓库脚本和共享类型关系用 `typecheck`；构建配置、包导出或客户端代码用 `build`；行为或共享测试契约变化用 `test`；文档、Agent Notes 或 skill 元数据变化用 `doc-sync`；客户端 UI 文案、类型断言或导出 JSDoc 变化用 `hygiene`。客户端行为仍须进行隔离的真实 DSH 验收。跨插件的大范围改动或依赖升级应运行下文所述的更完整适用流程，并报告已运行、未运行的检查及剩余风险。
+
 <a id="verification"></a>
 ## 本地安装与隔离验证
 
@@ -127,7 +129,7 @@ DSH 依赖按插件逐包精确固定，不使用 `*` 或 `latest`。
 
 Study 另维护 `patches/@deepseek-ai__dsh-typert-generator@0.4.0-rc.2.patch` 以支持根包 Host／Client 发现。根 `tsconfig.base.json` 去掉 `paths`，子模块 `tsconfig.base.client.json` 将 `typeRoots` 指向 `./types`。可用 `diff <(git -C plugins/dsh-study/upstream show HEAD:<路径>) plugins/dsh-study/<路径>` 核对上游差异。
 
-`.agents/skills/` 下 11 个同名技能拷贝自上游并补充了 `upstream/` 链接前缀；`dsh-archive-agent-notes`、`dsh-doc/references/review.md`、`dsh-find-simplifications`、`dsh-client-ui-ux`、`dsh-doc`、`dsh-code-review` 与 `dsh-pre-push-checks` 另移除了本仓库不存在的 `pnpm run lint`、缺失包引用和 CI／PR 栈步骤。父仓库 `scripts/` 下的检查脚本（`verify-md-wrap.ts`、`verify-md-links.ts`、`verify-doc-refs.ts`、`verify-package-readme-*.ts`、`verify-client-ui-i18n.ts`、`verify-no-unknown-casts.ts`、`verify-export-jsdoc.ts`、`verify-concrete-terms.ts`、`verify-public-repository-links.ts`、`verify-repository-references.ts` 与 `translation-pairing*.ts`）通过 `plugin-workspaces.ts` 扩展覆盖全部插件子模块，同时排除嵌套 `upstream/`、生成的 `plugin/`、`archive/` 与研究参考源码。
+`.agents/skills/` 中保留的本地技能会按需将上游工作流适配到本仓库，移除本仓库不存在的 `pnpm run lint`、缺失包引用和 CI／PR 栈步骤。父仓库 `scripts/` 下的检查脚本（`verify-md-wrap.ts`、`verify-md-links.ts`、`verify-doc-refs.ts`、`verify-package-readme-*.ts`、`verify-client-ui-i18n.ts`、`verify-no-unknown-casts.ts`、`verify-export-jsdoc.ts`、`verify-concrete-terms.ts`、`verify-public-repository-links.ts`、`verify-repository-references.ts` 与 `translation-pairing*.ts`）通过 `plugin-workspaces.ts` 扩展覆盖全部插件子模块，同时排除嵌套 `upstream/`、生成的 `plugin/`、`archive/` 与研究参考源码。
 
 <a id="troubleshooting"></a>
 ## 本机排障速查

@@ -1,0 +1,34 @@
+# Bilingual-pair consistency record for project-goals.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write docs/project-goals.md
+/:
+  en: 7e68846d9639228f
+  zh: 7090ed129e9f428c
+/project-goals:
+  en: 4ffc11fe19bae4c2
+  zh: b27be2d73d37844e
+/project-goals/summary:
+  en: c7e0cd3b721546f5
+  zh: b2ede7dccc9ef2af
+/project-goals/table-of-contents:
+  en: 9313c4e769e05d77
+  zh: c7810cd1cf028111
+/project-goals/owner-stated-direction:
+  en: 4181c3f0363db1e3
+  zh: 68e63e49db96bb21
+/project-goals/outcome-candidates:
+  en: 5a4c086b97ca5f89
+  zh: c60b5f415197278c
+/project-goals/measurement-record:
+  en: 257912a349d3be73
+  zh: f3b29bf11fac97da
+/project-goals/decision-ownership:
+  en: 690af8c5d1091ad1
+  zh: 1a9bc2526e075d00
+/project-goals/related-docs:
+  en: 5ec92d832fc98759
+  zh: 3db760b8ac30a4b2
+/project-goals/dev-note:
+  en: bbb4fa3cd3e76adc
+  zh: 57b4b1caca1f5f14
