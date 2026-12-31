@@ -61,7 +61,7 @@ The [personal blog](../../sites/personal-blog/README.md) uses its own dependenci
 <a id="commands"></a>
 ## Build commands and development workflow
 
-Use Node `24.22.3` (matching `^24.22.3 || >=26.13.1` for Study and DSH `0.3.0-rc.2`) and `pnpm 11.7.0`. Initialize a fresh checkout from the repository root:
+Use Node `24.22.3` (matching `^24.22.3 || >=26.13.1` for Study and DSH `0.4.0-rc.2`) and `pnpm 11.7.0`. Initialize a fresh checkout from the repository root:
 
 ```sh
 git submodule update --init --recursive
@@ -103,8 +103,8 @@ For full isolation, set a temporary `DSH_HOME`, point `workspace-controller.conf
 
 Pin DSH packages explicitly per plugin rather than using `*` or `latest`.
 
-- Study, Shadow Mind, Project Default Mode, Model Options, Skill Viewer, Media Desk, and Superagent pin DSH `0.3.0-rc.2`, upstream tag `dsh-v0.3.0-rc.2`, `@deepseek-ai/cordis ~4.2.0`, `cordis-plugin-{group,include,loader} ~1.2.0`, and `@deepseek-ai/schemastery ~3.20.0`.
-- Oh Story keeps its upstream pinned dependencies and declares DSH compatibility `>=0.3.0-rc.1 <0.3.1-0`.
+- Study, Shadow Mind, Project Default Mode, Model Options, Skill Viewer, Media Desk, and Superagent pin DSH `0.4.0-rc.2`, upstream tag `dsh-v0.4.0-rc.2`, `@deepseek-ai/cordis ~4.3.0`, `cordis-plugin-{group,include,loader} ~1.3.0`, and `@deepseek-ai/schemastery ~3.21.0`.
+- Oh Story keeps its upstream pinned dependencies and declares DSH compatibility `>=0.3.0-rc.1 <0.3.1-0 || >=0.4.0-rc.2 <0.4.1-0`.
 - The parent `pnpm-workspace.yaml` pins `micromark-util-types` to `2.0.3` so Markdown and GFM extensions share one `TokenTypeMap`.
 - Whenever a package calls `ctx.remote.<namespace>`, add the owning DSH package to `devDependencies` and include `import type {} from '<package>/remote'`.
 
@@ -113,7 +113,7 @@ When upgrading DSH across plugins, update one plugin at a time: bump dependencie
 <a id="upstream-copies"></a>
 ## Upstream copies and local modifications
 
-Build helpers, client test environments, and client ambient types copied from `dsh-v0.3.0-rc.2` live inside each plugin submodule (paths below follow Study's layout). Update this table whenever changing a file headed with `Copied from deepseek-harness`.
+Build helpers, client test environments, and client ambient types copied from `dsh-v0.4.0-rc.2` live inside each plugin submodule (paths below follow Study's layout). Update this table whenever changing a file headed with `Copied from deepseek-harness`.
 
 | Submodule file | Upstream source | Local modification |
 |---|---|---|
@@ -125,7 +125,7 @@ Build helpers, client test environments, and client ambient types copied from `d
 | `scripts/experimental-package-policy.ts` | `scripts/experimental-package-policy.ts` | Synced to rc.2 experimental list; version header only |
 | `scripts/platform.ts`, `scripts/vitest-shared.ts`, `scripts/test-dom-environment.ts`, `types/client-build-environment/index.d.ts` | Matching upstream paths | Version header only |
 
-Study also carries `patches/@deepseek-ai__dsh-typert-generator@0.3.0-rc.2.patch` for root-package Host/Client discovery. Root `tsconfig.base.json` drops `paths`, and submodule `tsconfig.base.client.json` points `typeRoots` at `./types`. Compare copies against upstream with `diff <(git -C plugins/dsh-study/upstream show HEAD:<path>) plugins/dsh-study/<path>`.
+Study also carries `patches/@deepseek-ai__dsh-typert-generator@0.4.0-rc.2.patch` for root-package Host/Client discovery. Root `tsconfig.base.json` drops `paths`, and submodule `tsconfig.base.client.json` points `typeRoots` at `./types`. Compare copies against upstream with `diff <(git -C plugins/dsh-study/upstream show HEAD:<path>) plugins/dsh-study/<path>`.
 
 Eleven skills under `.agents/skills/` are copied from upstream with `upstream/` link prefixes; `dsh-archive-agent-notes`, `dsh-doc/references/review.md`, `dsh-find-simplifications`, `dsh-client-ui-ux`, `dsh-doc`, `dsh-code-review`, and `dsh-pre-push-checks` additionally drop upstream-only commands (`pnpm run lint`), missing packages, and CI/PR-stack steps. Parent verification scripts under `scripts/` (`verify-md-wrap.ts`, `verify-md-links.ts`, `verify-doc-refs.ts`, `verify-package-readme-*.ts`, `verify-client-ui-i18n.ts`, `verify-no-unknown-casts.ts`, `verify-export-jsdoc.ts`, `verify-concrete-terms.ts`, `verify-public-repository-links.ts`, `verify-repository-references.ts`, and `translation-pairing*.ts`) extend upstream checks across plugin submodules via `plugin-workspaces.ts`, excluding nested `upstream/`, generated `plugin/`, `archive/`, and reference-only trees.
 

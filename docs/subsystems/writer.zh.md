@@ -22,7 +22,7 @@ Oh Story fork 为 DSH 提供小说、短剧、互动游戏和视频解说工作�
 
 [plugins/oh-story-dsh](../../plugins/oh-story-dsh/README.md) 跟踪 [winterhuan/oh-story-dsh](https://github.com/winterhuan/oh-story-dsh)，它是 [zenstory-ai/oh-story-dsh](https://github.com/zenstory-ai/oh-story-dsh) 的 fork。包名为 `@winterhuan/oh-story-dsh`，源码与构建产物位于 `packages/dsh-plugin`。
 
-工作台与创作行为跟随上游 `v0.1.28`；fork 只保留官方 Ego 技能接入、包名和预构建固定 Git 安装适配。空工作区使用上游欢迎引导，创作项目自动展开工作台；不再提供 `openEmptyWorkbench` 配置。发布时将 `lib/` 与源码一起提交，再按不可移动的版本 Tag 和固定提交安装。
+工作台与创作行为跟随上游 `v0.2.1`；fork 只保留官方 Ego 技能接入、包名和预构建固定 Git 安装适配。空工作区使用上游欢迎引导，创作项目自动展开工作台；不再提供 `openEmptyWorkbench` 配置。发布时将 `lib/` 与源码一起提交，再按不可移动的版本 Tag 和固定提交安装。
 
 短剧工作台统一在此 fork 维护，取舍见[独立插件提案的拒绝记录](../../.agents/notes/rejected/architecture/2026-11-08-short-drama-canvas-workbench.zh.md)。
 

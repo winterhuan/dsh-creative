@@ -61,7 +61,7 @@ dsh-creative/
 <a id="commands"></a>
 ## 开发命令与构建流程
 
-使用 Node `24.22.3`（满足 Study 与 DSH `0.3.0-rc.2` 的 `^24.22.3 || >=26.13.1` 要求）和 `pnpm 11.7.0`。新检出后在父仓库根目录初始化：
+使用 Node `24.22.3`（满足 Study 与 DSH `0.4.0-rc.2` 的 `^24.22.3 || >=26.13.1` 要求）和 `pnpm 11.7.0`。新检出后在父仓库根目录初始化：
 
 ```sh
 git submodule update --init --recursive
@@ -103,8 +103,8 @@ dsh --profile creative-dev --host 127.0.0.1 --port 0 --no-open
 
 DSH 依赖按插件逐包精确固定，不使用 `*` 或 `latest`。
 
-- Study、Shadow Mind、Project Default Mode、Model Options、Skill Viewer、Media Desk 与 Superagent 固定使用 DSH `0.3.0-rc.2`、上游标签 `dsh-v0.3.0-rc.2`、`@deepseek-ai/cordis ~4.2.0`、`cordis-plugin-{group,include,loader} ~1.2.0` 和 `@deepseek-ai/schemastery ~3.20.0`。
-- Oh Story 保留上游固定依赖，并声明兼容 `>=0.3.0-rc.1 <0.3.1-0`。
+- Study、Shadow Mind、Project Default Mode、Model Options、Skill Viewer、Media Desk 与 Superagent 固定使用 DSH `0.4.0-rc.2`、上游标签 `dsh-v0.4.0-rc.2`、`@deepseek-ai/cordis ~4.3.0`、`cordis-plugin-{group,include,loader} ~1.3.0` 和 `@deepseek-ai/schemastery ~3.21.0`。
+- Oh Story 保留上游固定依赖，并声明兼容 `>=0.3.0-rc.1 <0.3.1-0 || >=0.4.0-rc.2 <0.4.1-0`。
 - 父仓库 `pnpm-workspace.yaml` 将 `micromark-util-types` 固定为 `2.0.3`，使 Markdown 与 GFM 扩展共用同一 `TokenTypeMap`。
 - 新用到 `ctx.remote.<命名空间>` 时，将提供它的 DSH 包加入对应包的 `devDependencies`，并添加 `import type {} from '<包>/remote'`。
 
@@ -113,7 +113,7 @@ DSH 依赖按插件逐包精确固定，不使用 `*` 或 `latest`。
 <a id="upstream-copies"></a>
 ## 上游拷贝文件与本地改动
 
-各插件子模块中从 `dsh-v0.3.0-rc.2` 拷贝的构建脚本、测试环境与客户端类型副本如下（路径以 Study 为例）。修改首行带 `Copied from deepseek-harness` 的文件后同步更新本表。
+各插件子模块中从 `dsh-v0.4.0-rc.2` 拷贝的构建脚本、测试环境与客户端类型副本如下（路径以 Study 为例）。修改首行带 `Copied from deepseek-harness` 的文件后同步更新本表。
 
 | 子模块内文件 | 上游来源 | 本地改动 |
 |---|---|---|
@@ -125,7 +125,7 @@ DSH 依赖按插件逐包精确固定，不使用 `*` 或 `latest`。
 | `scripts/experimental-package-policy.ts` | `scripts/experimental-package-policy.ts` | 同步 rc.2 实验包清单；仅版本标注 |
 | `scripts/platform.ts`、`scripts/vitest-shared.ts`、`scripts/test-dom-environment.ts`、`types/client-build-environment/index.d.ts` | 上游同名路径 | 仅版本标注 |
 
-Study 另维护 `patches/@deepseek-ai__dsh-typert-generator@0.3.0-rc.2.patch` 以支持根包 Host／Client 发现。根 `tsconfig.base.json` 去掉 `paths`，子模块 `tsconfig.base.client.json` 将 `typeRoots` 指向 `./types`。可用 `diff <(git -C plugins/dsh-study/upstream show HEAD:<路径>) plugins/dsh-study/<路径>` 核对上游差异。
+Study 另维护 `patches/@deepseek-ai__dsh-typert-generator@0.4.0-rc.2.patch` 以支持根包 Host／Client 发现。根 `tsconfig.base.json` 去掉 `paths`，子模块 `tsconfig.base.client.json` 将 `typeRoots` 指向 `./types`。可用 `diff <(git -C plugins/dsh-study/upstream show HEAD:<路径>) plugins/dsh-study/<路径>` 核对上游差异。
 
 `.agents/skills/` 下 11 个同名技能拷贝自上游并补充了 `upstream/` 链接前缀；`dsh-archive-agent-notes`、`dsh-doc/references/review.md`、`dsh-find-simplifications`、`dsh-client-ui-ux`、`dsh-doc`、`dsh-code-review` 与 `dsh-pre-push-checks` 另移除了本仓库不存在的 `pnpm run lint`、缺失包引用和 CI／PR 栈步骤。父仓库 `scripts/` 下的检查脚本（`verify-md-wrap.ts`、`verify-md-links.ts`、`verify-doc-refs.ts`、`verify-package-readme-*.ts`、`verify-client-ui-i18n.ts`、`verify-no-unknown-casts.ts`、`verify-export-jsdoc.ts`、`verify-concrete-terms.ts`、`verify-public-repository-links.ts`、`verify-repository-references.ts` 与 `translation-pairing*.ts`）通过 `plugin-workspaces.ts` 扩展覆盖全部插件子模块，同时排除嵌套 `upstream/`、生成的 `plugin/`、`archive/` 与研究参考源码。
 

@@ -22,7 +22,7 @@ The Oh Story fork provides novel, short-drama, interactive-game and video-recap 
 
 [plugins/oh-story-dsh](../../plugins/oh-story-dsh/README.md) tracks [winterhuan/oh-story-dsh](https://github.com/winterhuan/oh-story-dsh), a fork of [zenstory-ai/oh-story-dsh](https://github.com/zenstory-ai/oh-story-dsh). The package is `@winterhuan/oh-story-dsh`; its source and build output live under `packages/dsh-plugin`.
 
-Workbench and creative behavior follow upstream `v0.1.28`. The fork retains only official Ego skill integration, its package name, and prebuilt fixed Git installation adapters. Empty workspaces use upstream onboarding; creative projects open the workbench automatically. The `openEmptyWorkbench` option is removed. Releases commit `lib/` with source and install from immutable version tags and fixed commits.
+Workbench and creative behavior follow upstream `v0.2.1`. The fork retains only official Ego skill integration, its package name, and prebuilt fixed Git installation adapters. Empty workspaces use upstream onboarding; creative projects open the workbench automatically. The `openEmptyWorkbench` option is removed. Releases commit `lib/` with source and install from immutable version tags and fixed commits.
 
 Short-drama workbench development belongs to this fork. The [rejected independent-plugin proposal](../../.agents/notes/rejected/architecture/2026-11-08-short-drama-canvas-workbench.md) records the alternative.
 
